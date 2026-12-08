@@ -58,7 +58,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; }
+html, body { height: 100%; overscroll-behavior-y: contain; }
 
 body {
     font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -22133,7 +22133,7 @@ window.copySnapshotToClipboard = async function () {
             clearTimeout(sbSyncTimer);
             sbSyncTimer = setTimeout(() => {
                 window.sbPushState(true, false, module, summary, auditEntries);
-            }, 900);
+            }, 250);
         }
 
         window.sbPushState = async function (silent, forceAdmin, moduleName, reasonText, auditEntries) {
@@ -22181,8 +22181,10 @@ window.copySnapshotToClipboard = async function () {
                 }
                 sbCfg.serverVersion = Number(out.version) || (sbCfg.serverVersion + 1);
                 sbCfg.lastSyncTs = Date.now();
+                try { localStorage.setItem('alvorada_sb_applied_ver_v1', String(sbCfg.serverVersion)); } catch (e) {}
                 persistSbConfig();
                 updateCloudStatusUI('synced', `Supabase v${sbCfg.serverVersion} · Sincronizado`);
+                try { if (sbTabChannel) sbTabChannel.postMessage({ type: 'SYNC_NOW', ver: sbCfg.serverVersion }); } catch (e) {}
                 if (!silent) toast('Sincronizado no Supabase!', `Versão v${sbCfg.serverVersion} gravada com auditoria e backup.`);
                 return true;
             } catch (err) {
@@ -22568,25 +22570,128 @@ window.copySnapshotToClipboard = async function () {
             } catch (e) {}
         };
 
+        let sbRealtimeWs = null;
+        let sbRealtimeHeartbeat = null;
+        let sbRealtimeReconnectTimer = null;
+        let sbTabChannel = null;
+
+        function startSupabaseRealtimeSocket() {
+            if (!sbSession || !sbSession.access_token || !sbCfg.url || !sbCfg.anonKey || !sbCfg.autoSync) return;
+            try {
+                if (sbRealtimeWs && (sbRealtimeWs.readyState === WebSocket.OPEN || sbRealtimeWs.readyState === WebSocket.CONNECTING)) {
+                    return;
+                }
+                const wsBase = sbCfg.url.replace(/^https:\/\//i, 'wss://').replace(/^http:\/\//i, 'ws://').replace(/\/+$/, '');
+                const wsUrl = `${wsBase}/realtime/v1/websocket?apikey=${encodeURIComponent(sbCfg.anonKey)}&vsn=1.0.0`;
+                const ws = new WebSocket(wsUrl);
+                sbRealtimeWs = ws;
+
+                ws.onopen = () => {
+                    try {
+                        ws.send(JSON.stringify({
+                            topic: 'realtime:public:alvorada_state',
+                            event: 'phx_join',
+                            payload: {
+                                config: {
+                                    broadcast: { self: false },
+                                    presence: { key: '' },
+                                    postgres_changes: [{ event: '*', schema: 'public', table: 'alvorada_state' }]
+                                },
+                                access_token: sbSession.access_token
+                            },
+                            ref: '1'
+                        }));
+                    } catch (e) {}
+                    clearInterval(sbRealtimeHeartbeat);
+                    sbRealtimeHeartbeat = setInterval(() => {
+                        if (ws.readyState === WebSocket.OPEN) {
+                            try { ws.send(JSON.stringify({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: String(Date.now()) })); } catch (e) {}
+                        }
+                    }, 20000);
+                };
+
+                ws.onmessage = (ev) => {
+                    try {
+                        const msg = JSON.parse(ev.data);
+                        if (msg && msg.event === 'postgres_changes' && msg.payload && msg.payload.data) {
+                            const rec = msg.payload.data.record || {};
+                            const newVer = Number(rec.version) || 0;
+                            const appliedVer = Number(localStorage.getItem('alvorada_sb_applied_ver_v1')) || 0;
+                            if (newVer > appliedVer || newVer === 0) {
+                                sbPullState(true);
+                            }
+                        }
+                    } catch (e) {}
+                };
+
+                ws.onclose = () => {
+                    clearInterval(sbRealtimeHeartbeat);
+                    sbRealtimeWs = null;
+                    clearTimeout(sbRealtimeReconnectTimer);
+                    sbRealtimeReconnectTimer = setTimeout(() => {
+                        if (!document.hidden) startSupabaseRealtimeSocket();
+                    }, 3000);
+                };
+
+                ws.onerror = () => {
+                    try { ws.close(); } catch (e) {}
+                };
+            } catch (e) {}
+        }
+
         function startSupabaseWatcher() {
             clearInterval(sbPollTimer);
             sbPollTimer = setInterval(() => {
-                if (sbSession && sbSession.access_token && sbCfg.autoSync) {
+                if (!document.hidden && sbSession && sbSession.access_token && sbCfg.autoSync) {
                     sbFlushRetryQueue(true);
                     sbPullState(true);
+                    if (!sbRealtimeWs || sbRealtimeWs.readyState !== WebSocket.OPEN) {
+                        startSupabaseRealtimeSocket();
+                    }
                 }
-            }, 25000);
+            }, 3500);
+
+            try {
+                if ('BroadcastChannel' in window && !sbTabChannel) {
+                    sbTabChannel = new BroadcastChannel('alvorada_instant_sync_v1');
+                    sbTabChannel.onmessage = (e) => {
+                        if (e && e.data && e.data.type === 'SYNC_NOW' && !isApplyingCloudPull) {
+                            sbPullState(true);
+                        }
+                    };
+                }
+            } catch (e) {}
+
+            window.addEventListener('storage', (e) => {
+                if (!e || !e.key || isApplyingCloudPull) return;
+                if (e.key === LS_KEY || e.key === ORG_LS_KEY || e.key === ESC_ANNUAL_LS_KEY || e.key === MERC_LS_KEY || e.key === ALLOC_LS_KEY) {
+                    try {
+                        loadDB(); loadAlocacao(); loadMercadorias(); loadOrg(); loadEscala();
+                        if (typeof renderAll === 'function') renderAll();
+                    } catch (err) {}
+                }
+            });
+
             window.addEventListener('online', () => {
                 if (sbSession && sbSession.access_token) {
                     sbFlushRetryQueue(true);
                     sbPullState(true);
+                    startSupabaseRealtimeSocket();
+                }
+            });
+            window.addEventListener('focus', () => {
+                if (sbSession && sbSession.access_token && sbCfg.autoSync) {
+                    sbPullState(true);
+                    startSupabaseRealtimeSocket();
                 }
             });
             document.addEventListener('visibilitychange', () => {
                 if (!document.hidden && sbSession && sbSession.access_token && sbCfg.autoSync) {
                     sbPullState(true);
+                    startSupabaseRealtimeSocket();
                 }
             });
+            startSupabaseRealtimeSocket();
         }
 
         // Boot
@@ -22612,6 +22717,7 @@ window.copySnapshotToClipboard = async function () {
             fetchMySupabaseProfile().then(() => {
                 sbFlushRetryQueue(true);
                 sbPullState(true);
+                startSupabaseRealtimeSocket();
             });
         } else {
             setTimeout(() => {
