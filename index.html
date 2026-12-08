@@ -10221,8 +10221,8 @@ const SHEET_DB = 'ALVORADA_CLOUD_DB';
 const SHEET_SUMMARY = 'RESUMO_PAVS';
 const CHUNK_SIZE = 40000; // Seguro abaixo do limite de 50.000 chars/célula do Google Sheets
 
-// Opcional: defina uma senha curta (ex: 'alvorada2026') ou deixe '' para acesso livre pela URL
-const SECRET_TOKEN = '';
+// OBRIGATÓRIO: defina seu token secreto aqui e informe o mesmo campo Token no painel
+const SECRET_TOKEN = 'TROQUE_ESTE_TOKEN_ALVORADA_2026';
 
 function jsonOut(obj) {
   return ContentService
@@ -10238,7 +10238,7 @@ function getOrCreateSheet(name) {
 }
 
 function validateToken(token) {
-  if (!SECRET_TOKEN) return true;
+  if (!SECRET_TOKEN || SECRET_TOKEN === 'TROQUE_ESTE_TOKEN_ALVORADA_2026') return false;
   return String(token || '').trim() === SECRET_TOKEN;
 }
 
@@ -19855,6 +19855,10 @@ window.copySnapshotToClipboard = async function () {
                 toast('URL obrigatória', 'Cole a URL terminada em /exec do Google Apps Script.');
                 return;
             }
+            if (!tokVal || tokVal.length < 6) {
+                toast('Token obrigatório', 'Defina um token de segurança (mínimo 6 caracteres) igual ao SECRET_TOKEN do script.', true);
+                return;
+            }
             cloudCfg.url = urlVal;
             cloudCfg.token = tokVal;
             cloudCfg.autoSync = autoVal;
@@ -21774,7 +21778,15 @@ window.copySnapshotToClipboard = async function () {
             });
 
             if (typeof MONTHS !== 'undefined' && Array.isArray(MONTHS) && !MONTHS.some(x => x.k === mk)) {
-                MONTHS.push({ k: mk, short: MONTH_PT_SHORT[mIdx], label: fullName });
+                MONTHS.push({ k: mk, lbl: fullName, s: MONTH_PT_SHORT[mIdx], short: MONTH_PT_SHORT[mIdx], label: fullName });
+                MONTHS.sort((a, b) => a.k.localeCompare(b.k));
+            }
+            if (typeof ESCALA_YEAR !== 'undefined' && ESCALA_YEAR && !ESCALA_YEAR[mk]) {
+                const escKeys = Object.keys(ESCALA_YEAR).filter(k => /^\d{4}-\d{2}$/.test(k)).sort();
+                const lastEscKey = escKeys[escKeys.length - 1];
+                if (lastEscKey && Array.isArray(ESCALA_YEAR[lastEscKey])) {
+                    ESCALA_YEAR[mk] = JSON.parse(JSON.stringify(ESCALA_YEAR[lastEscKey]));
+                }
             }
             return mk;
         }
@@ -21854,11 +21866,12 @@ window.copySnapshotToClipboard = async function () {
         function getCurrentUserRole() {
             if (sbProfile && sbProfile.role) return sbProfile.role;
             if (sbSession && sbSession.user) return 'supervisor';
-            return 'admin'; // Modo local sem login bloqueado mantém acesso operacional local
+            return 'local'; // Modo Local isolado (apenas neste dispositivo, sem envio ao banco compartilhado)
         }
 
         function hasPermission(level) {
             const role = getCurrentUserRole();
+            if (role === 'local') return true; // Operação offline local permitida, porém marcada como Modo Local
             if (level === 'admin') return role === 'admin';
             if (level === 'manage') return role === 'admin' || role === 'gerente';
             return true;
@@ -22097,11 +22110,21 @@ window.copySnapshotToClipboard = async function () {
             } catch (e) {}
         }
 
+        let sbPendingRepush = null;
+
         function enqueuePendingSync(item) {
             try {
                 const q = JSON.parse(localStorage.getItem(SB_QUEUE_KEY) || '[]');
+                const prevLen = q.length;
                 q.push(item);
-                localStorage.setItem(SB_QUEUE_KEY, JSON.stringify(q.slice(-25)));
+                const trimmed = q.slice(-100);
+                localStorage.setItem(SB_QUEUE_KEY, JSON.stringify(trimmed));
+                if (prevLen >= 100) {
+                    toast('Limite da fila offline (100)', 'Conecte ao Supabase para sincronizar o histórico acumulado.', true);
+                }
+                if (!sbSession || !sbSession.access_token) {
+                    updateCloudStatusUI('error', `Modo Local · ${trimmed.length} pendente(s)`);
+                }
             } catch (e) {}
         }
 
@@ -22149,7 +22172,10 @@ window.copySnapshotToClipboard = async function () {
                 return false;
             }
 
-            if (sbInFlight) return false;
+            if (sbInFlight) {
+                sbPendingRepush = { silent: true, forceAdmin: Boolean(forceAdmin), moduleName: mod, reasonText: rsn, auditEntries: aud };
+                return false;
+            }
             sbInFlight = true;
             await refreshSupabaseTokenIfNeeded();
             updateCloudStatusUI('syncing', 'Gravando no Supabase...');
@@ -22195,6 +22221,13 @@ window.copySnapshotToClipboard = async function () {
                 return false;
             } finally {
                 sbInFlight = false;
+                if (sbPendingRepush) {
+                    const nextPush = sbPendingRepush;
+                    sbPendingRepush = null;
+                    setTimeout(() => {
+                        window.sbPushState(nextPush.silent, nextPush.forceAdmin, nextPush.moduleName, nextPush.reasonText, nextPush.auditEntries);
+                    }, 120);
+                }
             }
         };
 
