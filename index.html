@@ -10687,6 +10687,9 @@ function updateReadableSummary(payload, nowIso) {
             } catch (e) {}
             scheduleVaultPersist('KPIs/Metas');
             scheduleCloudPush('KPIs/Metas');
+            if (!isApplyingCloudPull && typeof scheduleSupabaseSync === 'function') {
+                scheduleSupabaseSync('KPIs & Metas', 'Alteração em metas/faturamento/agendamentos');
+            }
         }
 
         window.resetDefaultData = function () {
@@ -22260,7 +22263,9 @@ window.copySnapshotToClipboard = async function () {
                 if (row.payload && row.payload.db && row.payload.db.monthsDB) {
                     const remoteTs = Number(row.payload.ts) || 0;
                     const localTs = Number(DB && DB.ts) || 0;
-                    if (remoteVer > (Number(localStorage.getItem('alvorada_sb_applied_ver_v1')) || 0) && remoteTs >= localTs) {
+                    const appliedVer = Number(localStorage.getItem('alvorada_sb_applied_ver_v1')) || 0;
+                    const isNewer = (!silent) || (remoteVer > appliedVer) || (remoteTs > localTs + 500);
+                    if (isNewer) {
                         isApplyingCloudPull = true;
                         try {
                             applyFullProjectSnapshot(row.payload, true);
@@ -22560,7 +22565,18 @@ window.copySnapshotToClipboard = async function () {
                     sbFlushRetryQueue(true);
                     sbPullState(true);
                 }
-            }, 45000);
+            }, 25000);
+            window.addEventListener('online', () => {
+                if (sbSession && sbSession.access_token) {
+                    sbFlushRetryQueue(true);
+                    sbPullState(true);
+                }
+            });
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden && sbSession && sbSession.access_token && sbCfg.autoSync) {
+                    sbPullState(true);
+                }
+            });
         }
 
         // Boot
