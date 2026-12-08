@@ -19676,7 +19676,10 @@ window.copySnapshotToClipboard = async function () {
             try {
                 for (let i = 0; i < localStorage.length; i++) {
                     const k = localStorage.key(i);
-                    if (k && /^alvorada_/i.test(k) && ![LS_KEY, ORG_LS_KEY, ESC_ANNUAL_LS_KEY, MERC_LS_KEY, ALLOC_LS_KEY, CLOUD_CFG_KEY].includes(k)) {
+                    if (k && /^alvorada_/i.test(k) && ![
+                        LS_KEY, ORG_LS_KEY, ESC_ANNUAL_LS_KEY, MERC_LS_KEY, ALLOC_LS_KEY,
+                        CLOUD_CFG_KEY, SB_CFG_KEY, SB_LOCAL_BKP_KEY, SB_QUEUE_KEY, SB_LOCAL_AUDIT_KEY
+                    ].includes(k)) {
                         extraLS[k] = localStorage.getItem(k);
                     }
                 }
@@ -21882,7 +21885,7 @@ window.copySnapshotToClipboard = async function () {
             const role = getCurrentUserRole();
             const isAuth = Boolean(sbSession && sbSession.access_token && sbSession.user);
             document.body.classList.toggle('role-locked-admin', isAuth && role !== 'admin');
-            document.body.classList.toggle('role-locked-manage', isAuth && role === 'supervisor');
+            document.body.classList.toggle('role-locked-manage', isAuth && (role === 'supervisor' || role === 'unverified'));
 
             const nameEl = document.getElementById('sbUserPillName');
             const roleEl = document.getElementById('sbUserPillRole');
@@ -21897,8 +21900,15 @@ window.copySnapshotToClipboard = async function () {
                     roleEl.textContent = ROLE_LABELS[role] || role;
                 }
                 if (badgeEl) {
-                    badgeEl.className = 'status-chip lime';
-                    badgeEl.innerHTML = `<i class="fa-solid fa-user-check"></i> ${disp} (${ROLE_LABELS[role] || role})`;
+                    badgeEl.className = role === 'unverified' ? 'status-chip taupe' : 'status-chip lime';
+                    badgeEl.replaceChildren();
+                    const userIcon = document.createElement('i');
+                    userIcon.className = role === 'unverified' ? 'fa-solid fa-user-lock' : 'fa-solid fa-user-check';
+                    badgeEl.appendChild(userIcon);
+                    const statusText = role === 'unverified'
+                        ? ' Perfil não verificado — acesso de gravação bloqueado'
+                        : ` ${disp} (${ROLE_LABELS[role] || role})`;
+                    badgeEl.appendChild(document.createTextNode(statusText));
                 }
                 if (authBtn) {
                     authBtn.innerHTML = '<i class="fa-solid fa-right-from-bracket"></i><span>Sair da Conta</span>';
@@ -21973,15 +21983,11 @@ window.copySnapshotToClipboard = async function () {
                     }
                 }
             } catch (e) {}
-            sbProfile = {
-                id: sbSession.user.id,
-                email: sbSession.user.email || '',
-                full_name: (sbSession.user.user_metadata && sbSession.user.user_metadata.full_name) || (sbSession.user.email || 'Usuário').split('@')[0],
-                role: 'supervisor',
-                active: true
-            };
+            // Perfil ausente ou indisponível: manter a sessão sem privilégios.
+            // A autorização só é concedida após leitura bem-sucedida do perfil no Supabase.
+            sbProfile = null;
             applyRolePermissionsToUI();
-            return sbProfile;
+            return null;
         }
 
         window.openSbLoginModal = function (errMsg) {
