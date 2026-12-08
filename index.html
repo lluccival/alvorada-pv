@@ -10436,12 +10436,17 @@ function updateReadableSummary(payload, nowIso) {
             });
         }
 
-        window.setAppTheme = function (th) {
+        window.setAppTheme = function (th, silent) {
+            const changed = (th && th !== activeTheme);
             applyThemeUI(th);
             try { localStorage.setItem(THEME_LS_KEY, activeTheme); } catch (e) {}
-            renderAll();
-            const names = { 'honda-light': 'Honda Branco (Diretoria)', 'honda-dark': 'Honda Escuro', 'warm': 'Original Warm Glass' };
-            toast('Tema alterado', `Visual ${names[activeTheme] || activeTheme} aplicado.`);
+            if (!silent && !isApplyingCloudPull) {
+                renderAll();
+                if (changed) {
+                    const names = { 'honda-light': 'Honda Branco (Diretoria)', 'honda-dark': 'Honda Escuro', 'warm': 'Original Warm Glass' };
+                    toast('Tema alterado', `Visual ${names[activeTheme] || activeTheme} aplicado.`);
+                }
+            }
         };
 
         function initAppTheme() {
@@ -22264,15 +22269,20 @@ window.copySnapshotToClipboard = async function () {
                     const remoteTs = Number(row.payload.ts) || 0;
                     const localTs = Number(DB && DB.ts) || 0;
                     const appliedVer = Number(localStorage.getItem('alvorada_sb_applied_ver_v1')) || 0;
-                    const isNewer = (!silent) || (remoteVer > appliedVer) || (remoteTs > localTs + 500);
-                    if (isNewer) {
+                    const hasUnappliedRemote = (remoteVer > appliedVer) && (remoteTs > localTs + 250 || appliedVer === 0);
+                    if (hasUnappliedRemote) {
                         isApplyingCloudPull = true;
                         try {
                             applyFullProjectSnapshot(row.payload, true);
                             try { localStorage.setItem('alvorada_sb_applied_ver_v1', String(remoteVer)); } catch (e) {}
+                            if (typeof renderAll === 'function') renderAll();
                         } finally {
                             isApplyingCloudPull = false;
                         }
+                        if (!silent) toast('Dados sincronizados', `Versão v${remoteVer} carregada do Supabase.`);
+                    } else {
+                        try { localStorage.setItem('alvorada_sb_applied_ver_v1', String(remoteVer)); } catch (e) {}
+                        if (!silent) toast('Tudo sincronizado', `Já na versão mais recente (v${remoteVer}).`);
                     }
                 }
                 sbCfg.lastSyncTs = Date.now();
