@@ -692,6 +692,34 @@
             renderOverview();
             triggerFluidMotion(document.getElementById('view-overview'));
         };
+        let ovFlowMode = 'pavs';
+        window.setOvFlowMode = function (md) {
+            ovFlowMode = md;
+            document.querySelectorAll('#ovFlowModePills button').forEach(b => b.classList.toggle('on', b.getAttribute('data-ofm') === md));
+            renderOverview();
+            triggerFluidMotion(document.getElementById('view-overview'));
+        };
+        window.closeLlMenu = function () {
+            const m = document.getElementById('llQuickMenu');
+            const b = document.getElementById('llAvatarMenuBtn');
+            if (m) m.classList.remove('open');
+            if (b) b.setAttribute('aria-expanded', 'false');
+        };
+        window.toggleLlMenu = function (ev) {
+            if (ev) ev.stopPropagation();
+            const m = document.getElementById('llQuickMenu');
+            const b = document.getElementById('llAvatarMenuBtn');
+            if (!m) return;
+            const willOpen = !m.classList.contains('open');
+            m.classList.toggle('open', willOpen);
+            if (b) b.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        };
+        document.addEventListener('click', function (ev) {
+            const wrap = document.getElementById('llMenuWrap');
+            if (wrap && !wrap.contains(ev.target)) {
+                window.closeLlMenu();
+            }
+        });
         window.setKbFilter = function (f) {
             kbFilter = f;
             document.querySelectorAll('#kbFilterChips button').forEach(b => b.classList.toggle('active', b.getAttribute('data-kf') === f));
@@ -948,7 +976,100 @@
                 <td style="text-align:center;"><span class="status-chip lime">${rows.length} PAVs</span></td>
             </tr>`;
 
-            renderOvWaveChart(rows);
+            // 2. Ranking lateral ao lado de Pipeline por faixa de meta
+            const sideRankEl = document.getElementById('ovSideRankList');
+            const sideSubEl = document.getElementById('ovSideRankSub');
+            if (sideSubEl) sideSubEl.textContent = `${scopeName} · ${mLbl}`;
+            if (sideRankEl) {
+                sideRankEl.innerHTML = rows.map((r, i) => {
+                    const rReal = ovScope === 'pecas' ? r.realPecas : (ovScope === 'mo' ? r.realMo : r.realTotal);
+                    const rMeta = ovScope === 'pecas' ? r.metaPecas : (ovScope === 'mo' ? r.metaMo : r.metaTotal);
+                    const rPct = pct(rReal, rMeta);
+                    const chipCls = rPct >= 50 ? 'lime' : (rPct >= 30 ? 'steel' : 'coral');
+                    return `<div class="ov-side-rank-row" onclick="openDealModal('${esc(r.loja)}')">
+                        <span class="ov-side-rank-pos">${i + 1}º</span>
+                        <span class="ov-side-rank-name">${esc(abbrPav(r.loja))}</span>
+                        <div class="ov-side-rank-vals">
+                            <strong>${fmtBRL0(rReal)}</strong>
+                            <span>Meta ${fmtBRL0(rMeta)}</span>
+                        </div>
+                        <span class="status-chip ${chipCls}">${fmtPct(rPct)}</span>
+                    </div>`;
+                }).join('');
+            }
+
+            // 3. Fluxo · Real × Meta · ESTÁTICO (sem valores do lado esquerdo) ao lado de Saúde · Faixas
+            const flowTotalEl = document.getElementById('ovFlowHeroTotal');
+            const flowSubEl = document.getElementById('ovFlowHeroSub');
+            if (flowTotalEl) flowTotalEl.textContent = fmtBRL(scopeReal);
+            if (flowSubEl) flowSubEl.textContent = `${scopeName} · Realizado × Meta (${fmtPct(scopePct)} de ${fmtBRL0(scopeMeta)})`;
+
+            const ovFlowCanvas = document.getElementById('ovFlowChart');
+            if (ovFlowCanvas) {
+                const ctxOv = ovFlowCanvas.getContext('2d');
+                if (charts.ovFlow) charts.ovFlow.destroy();
+                const fLabels = ovFlowMode === '12m'
+                    ? MONTHS.map(m => m.s)
+                    : rows.map(r => abbrPav(r.loja));
+                const fReal = ovFlowMode === '12m'
+                    ? MONTHS.map(m => cRound(((DB.monthsDB[m.k] && DB.monthsDB[m.k].stores) || []).reduce((a, s) => a + (ovScope === 'pecas' ? cRound(s.realPecas) : (ovScope === 'mo' ? cRound(s.realMo) : cRound(cRound(s.realPecas) + cRound(s.realMo)))), 0)))
+                    : rows.map(r => ovScope === 'pecas' ? r.realPecas : (ovScope === 'mo' ? r.realMo : r.realTotal));
+                const fMeta = ovFlowMode === '12m'
+                    ? MONTHS.map(m => cRound(((DB.monthsDB[m.k] && DB.monthsDB[m.k].stores) || []).reduce((a, s) => a + (ovScope === 'pecas' ? cRound(s.metaPecas) : (ovScope === 'mo' ? cRound(s.metaMo) : cRound(cRound(s.metaPecas) + cRound(s.metaMo)))), 0)))
+                    : rows.map(r => ovScope === 'pecas' ? r.metaPecas : (ovScope === 'mo' ? r.metaMo : r.metaTotal));
+
+                const tpOv = getThemePalette();
+                const gOv = ctxOv.createLinearGradient(0, 0, 0, 215);
+                gOv.addColorStop(0, tpOv.primarySoft);
+                gOv.addColorStop(1, tpOv.primaryZero);
+
+                charts.ovFlow = new Chart(ctxOv, {
+                    type: 'line',
+                    plugins: [staticMainLabelsPlugin],
+                    data: {
+                        labels: fLabels,
+                        datasets: [
+                            { label: 'Realizado', data: fReal, borderColor: tpOv.primary, backgroundColor: gOv, fill: true, tension: 0.35, borderWidth: 2.6, pointRadius: 3.5, pointBackgroundColor: tpOv.primary },
+                            { label: 'Meta', data: fMeta, borderColor: tpOv.metaLine, borderDash: [4, 4], fill: false, tension: 0.35, borderWidth: 1.8, pointRadius: 0 }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        animation: false,
+                        plugins: { legend: { labels: { color: tpOv.legendText, usePointStyle: true, font: { size: 11 } } } },
+                        scales: {
+                            x: { grid: { display: false }, ticks: { color: tpOv.tickText, font: { size: 11 } } },
+                            y: { display: false, grid: { display: false } }
+                        }
+                    }
+                });
+            }
+
+            const ovAgingEl = document.getElementById('ovAgingBars');
+            if (ovAgingEl) {
+                const buckets = [
+                    { lbl: 'Acima de 50%', list: rows.filter(r => (ovScope === 'pecas' ? r.atingPecas : (ovScope === 'mo' ? r.atingMo : r.atingTotal)) >= 50), tone: 'good', ico: 'fa-trophy' },
+                    { lbl: '30% até 49%', list: rows.filter(r => { const p = ovScope === 'pecas' ? r.atingPecas : (ovScope === 'mo' ? r.atingMo : r.atingTotal); return p >= 30 && p < 50; }), tone: 'steel', ico: 'fa-chart-line' },
+                    { lbl: 'Abaixo de 30%', list: rows.filter(r => (ovScope === 'pecas' ? r.atingPecas : (ovScope === 'mo' ? r.atingMo : r.atingTotal)) < 30), tone: 'low', ico: 'fa-triangle-exclamation' }
+                ];
+                ovAgingEl.innerHTML = buckets.map(b => {
+                    const vSum = cRound(b.list.reduce((a, r) => a + (ovScope === 'pecas' ? r.realPecas : (ovScope === 'mo' ? r.realMo : r.realTotal)), 0));
+                    const share = pct(b.list.length, rows.length);
+                    return renderPillBarItem({
+                        icon: b.ico,
+                        title: b.lbl,
+                        statusText: `${b.list.length} PAV(s)`,
+                        tone: b.tone,
+                        valMain: fmtBRL0(vSum),
+                        valRef: `${Math.round(share)}%`,
+                        pctWidth: share,
+                        footLeft: b.list.length ? b.list.map(x => abbrPav(x.loja)).slice(0, 4).join(', ') : 'Nenhuma unidade nesta faixa',
+                        footRight: 'Pipeline →',
+                        onclick: "switchView('pipeline')"
+                    });
+                }).join('');
+            }
         }
 
         function renderOvWaveChart(rows) {
@@ -11621,6 +11742,14 @@ window.copySnapshotToClipboard = async function () {
                     authBtn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i><span>Fazer Login</span>';
                 }
             }
+            const llRoleTag = document.getElementById('llMenuRoleTag');
+            if (llRoleTag) llRoleTag.textContent = isAuth ? (ROLE_LABELS[role] || role) : 'Local';
+            const llVaultTag = document.getElementById('llMenuVaultTag');
+            const vaultTxt = document.getElementById('vaultStatusTxt');
+            if (llVaultTag && vaultTxt) llVaultTag.textContent = vaultTxt.textContent || 'Salvo';
+            const llCloudTag = document.getElementById('llMenuCloudTag');
+            const cloudTxt = document.getElementById('cloudStatusTxt');
+            if (llCloudTag && cloudTxt) llCloudTag.textContent = cloudTxt.textContent || 'Off';
         }
 
         function getSbHeaders(useUserToken) {
