@@ -692,24 +692,6 @@
             renderOverview();
             triggerFluidMotion(document.getElementById('view-overview'));
         };
-        let ovFlowMode = 'pavs';
-        window.setOvFlowMode = function (md) {
-            ovFlowMode = md;
-            document.querySelectorAll('#ovFlowModePills button').forEach(b => b.classList.toggle('on', b.getAttribute('data-ofm') === md));
-            renderOverview();
-            triggerFluidMotion(document.getElementById('view-overview'));
-        };
-        window.toggleTopHeaderControls = function () {
-            const row = document.getElementById('topHeaderControlsRow');
-            const btn = document.getElementById('railNotebookToggleBtn');
-            if (!row) return;
-            const willOpen = row.classList.contains('is-collapsed');
-            row.classList.toggle('is-collapsed', !willOpen);
-            if (btn) {
-                btn.classList.toggle('is-open', willOpen);
-                btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-            }
-        };
         window.setKbFilter = function (f) {
             kbFilter = f;
             document.querySelectorAll('#kbFilterChips button').forEach(b => b.classList.toggle('active', b.getAttribute('data-kf') === f));
@@ -821,15 +803,14 @@
             const scopeReal = ovScope === 'pecas' ? sum.rp : (ovScope === 'mo' ? sum.rm : sum.rt);
             const scopeMeta = ovScope === 'pecas' ? sum.mp : (ovScope === 'mo' ? sum.mm : sum.mt);
             const scopePct = pct(scopeReal, scopeMeta);
+            const scopeGap = cRound(Math.max(0, scopeMeta - scopeReal));
+            const scopeRitmo = cRound(scopeReal / dd);
             const scopeName = ovScope === 'pecas' ? 'Peças' : (ovScope === 'mo' ? 'Serviços (MO)' : 'Peças + MO');
 
-            const realEl = document.getElementById('ovKpiReal');
-            if (realEl) realEl.textContent = fmtBRL(sum.rt);
+            document.getElementById('ovKpiReal').textContent = fmtBRL(sum.rt);
             const pctTotBadge = document.getElementById('ovKpiPctBadge');
-            if (pctTotBadge) {
-                pctTotBadge.textContent = fmtPct(sum.ating);
-                pctTotBadge.className = 'ik-badge ' + (sum.ating >= 50 ? 'up' : 'warn');
-            }
+            pctTotBadge.textContent = fmtPct(sum.ating);
+            pctTotBadge.className = 'ik-badge ' + (sum.ating >= 50 ? 'up' : 'warn');
 
             const pecEl = document.getElementById('ovKpiPecas');
             const pecBadge = document.getElementById('ovKpiPecasBadge');
@@ -854,175 +835,120 @@
             if (cPec) cPec.classList.toggle('is-active', ovScope === 'pecas');
             if (cSrv) cSrv.classList.toggle('is-active', ovScope === 'mo');
 
-            const daysTagEl = document.getElementById('ovDaysTag');
-            if (daysTagEl) daysTagEl.textContent = `${dd} / ${dt} dias úteis`;
+            document.getElementById('ovDaysTag').textContent = `${dd} / ${dt} dias úteis`;
 
-            // 1. Ranking de unidades (PAVs) - largura total
-            const rankBodyEl = document.getElementById('ovRankBody');
-            if (rankBodyEl) {
-                rankBodyEl.innerHTML = rows.map((r, i) => {
-                    const chipCls = r.atingTotal >= 50 ? 'lime' : (r.atingTotal >= 30 ? 'steel' : 'coral');
-                    const chipTxt = r.atingTotal >= 100 ? 'Meta Batida' : (r.atingTotal >= 50 ? 'Acima de 50%' : (r.atingTotal >= 30 ? '30% até 49%' : 'Abaixo de 30%'));
-                    return `<tr onclick="openDealModal('${esc(r.loja)}')">
-                        <td><strong style="color:var(--text-3);margin-right:8px;">${i + 1}º</strong><strong>${esc(r.loja)}</strong></td>
-                        <td style="text-align:right;font-weight:800;color:var(--lime);">${fmtBRL(r.realTotal)}</td>
-                        <td style="text-align:right;color:var(--text-2);">${fmtBRL0(r.metaTotal)}</td>
-                        <td style="text-align:right;color:var(--kpi-mo);">${fmtBRL(r.realMo)}</td>
-                        <td style="text-align:right;color:var(--kpi-pecas);">${fmtBRL(r.realPecas)}</td>
-                        <td style="text-align:right;color:var(--text-2);">${dr > 0 ? (fmtBRL0(r.metaDia) + '/d') : (r.gapTotal > 0 ? 'Encerrado' : 'Batida')}</td>
-                        <td style="text-align:center;font-weight:800;">${fmtPct(r.atingTotal)}</td>
-                        <td style="text-align:center;"><span class="status-chip ${chipCls}">${chipTxt}</span></td>
-                    </tr>`;
-                }).join('');
-            }
+            const scopeTagEl = document.getElementById('ovRevScopeTag');
+            if (scopeTagEl) scopeTagEl.textContent = `· ${scopeName.toUpperCase()} · ${mLbl} · ${dd} de ${dt} dias úteis`;
 
-            const rankFootEl = document.getElementById('ovRankFoot');
-            if (rankFootEl) {
-                rankFootEl.innerHTML = `<tr>
-                    <td>TOTAL (${esc(mLbl)})</td>
-                    <td style="text-align:right;color:var(--lime);">${fmtBRL(sum.rt)}</td>
-                    <td style="text-align:right;">${fmtBRL0(sum.mt)}</td>
-                    <td style="text-align:right;color:var(--kpi-mo);">${fmtBRL(sum.rm)}</td>
-                    <td style="text-align:right;color:var(--kpi-pecas);">${fmtBRL(sum.rp)}</td>
-                    <td style="text-align:right;">${fmtBRL0(sum.metaDia)}/d</td>
-                    <td style="text-align:center;">${fmtPct(sum.ating)}</td>
-                    <td style="text-align:center;"><span class="status-chip lime">${rows.length} PAVs</span></td>
-                </tr>`;
-            }
+            const quinzenalCnt = rows.filter(r => {
+                const p = ovScope === 'pecas' ? r.atingPecas : (ovScope === 'mo' ? r.atingMo : r.atingTotal);
+                return p >= 50;
+            }).length;
+            const quinzenalPct = pct(quinzenalCnt, rows.length);
 
-            // 2. Ranking de unidades (PAVs) ao lado de Pipeline por faixa de meta
-            const sideRankEl = document.getElementById('ovSideRankList');
-            const sideSubEl = document.getElementById('ovSideRankSub');
-            if (sideSubEl) sideSubEl.textContent = `${scopeName} · ${mLbl}`;
-            if (sideRankEl) {
-                sideRankEl.innerHTML = rows.map((r, i) => {
-                    const rReal = ovScope === 'pecas' ? r.realPecas : (ovScope === 'mo' ? r.realMo : r.realTotal);
-                    const rMeta = ovScope === 'pecas' ? r.metaPecas : (ovScope === 'mo' ? r.metaMo : r.metaTotal);
-                    const rPct = pct(rReal, rMeta);
-                    const chipCls = rPct >= 50 ? 'lime' : (rPct >= 30 ? 'steel' : 'coral');
-                    return `<div class="ov-side-rank-row" onclick="openDealModal('${esc(r.loja)}')">
-                        <span class="ov-side-rank-pos">${i + 1}º</span>
-                        <span class="ov-side-rank-name">${esc(abbrPav(r.loja))}</span>
-                        <div class="ov-side-rank-vals">
-                            <strong>${fmtBRL0(rReal)}</strong>
-                            <span>Meta ${fmtBRL0(rMeta)}</span>
-                        </div>
-                        <span class="status-chip ${chipCls}">${fmtPct(rPct)}</span>
-                    </div>`;
-                }).join('');
-            }
+            // Faixa de indicadores ao lado da Meta Consolidada
+            document.getElementById('ovRevDataStrip').innerHTML = `
+                <div class="rev-mini-box"><small>Meta Consolidada</small><strong>${fmtBRL0(scopeMeta)}</strong></div>
+                <div class="rev-mini-box"><small>Falta para Alcançar</small><strong style="color:${scopeGap > 0 ? 'var(--neg-text)' : 'var(--pos-text)'};">${scopeGap > 0 ? fmtBRL0(scopeGap) : 'Meta batida'}</strong></div>
+                <div class="rev-mini-box"><small>Ritmo Diário (${dd}d dec.)</small><strong style="color:var(--kpi-mo);">${fmtBRL0(scopeRitmo)}/d</strong></div>
+                <div class="rev-mini-box"><small>Atingiram a Quinzenal (&ge; 50%)</small><strong>${quinzenalCnt} / ${rows.length} PAVs <span style="color:var(--lime);font-size:11.5px;font-weight:800;">· ${fmtPct(quinzenalPct)}</span></strong></div>
+            `;
 
+            // Meta do time · Rede (Card Impactante com breakdown Peças + Serviços)
+            document.getElementById('ovRingBadge').textContent = scopeName;
+            document.getElementById('ovRingSubTitle').textContent = `${mLbl} · ${dd} de ${dt} dias úteis`;
+            document.getElementById('ovRingPct').textContent = Math.round(scopePct) + '%';
+            document.getElementById('ovRingStatusPill').textContent = scopePct >= 100 ? 'Meta Batida' : (scopePct >= 50 ? 'Acima de 50%' : (scopePct >= 30 ? '30% até 49%' : 'Abaixo de 30%'));
+
+            document.getElementById('ovRbPecasPct').textContent = fmtPct(sum.atingPecas);
+            document.getElementById('ovRbPecasBar').style.width = Math.min(100, sum.atingPecas).toFixed(1) + '%';
+            document.getElementById('ovRbPecasReal').textContent = fmtBRL0(sum.rp);
+            document.getElementById('ovRbPecasMeta').textContent = 'Meta ' + fmtBRL0(sum.mp);
+
+            document.getElementById('ovRbMoPct').textContent = fmtPct(sum.atingMo);
+            document.getElementById('ovRbMoBar').style.width = Math.min(100, sum.atingMo).toFixed(1) + '%';
+            document.getElementById('ovRbMoReal').textContent = fmtBRL0(sum.rm);
+            document.getElementById('ovRbMoMeta').textContent = 'Meta ' + fmtBRL0(sum.mm);
+
+            const above50Cnt = rows.filter(r => r.atingTotal >= 50).length;
+            document.getElementById('ovRingReal').textContent = fmtBRL0(scopeReal);
+            document.getElementById('ovRingMeta').textContent = fmtBRL0(scopeMeta);
+            document.getElementById('ovRingGap').textContent = fmtBRL0(scopeGap);
+            const scopeMetaDiaRef = dr > 0 ? cRound(scopeGap / dr) : cRound(scopeMeta / dt);
+            document.getElementById('ovRingRitmo').textContent = fmtBRL0(cRound(scopeReal / dd)) + '/d';
+            document.getElementById('ovRingExig').textContent = dr > 0 ? (fmtBRL0(scopeMetaDiaRef) + '/d') : 'Encerrado';
+            document.getElementById('ovRingAbove50').textContent = `${above50Cnt} / ${rows.length}`;
+
+            document.getElementById('ovRingFoot').textContent = scopeGap > 0
+                ? (dr > 0
+                    ? `Faltam ${fmtBRL(scopeGap)} para 100% da meta (${dr} dias úteis restantes · ${fmtBRL0(scopeMetaDiaRef)}/dia)`
+                    : `Mês encerrado · Diferença final de ${fmtBRL(scopeGap)} (meta média ${fmtBRL0(scopeMetaDiaRef)}/dia)`)
+                : `Meta superada em +${fmtBRL(cRound(scopeReal - scopeMeta))}!`;
+            const circ = 2 * Math.PI * 66;
+            const offset = circ * (1 - Math.min(100, scopePct) / 100);
+            document.getElementById('ovRingArc').setAttribute('stroke-dashoffset', offset.toFixed(1));
+
+            // Pipeline por faixa de meta (3 opções exatas: <30%, 30%-49%, >=50%)
             const stages = [
                 { id: 'below30', name: 'Abaixo de 30%', color: getThemePalette().funnelBelow },
                 { id: 'upto49',  name: '30% até 49%',   color: getThemePalette().funnelMid },
                 { id: 'above50', name: 'Acima de 50%',  color: getThemePalette().funnelTop }
             ];
-            const funnelTotEl = document.getElementById('ovFunnelTotal');
-            if (funnelTotEl) funnelTotEl.textContent = fmtBRL0(sum.rt);
+            document.getElementById('ovFunnelTotal').textContent = fmtBRL0(sum.rt);
             const stAgg = stages.map(st => {
                 const list = rows.filter(r => r.stage === st.id);
                 const val = cRound(list.reduce((a, r) => a + r.realTotal, 0));
                 return { ...st, count: list.length, val, share: pct(val, sum.rt) };
             });
 
-            const stackedBarEl = document.getElementById('ovStackedBar');
-            if (stackedBarEl) {
-                stackedBarEl.innerHTML = stAgg
-                    .filter(s => s.count > 0)
-                    .map(s => `<div class="stacked-seg" style="width:${Math.max(10, s.share).toFixed(1)}%;background:${s.color};" title="${s.name}: ${fmtBRL(s.val)}"></div>`)
-                    .join('');
-            }
+            document.getElementById('ovStackedBar').innerHTML = stAgg
+                .filter(s => s.count > 0)
+                .map(s => `<div class="stacked-seg" style="width:${Math.max(10, s.share).toFixed(1)}%;background:${s.color};" title="${s.name}: ${fmtBRL(s.val)}"></div>`)
+                .join('');
 
             const stageToneMap = { below30: 'low', upto49: 'steel', above50: 'good' };
             const stageIcoMap  = { below30: 'fa-triangle-exclamation', upto49: 'fa-chart-line', above50: 'fa-trophy' };
-            const funnelRowsEl = document.getElementById('ovFunnelRows');
-            if (funnelRowsEl) {
-                funnelRowsEl.innerHTML = stAgg.map(s => renderPillBarItem({
-                    icon: stageIcoMap[s.id] || 'fa-layer-group',
-                    title: s.name,
-                    statusText: `${s.count} PAV(s)`,
-                    tone: stageToneMap[s.id] || 'steel',
-                    valMain: fmtBRL0(s.val),
-                    valRef: `de ${fmtBRL0(sum.rt)}`,
-                    pctWidth: s.share,
-                    footLeft: `${Math.round(s.share)}% do faturamento da rede`,
-                    footRight: 'Ver Kanban →',
-                    onclick: "switchView('pipeline')"
-                })).join('');
-            }
+            document.getElementById('ovFunnelRows').innerHTML = stAgg.map(s => renderPillBarItem({
+                icon: stageIcoMap[s.id] || 'fa-layer-group',
+                title: s.name,
+                statusText: `${s.count} PAV(s)`,
+                tone: stageToneMap[s.id] || 'steel',
+                valMain: fmtBRL0(s.val),
+                valRef: `de ${fmtBRL0(sum.rt)}`,
+                pctWidth: s.share,
+                footLeft: `${Math.round(s.share)}% do faturamento da rede`,
+                footRight: 'Ver Kanban →',
+                onclick: "switchView('pipeline')"
+            })).join('');
 
-            // 3. Fluxo · Real × Meta · ESTÁTICO (sem valores do lado esquerdo) ao lado de Saúde · Faixas
-            const flowTotalEl = document.getElementById('ovFlowHeroTotal');
-            const flowSubEl = document.getElementById('ovFlowHeroSub');
-            if (flowTotalEl) flowTotalEl.textContent = fmtBRL(scopeReal);
-            if (flowSubEl) flowSubEl.textContent = `${scopeName} · Realizado × Meta (${fmtPct(scopePct)} de ${fmtBRL0(scopeMeta)})`;
+            // Ranking table
+            document.getElementById('ovRankBody').innerHTML = rows.map((r, i) => {
+                const chipCls = r.atingTotal >= 50 ? 'lime' : (r.atingTotal >= 30 ? 'steel' : 'coral');
+                const chipTxt = r.atingTotal >= 100 ? 'Meta Batida' : (r.atingTotal >= 50 ? 'Acima de 50%' : (r.atingTotal >= 30 ? '30% até 49%' : 'Abaixo de 30%'));
+                return `<tr onclick="openDealModal('${esc(r.loja)}')">
+                    <td><strong style="color:var(--text-3);margin-right:8px;">${i + 1}º</strong><strong>${esc(r.loja)}</strong></td>
+                    <td style="text-align:right;font-weight:800;color:var(--lime);">${fmtBRL(r.realTotal)}</td>
+                    <td style="text-align:right;color:var(--text-2);">${fmtBRL0(r.metaTotal)}</td>
+                    <td style="text-align:right;color:var(--kpi-mo);">${fmtBRL(r.realMo)}</td>
+                    <td style="text-align:right;color:var(--kpi-pecas);">${fmtBRL(r.realPecas)}</td>
+                    <td style="text-align:right;color:var(--text-2);">${dr > 0 ? (fmtBRL0(r.metaDia) + '/d') : (r.gapTotal > 0 ? 'Encerrado' : 'Batida')}</td>
+                    <td style="text-align:center;font-weight:800;">${fmtPct(r.atingTotal)}</td>
+                    <td style="text-align:center;"><span class="status-chip ${chipCls}">${chipTxt}</span></td>
+                </tr>`;
+            }).join('');
 
-            const ovFlowCanvas = document.getElementById('ovFlowChart');
-            if (ovFlowCanvas) {
-                const ctxOv = ovFlowCanvas.getContext('2d');
-                if (charts.ovFlow) charts.ovFlow.destroy();
-                const fLabels = ovFlowMode === '12m'
-                    ? MONTHS.map(m => m.s)
-                    : rows.map(r => abbrPav(r.loja));
-                const fReal = ovFlowMode === '12m'
-                    ? MONTHS.map(m => cRound(((DB.monthsDB[m.k] && DB.monthsDB[m.k].stores) || []).reduce((a, s) => a + (ovScope === 'pecas' ? cRound(s.realPecas) : (ovScope === 'mo' ? cRound(s.realMo) : cRound(cRound(s.realPecas) + cRound(s.realMo)))), 0)))
-                    : rows.map(r => ovScope === 'pecas' ? r.realPecas : (ovScope === 'mo' ? r.realMo : r.realTotal));
-                const fMeta = ovFlowMode === '12m'
-                    ? MONTHS.map(m => cRound(((DB.monthsDB[m.k] && DB.monthsDB[m.k].stores) || []).reduce((a, s) => a + (ovScope === 'pecas' ? cRound(s.metaPecas) : (ovScope === 'mo' ? cRound(s.metaMo) : cRound(cRound(s.metaPecas) + cRound(s.metaMo)))), 0)))
-                    : rows.map(r => ovScope === 'pecas' ? r.metaPecas : (ovScope === 'mo' ? r.metaMo : r.metaTotal));
+            document.getElementById('ovRankFoot').innerHTML = `<tr>
+                <td>TOTAL (${esc(mLbl)})</td>
+                <td style="text-align:right;color:var(--lime);">${fmtBRL(sum.rt)}</td>
+                <td style="text-align:right;">${fmtBRL0(sum.mt)}</td>
+                <td style="text-align:right;color:var(--kpi-mo);">${fmtBRL(sum.rm)}</td>
+                <td style="text-align:right;color:var(--kpi-pecas);">${fmtBRL(sum.rp)}</td>
+                <td style="text-align:right;">${fmtBRL0(sum.metaDia)}/d</td>
+                <td style="text-align:center;">${fmtPct(sum.ating)}</td>
+                <td style="text-align:center;"><span class="status-chip lime">${rows.length} PAVs</span></td>
+            </tr>`;
 
-                const tpOv = getThemePalette();
-                const gOv = ctxOv.createLinearGradient(0, 0, 0, 215);
-                gOv.addColorStop(0, tpOv.primarySoft);
-                gOv.addColorStop(1, tpOv.primaryZero);
-
-                charts.ovFlow = new Chart(ctxOv, {
-                    type: 'line',
-                    plugins: [staticMainLabelsPlugin],
-                    data: {
-                        labels: fLabels,
-                        datasets: [
-                            { label: 'Realizado', data: fReal, borderColor: tpOv.primary, backgroundColor: gOv, fill: true, tension: 0.35, borderWidth: 2.6, pointRadius: 3.5, pointBackgroundColor: tpOv.primary },
-                            { label: 'Meta', data: fMeta, borderColor: tpOv.metaLine, borderDash: [4, 4], fill: false, tension: 0.35, borderWidth: 1.8, pointRadius: 0 }
-                        ]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        animation: false,
-                        plugins: { legend: { labels: { color: tpOv.legendText, usePointStyle: true, font: { size: 11 } } } },
-                        scales: {
-                            x: { grid: { display: false }, ticks: { color: tpOv.tickText, font: { size: 11 } } },
-                            y: { display: false, grid: { display: false } }
-                        }
-                    }
-                });
-            }
-
-            const ovAgingEl = document.getElementById('ovAgingBars');
-            if (ovAgingEl) {
-                const buckets = [
-                    { lbl: 'Acima de 50%', list: rows.filter(r => (ovScope === 'pecas' ? r.atingPecas : (ovScope === 'mo' ? r.atingMo : r.atingTotal)) >= 50), tone: 'good', ico: 'fa-trophy' },
-                    { lbl: '30% até 49%', list: rows.filter(r => { const p = ovScope === 'pecas' ? r.atingPecas : (ovScope === 'mo' ? r.atingMo : r.atingTotal); return p >= 30 && p < 50; }), tone: 'steel', ico: 'fa-chart-line' },
-                    { lbl: 'Abaixo de 30%', list: rows.filter(r => (ovScope === 'pecas' ? r.atingPecas : (ovScope === 'mo' ? r.atingMo : r.atingTotal)) < 30), tone: 'low', ico: 'fa-triangle-exclamation' }
-                ];
-                ovAgingEl.innerHTML = buckets.map(b => {
-                    const vSum = cRound(b.list.reduce((a, r) => a + (ovScope === 'pecas' ? r.realPecas : (ovScope === 'mo' ? r.realMo : r.realTotal)), 0));
-                    const share = pct(b.list.length, rows.length);
-                    return renderPillBarItem({
-                        icon: b.ico,
-                        title: b.lbl,
-                        statusText: `${b.list.length} PAV(s)`,
-                        tone: b.tone,
-                        valMain: fmtBRL0(vSum),
-                        valRef: `${Math.round(share)}%`,
-                        pctWidth: share,
-                        footLeft: b.list.length ? b.list.map(x => abbrPav(x.loja)).slice(0, 4).join(', ') : 'Nenhuma unidade nesta faixa',
-                        footRight: 'Pipeline →',
-                        onclick: "switchView('pipeline')"
-                    });
-                }).join('');
-            }
+            renderOvWaveChart(rows);
         }
 
         function renderOvWaveChart(rows) {
@@ -11695,14 +11621,6 @@ window.copySnapshotToClipboard = async function () {
                     authBtn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i><span>Fazer Login</span>';
                 }
             }
-            const llRoleTag = document.getElementById('llMenuRoleTag');
-            if (llRoleTag) llRoleTag.textContent = isAuth ? (ROLE_LABELS[role] || role) : 'Local';
-            const llVaultTag = document.getElementById('llMenuVaultTag');
-            const vaultTxt = document.getElementById('vaultStatusTxt');
-            if (llVaultTag && vaultTxt) llVaultTag.textContent = vaultTxt.textContent || 'Salvo';
-            const llCloudTag = document.getElementById('llMenuCloudTag');
-            const cloudTxt = document.getElementById('cloudStatusTxt');
-            if (llCloudTag && cloudTxt) llCloudTag.textContent = cloudTxt.textContent || 'Off';
         }
 
         function getSbHeaders(useUserToken) {
