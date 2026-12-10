@@ -1355,88 +1355,51 @@
                     </div>
                 </div>
 
-                <!-- 1. Receita · PAVs (Card principal de barras 2 colunas da versão do print) -->
-                <div id="ovRevCard" class="glass-card">
-                    <div class="ck-glass-head" style="margin-bottom:12px;">
-                        <div class="ck-glass-id">
-                            <span class="ck-dot-sq"></span>
-                            <span class="ck-glass-title" title="Receita · PAVs">Receita · PAVs</span>
-                            <span id="ovRevScopeTag" class="ck-glass-kpi-tag">· PEÇAS + MO · Dezembro / 2026 · 2 de 24 dias úteis</span>
+                <!-- 1. Ranking de unidades (PAVs) -->
+                <div id="ovRankCard" class="glass-card">
+                    <div class="card-head" style="margin-bottom:8px;">
+                        <div>
+                            <div class="card-kicker">Ranking de unidades (PAVs)</div>
+                            <div class="card-sub" style="margin-top:0;">Clique em qualquer PAV para editar metas, realizados ou ajustar etapa no pipeline.</div>
                         </div>
                         <div class="ck-head-right">
-                            <div class="seg-pills" id="ovScopePills">
-                                <button type="button" class="on" data-sc="total" onclick="setOvScope('total')">Total</button>
-                                <button type="button" data-sc="pecas" onclick="setOvScope('pecas')">Peças</button>
-                                <button type="button" data-sc="mo" onclick="setOvScope('mo')">Serviços</button>
-                            </div>
-                            <div class="seg-pills" id="ovModePills">
-                                <button type="button" class="on" data-md="pavs" onclick="setOvMode('pavs')">Barras PAVs</button>
-                                <button type="button" data-md="12m" onclick="setOvMode('12m')">Evolução 12M</button>
-                            </div>
-                            <button type="button" class="btn-glass" style="height:28px;padding:0 10px;font-size:10.5px;" onclick="document.getElementById('dedPecasInput').click()" title="Subir planilha de Peças"><i class="fa-solid fa-file-arrow-up" style="color:var(--lime);"></i><span>Subir Peças</span></button>
-                            <button type="button" class="btn-glass" style="height:28px;padding:0 10px;font-size:10.5px;" onclick="document.getElementById('dedServicosInput').click()" title="Subir planilha de Serviços"><i class="fa-solid fa-file-arrow-up" style="color:var(--kpi-mo);"></i><span>Subir Serviços</span></button>
-                            <button type="button" class="chart-present-btn" data-present-card="ovRevCard" onclick="toggleChartMeeting('ovRevCard', 'Receita PAVs')" title="Abrir em Modo Reunião (Tela Cheia)"><i class="fa-solid fa-expand"></i></button><button type="button" class="chart-print-btn" onclick="printSpecificChart('ovRevCard', 'Receita_PAVs')" title="Imprimir"><i class="fa-solid fa-print"></i></button><button type="button" class="chart-snap-btn" onclick="openChartSnapshot('ovRevCard', 'Receita_PAVs')" title="Gerar foto HD"><i class="fa-solid fa-camera"></i></button>
+                            <span id="ovDaysTag" class="status-chip lime tnum">5 / 24 dias úteis</span>
+                            <button type="button" class="chart-present-btn" data-present-card="ovRankCard" onclick="toggleChartMeeting('ovRankCard', 'Ranking Unidades PAVs')" title="Abrir este gráfico em Modo Reunião (Tela Cheia)"><i class="fa-solid fa-expand"></i></button><button type="button" class="chart-print-btn" onclick="printSpecificChart('ovRankCard', 'Ranking_Unidades_PAVs')" title="Imprimir este gráfico específico"><i class="fa-solid fa-print"></i></button><button type="button" class="chart-snap-btn" onclick="openChartSnapshot('ovRankCard', 'Ranking_Unidades_PAVs')" title="Gerar foto HD deste ranking"><i class="fa-solid fa-camera"></i></button>
                         </div>
                     </div>
-                    <div id="ovRevDataStrip" class="rev-data-strip tnum"></div>
-                    <div id="ovCatBarsWrap" class="cat-bars-grid tnum"></div>
+                    <div style="overflow-x:auto;">
+                        <table class="rank-table tnum">
+                            <thead>
+                                <tr>
+                                    <th>Pos. / PAV</th>
+                                    <th style="text-align:right;">Realizado Total</th>
+                                    <th style="text-align:right;">Meta Total</th>
+                                    <th style="text-align:right;">Real. Serviços</th>
+                                    <th style="text-align:right;">Real. Peças</th>
+                                    <th style="text-align:right;">Meta / Dia</th>
+                                    <th style="text-align:center;">% Geral</th>
+                                    <th style="text-align:center;">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ovRankBody"></tbody>
+                            <tfoot id="ovRankFoot"></tfoot>
+                        </table>
+                    </div>
                 </div>
 
-                <!-- 2. Meta do time · Rede + Pipeline por faixa de meta -->
+                <!-- 2. Ranking de unidades (PAVs) ao lado de Pipeline por faixa de meta -->
                 <div class="overview-split">
-                    <div id="ovRingCard" class="glass-card lime-hero">
-                        <div class="card-head">
+                    <div id="ovSideRankCard" class="glass-card">
+                        <div class="card-head" style="margin-bottom:8px;">
                             <div>
-                                <div class="card-kicker" style="color:rgba(255,255,255,0.88);font-weight:800;">Meta do time · Rede</div>
-                                <div id="ovRingSubTitle" style="font-size:11px;color:rgba(236,245,240,0.75);font-weight:600;">Dezembro / 2026 · 2 de 24 dias úteis</div>
+                                <div class="card-kicker">Ranking de unidades (PAVs)</div>
+                                <div id="ovSideRankSub" class="card-sub" style="margin-top:0;">Desempenho por PAV · clique para editar</div>
                             </div>
                             <div class="ck-head-right">
-                                <span id="ovRingBadge" class="status-chip" style="background:rgba(0,0,0,0.28);color:#fff;">Peças + MO</span>
-                                <button type="button" class="chart-present-btn" data-present-card="ovRingCard" onclick="toggleChartMeeting('ovRingCard', 'Meta do Time Rede')" title="Abrir em Modo Reunião (Tela Cheia)"><i class="fa-solid fa-expand"></i></button><button type="button" class="chart-print-btn" onclick="printSpecificChart('ovRingCard', 'Meta_do_Time_Rede')" title="Imprimir"><i class="fa-solid fa-print"></i></button><button type="button" class="chart-snap-btn" onclick="openChartSnapshot('ovRingCard', 'Meta_do_Time_Rede')" title="Gerar foto HD"><i class="fa-solid fa-camera"></i></button>
+                                <button type="button" class="chart-present-btn" data-present-card="ovSideRankCard" onclick="toggleChartMeeting('ovSideRankCard', 'Ranking PAVs Lateral')" title="Abrir em Modo Reunião (Tela Cheia)"><i class="fa-solid fa-expand"></i></button><button type="button" class="chart-print-btn" onclick="printSpecificChart('ovSideRankCard', 'Ranking_PAVs_Lateral')" title="Imprimir"><i class="fa-solid fa-print"></i></button><button type="button" class="chart-snap-btn" onclick="openChartSnapshot('ovSideRankCard', 'Ranking_PAVs_Lateral')" title="Gerar foto HD"><i class="fa-solid fa-camera"></i></button>
                             </div>
                         </div>
-                        <div class="ring-box">
-                            <div class="ring-hero-top">
-                                <div class="ring-svg-wrap">
-                                    <svg viewBox="0 0 164 164">
-                                        <circle cx="82" cy="82" r="66" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="14"></circle>
-                                        <circle id="ovRingArc" cx="82" cy="82" r="66" fill="none" stroke="#c4d62e" stroke-width="14" stroke-linecap="round" stroke-dasharray="414.69" stroke-dashoffset="265"></circle>
-                                    </svg>
-                                    <div class="ring-center">
-                                        <span id="ovRingPct" class="ring-pct tnum">36%</span>
-                                        <span class="ring-sub">atingido</span>
-                                        <span id="ovRingStatusPill" class="ring-status-pill">No Ritmo</span>
-                                    </div>
-                                </div>
-                                <div class="ring-breakdown tnum">
-                                    <div class="rb-row">
-                                        <div class="rb-head">
-                                            <span><i class="fa-solid fa-gears" style="color:var(--kpi-pecas);margin-right:5px;"></i>Peças</span>
-                                            <span id="ovRbPecasPct">0,0%</span>
-                                        </div>
-                                        <div class="rb-track"><div id="ovRbPecasBar" class="rb-fill" style="width:0%;background:linear-gradient(90deg,#c45633,#f08e69);"></div></div>
-                                        <div class="rb-sub"><span id="ovRbPecasReal">R$ 0</span><span id="ovRbPecasMeta">Meta R$ 0</span></div>
-                                    </div>
-                                    <div class="rb-row">
-                                        <div class="rb-head">
-                                            <span><i class="fa-solid fa-screwdriver-wrench" style="color:var(--kpi-mo);margin-right:5px;"></i>Serviços (MO)</span>
-                                            <span id="ovRbMoPct">0,0%</span>
-                                        </div>
-                                        <div class="rb-track"><div id="ovRbMoBar" class="rb-fill" style="width:0%;background:linear-gradient(90deg,#3e648a,#7db4e8);"></div></div>
-                                        <div class="rb-sub"><span id="ovRbMoReal">R$ 0</span><span id="ovRbMoMeta">Meta R$ 0</span></div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="ring-stats-6 tnum">
-                                <div class="ring-stat-mini"><small>Realizado</small><strong id="ovRingReal">R$ 0</strong></div>
-                                <div class="ring-stat-mini"><small>Meta Total</small><strong id="ovRingMeta">R$ 0</strong></div>
-                                <div class="ring-stat-mini"><small>Falta (Gap)</small><strong id="ovRingGap" style="color:#ffb294;">R$ 0</strong></div>
-                                <div class="ring-stat-mini"><small>Ritmo Atual</small><strong id="ovRingRitmo">R$ 0/d</strong></div>
-                                <div class="ring-stat-mini"><small>Exigido / Dia</small><strong id="ovRingExig" style="color:#e4f74f;">R$ 0/d</strong></div>
-                                <div class="ring-stat-mini"><small>PAVs &ge; 50%</small><strong id="ovRingAbove50">0 / 9</strong></div>
-                            </div>
-                            <div id="ovRingFoot" class="ring-foot tnum">Calculando ritmo diário da rede...</div>
-                        </div>
+                        <div id="ovSideRankList" class="ov-side-rank-list tnum"></div>
                     </div>
 
                     <div id="ovFunnelCard" class="glass-card">
@@ -1449,7 +1412,7 @@
                                 <button class="btn-glass" style="height:30px;font-size:11px;" onclick="switchView('pipeline')">
                                     Abrir Kanban <i class="fa-solid fa-arrow-right"></i>
                                 </button>
-                                <button type="button" class="chart-present-btn" data-present-card="ovFunnelCard" onclick="toggleChartMeeting('ovFunnelCard', 'Pipeline Faixa Meta')" title="Abrir em Modo Reunião (Tela Cheia)"><i class="fa-solid fa-expand"></i></button><button type="button" class="chart-print-btn" onclick="printSpecificChart('ovFunnelCard', 'Pipeline_Faixa_Meta')" title="Imprimir"><i class="fa-solid fa-print"></i></button><button type="button" class="chart-snap-btn" onclick="openChartSnapshot('ovFunnelCard', 'Pipeline_Faixa_Meta')" title="Gerar foto HD"><i class="fa-solid fa-camera"></i></button>
+                                <button type="button" class="chart-present-btn" data-present-card="ovFunnelCard" onclick="toggleChartMeeting('ovFunnelCard', 'Pipeline Faixa Meta')" title="Abrir este gráfico em Modo Reunião (Tela Cheia)"><i class="fa-solid fa-expand"></i></button><button type="button" class="chart-print-btn" onclick="printSpecificChart('ovFunnelCard', 'Pipeline_Faixa_Meta')" title="Imprimir este gráfico específico"><i class="fa-solid fa-print"></i></button><button type="button" class="chart-snap-btn" onclick="openChartSnapshot('ovFunnelCard', 'Pipeline_Faixa_Meta')" title="Gerar foto HD deste gráfico"><i class="fa-solid fa-camera"></i></button>
                             </div>
                         </div>
                         <div id="ovStackedBar" class="stacked-bar"></div>
@@ -1457,7 +1420,7 @@
                     </div>
                 </div>
 
-                <!-- 3. Fluxo · Real × Meta + Saúde · Faixas -->
+                <!-- 3. Fluxo · Real × Meta · ESTÁTICO (sem valores do lado esquerdo) ao lado de Saúde · Faixas -->
                 <div class="overview-split">
                     <div id="ovFlowCard" class="glass-card">
                         <div class="card-head">

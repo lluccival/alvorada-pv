@@ -949,7 +949,54 @@
                 onclick: "switchView('pipeline')"
             })).join('');
 
-            renderOvWaveChart(rows);
+            // Ranking table
+            document.getElementById('ovRankBody').innerHTML = rows.map((r, i) => {
+                const chipCls = r.atingTotal >= 50 ? 'lime' : (r.atingTotal >= 30 ? 'steel' : 'coral');
+                const chipTxt = r.atingTotal >= 100 ? 'Meta Batida' : (r.atingTotal >= 50 ? 'Acima de 50%' : (r.atingTotal >= 30 ? '30% até 49%' : 'Abaixo de 30%'));
+                return `<tr onclick="openDealModal('${esc(r.loja)}')">
+                    <td><strong style="color:var(--text-3);margin-right:8px;">${i + 1}º</strong><strong>${esc(r.loja)}</strong></td>
+                    <td style="text-align:right;font-weight:800;color:var(--lime);">${fmtBRL(r.realTotal)}</td>
+                    <td style="text-align:right;color:var(--text-2);">${fmtBRL0(r.metaTotal)}</td>
+                    <td style="text-align:right;color:var(--kpi-mo);">${fmtBRL(r.realMo)}</td>
+                    <td style="text-align:right;color:var(--kpi-pecas);">${fmtBRL(r.realPecas)}</td>
+                    <td style="text-align:right;color:var(--text-2);">${dr > 0 ? (fmtBRL0(r.metaDia) + '/d') : (r.gapTotal > 0 ? 'Encerrado' : 'Batida')}</td>
+                    <td style="text-align:center;font-weight:800;">${fmtPct(r.atingTotal)}</td>
+                    <td style="text-align:center;"><span class="status-chip ${chipCls}">${chipTxt}</span></td>
+                </tr>`;
+            }).join('');
+
+            document.getElementById('ovRankFoot').innerHTML = `<tr>
+                <td>TOTAL (${esc(mLbl)})</td>
+                <td style="text-align:right;color:var(--lime);">${fmtBRL(sum.rt)}</td>
+                <td style="text-align:right;">${fmtBRL0(sum.mt)}</td>
+                <td style="text-align:right;color:var(--kpi-mo);">${fmtBRL(sum.rm)}</td>
+                <td style="text-align:right;color:var(--kpi-pecas);">${fmtBRL(sum.rp)}</td>
+                <td style="text-align:right;">${fmtBRL0(sum.metaDia)}/d</td>
+                <td style="text-align:center;">${fmtPct(sum.ating)}</td>
+                <td style="text-align:center;"><span class="status-chip lime">${rows.length} PAVs</span></td>
+            </tr>`;
+
+            // 2. Ranking lateral ao lado de Pipeline por faixa de meta
+            const sideRankEl = document.getElementById('ovSideRankList');
+            const sideSubEl = document.getElementById('ovSideRankSub');
+            if (sideSubEl) sideSubEl.textContent = `${scopeName} · ${mLbl}`;
+            if (sideRankEl) {
+                sideRankEl.innerHTML = rows.map((r, i) => {
+                    const rReal = ovScope === 'pecas' ? r.realPecas : (ovScope === 'mo' ? r.realMo : r.realTotal);
+                    const rMeta = ovScope === 'pecas' ? r.metaPecas : (ovScope === 'mo' ? r.metaMo : r.metaTotal);
+                    const rPct = pct(rReal, rMeta);
+                    const chipCls = rPct >= 50 ? 'lime' : (rPct >= 30 ? 'steel' : 'coral');
+                    return `<div class="ov-side-rank-row" onclick="openDealModal('${esc(r.loja)}')">
+                        <span class="ov-side-rank-pos">${i + 1}º</span>
+                        <span class="ov-side-rank-name">${esc(abbrPav(r.loja))}</span>
+                        <div class="ov-side-rank-vals">
+                            <strong>${fmtBRL0(rReal)}</strong>
+                            <span>Meta ${fmtBRL0(rMeta)}</span>
+                        </div>
+                        <span class="status-chip ${chipCls}">${fmtPct(rPct)}</span>
+                    </div>`;
+                }).join('');
+            }
 
             // 3. Fluxo · Real × Meta · ESTÁTICO (sem valores do lado esquerdo) ao lado de Saúde · Faixas
             const flowTotalEl = document.getElementById('ovFlowHeroTotal');
