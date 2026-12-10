@@ -1205,8 +1205,6 @@
         <!-- MENU LATERAL SLIM EM VIDRO (00:01-00:12 DO VÍDEO) -->
         <aside class="left-rail" aria-label="Atalhos rápidos">
             <div class="rail-group">
-                <button type="button" id="railNotebookToggleBtn" class="rail-btn rail-notebook-btn" onclick="toggleTopHeaderControls()" aria-expanded="false" aria-controls="topHeaderControlsRow" title="Mostrar / Recolher barra superior (Mês, Tema, Relatório, Atualizar Dados e Ferramentas)"><i class="fa-solid fa-book"></i></button>
-                <div class="rail-sep"></div>
                 <button class="rail-btn active" data-view-btn="overview" onclick="switchView('overview')" title="Visão geral"><i class="fa-solid fa-house"></i></button>
                 <button class="rail-btn" data-view-btn="pipeline" onclick="switchView('pipeline')" title="Pipeline Kanban"><i class="fa-solid fa-table-columns"></i></button>
                 <button class="rail-btn" data-view-btn="kpis" onclick="switchView('kpis')" title="Gráficos KPIs &amp; Simulador"><i class="fa-solid fa-chart-column"></i></button>
@@ -1239,7 +1237,7 @@
         <div class="main-col">
             <!-- TOP NAVBAR FLUTUANTE (2 LINHAS EQUILIBRADAS) -->
             <header class="top-nav">
-                <div class="top-nav-row1 is-collapsed" id="topHeaderControlsRow">
+                <div class="top-nav-row1">
                     <div class="brand-pill" onclick="switchView('overview')">
                     <div class="brand-logo"><img src="data:image/png;base64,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" alt="Alvorada Motos"></div>
                     <div class="brand-name">ALVORADA MOTOS<small>Honda Pós-Venda</small></div>
@@ -1265,28 +1263,8 @@
                         <button type="button" class="theme-sw-btn" data-th="honda-dark" onclick="setAppTheme('honda-dark')" title="Tema Honda Preto &amp; Vermelho"><i class="theme-dot t-hdark"></i><span>Honda</span></button>
                         <button type="button" class="theme-sw-btn" data-th="warm" onclick="setAppTheme('warm')" title="Tema Original Escuro Quente"><i class="theme-dot t-warm"></i><span>Original</span></button>
                     </div>
-                    <button type="button" id="zeroMonthBtn" data-perm="admin" class="btn-glass btn-zero-month" onclick="openZeroMonthModal()" title="Zerar realizados, agendamentos ou metas do mês selecionado">
-                        <i class="fa-solid fa-eraser"></i><span>Zerar Mês</span>
-                    </button>
                     <button type="button" class="pedidos-trigger-btn" onclick="openPedidosWorkspace()" title="Abrir área separada de Pedidos Oficina (Fardamentos, Limpeza, Ferramentas e Materiais)">
                         <i class="fa-solid fa-box-open"></i><span>Pedidos Oficina</span>
-                    </button>
-                    <button type="button" id="sbUserPillBtn" class="sb-user-pill" onclick="openSbSecurityModal('status')" title="Conta, Permissões, Histórico de Alterações e Backups no Supabase">
-                        <i class="fa-solid fa-user-shield" style="color:var(--pos);"></i>
-                        <span id="sbUserPillName">Entrar</span>
-                        <span id="sbUserPillRole" class="sb-role-tag local">Local</span>
-                    </button>
-                    <button type="button" id="vaultStatusBtn" class="vault-pill-btn" onclick="openVaultModal()" title="Cofre Permanente: salvar HTML atualizado com dados ou exportar/restaurar backup completo">
-                        <i class="fa-solid fa-shield-halved"></i>
-                        <span id="vaultStatusTxt">Salvo</span>
-                    </button>
-                    <button type="button" id="cloudStatusBtn" class="cloud-pill-btn" onclick="openCloudSyncModal()" title="Configurar salvamento automático em nuvem (Google Sheets)">
-                        <span class="cloud-dot"></span>
-                        <i class="fa-solid fa-cloud"></i>
-                        <span id="cloudStatusTxt">Nuvem Off</span>
-                    </button>
-                    <button type="button" class="btn-glass" onclick="enterMeetingMode()" title="Iniciar Modo Reunião em tela cheia">
-                        <i class="fa-solid fa-tv" style="color:var(--lime);"></i><span>Modo Reunião</span>
                     </button>
                     <button type="button" class="btn-glass" onclick="openExecReportModal(0)" title="Abrir Relatório Executivo completo (KPIs Chave + Agendamentos + Equipes)">
                         <i class="fa-solid fa-file-lines" style="color:var(--lime);"></i><span>Gerar Relatório</span>
@@ -1294,10 +1272,44 @@
                     <button type="button" class="btn-lime" onclick="openUploadCenterModal()" title="Atualizar dados subindo as planilhas de Peças, Serviços e Agendamentos">
                         <i class="fa-solid fa-cloud-arrow-up"></i><span>Atualizar Dados</span>
                     </button>
-                    <button class="icon-circle-btn" onclick="exportToExcel()" title="Exportar Excel">
-                        <i class="fa-solid fa-download"></i>
-                    </button>
-                    <div class="avatar-badge" title="Lucival Lourenço · Supervisor de Oficina">LL</div>
+                    <div class="ll-menu-wrap" id="llMenuWrap">
+                        <button type="button" id="llAvatarMenuBtn" class="avatar-badge ll-menu-btn" onclick="toggleLlMenu(event)" aria-expanded="false" aria-controls="llQuickMenu" title="Mais opções, conta, segurança e ferramentas · Lucival Lourenço">LL</button>
+                        <div id="llQuickMenu" class="ll-quick-menu" role="menu">
+                            <div class="ll-menu-head">
+                                <strong>Lucival Lourenço</strong>
+                                <span>Supervisor de Oficina · Ações Rápidas</span>
+                            </div>
+                            <button type="button" class="ll-menu-item" role="menuitem" onclick="closeLlMenu(); openSbSecurityModal('status')">
+                                <i class="fa-solid fa-user-shield" style="color:var(--pos);"></i>
+                                <span>Conta &amp; Segurança (Supabase)</span>
+                                <small id="llMenuRoleTag">Local</small>
+                            </button>
+                            <button type="button" class="ll-menu-item" role="menuitem" onclick="closeLlMenu(); openVaultModal()">
+                                <i class="fa-solid fa-shield-halved" style="color:var(--lime);"></i>
+                                <span>Cofre Permanente &amp; Backup</span>
+                                <small id="llMenuVaultTag">Salvo</small>
+                            </button>
+                            <button type="button" class="ll-menu-item" role="menuitem" onclick="closeLlMenu(); openCloudSyncModal()">
+                                <i class="fa-solid fa-cloud" style="color:var(--kpi-mo);"></i>
+                                <span>Sincronização Nuvem (Sheets)</span>
+                                <small id="llMenuCloudTag">Off</small>
+                            </button>
+                            <button type="button" class="ll-menu-item" role="menuitem" onclick="closeLlMenu(); enterMeetingMode()">
+                                <i class="fa-solid fa-tv" style="color:var(--lime);"></i>
+                                <span>Modo Reunião (Tela Cheia)</span>
+                            </button>
+                            <button type="button" class="ll-menu-item" role="menuitem" onclick="closeLlMenu(); exportToExcel()">
+                                <i class="fa-solid fa-download" style="color:var(--text-2);"></i>
+                                <span>Exportar Planilha Excel</span>
+                            </button>
+                            <div class="ll-menu-divider"></div>
+                            <button type="button" id="zeroMonthBtn" data-perm="admin" class="ll-menu-item danger" role="menuitem" onclick="closeLlMenu(); openZeroMonthModal()" title="Zerar realizados, agendamentos ou metas do mês selecionado">
+                                <i class="fa-solid fa-eraser"></i>
+                                <span>Zerar Mês Selecionado</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
                 </div>
                 </div>
                 <nav class="nav-tabs-pill" role="tablist">
@@ -1375,19 +1387,61 @@
                     </div>
                 </div>
 
-                <!-- 2. Ranking de unidades (PAVs) ao lado de Pipeline por faixa de meta -->
+                <!-- 2. Meta do time · Rede + Pipeline por faixa de meta (100% original) -->
                 <div class="overview-split">
-                    <div id="ovSideRankCard" class="glass-card">
-                        <div class="card-head" style="margin-bottom:8px;">
+                    <div id="ovRingCard" class="glass-card lime-hero">
+                        <div class="card-head">
                             <div>
-                                <div class="card-kicker">Ranking de unidades (PAVs)</div>
-                                <div id="ovSideRankSub" class="card-sub" style="margin-top:0;">Desempenho por PAV · clique para editar</div>
+                                <div class="card-kicker" style="color:rgba(255,255,255,0.88);font-weight:800;">Meta do time · Rede</div>
+                                <div id="ovRingSubTitle" style="font-size:11px;color:rgba(236,245,240,0.75);font-weight:600;">Novembro / 2026 · 5 de 24 dias úteis</div>
                             </div>
                             <div class="ck-head-right">
-                                <button type="button" class="chart-present-btn" data-present-card="ovSideRankCard" onclick="toggleChartMeeting('ovSideRankCard', 'Ranking PAVs Lateral')" title="Abrir em Modo Reunião (Tela Cheia)"><i class="fa-solid fa-expand"></i></button><button type="button" class="chart-print-btn" onclick="printSpecificChart('ovSideRankCard', 'Ranking_PAVs_Lateral')" title="Imprimir"><i class="fa-solid fa-print"></i></button><button type="button" class="chart-snap-btn" onclick="openChartSnapshot('ovSideRankCard', 'Ranking_PAVs_Lateral')" title="Gerar foto HD"><i class="fa-solid fa-camera"></i></button>
+                                <span id="ovRingBadge" class="status-chip" style="background:rgba(0,0,0,0.28);color:#fff;">Peças + MO</span>
+                                <button type="button" class="chart-present-btn" data-present-card="ovRingCard" onclick="toggleChartMeeting('ovRingCard', 'Meta do Time Rede')" title="Abrir este gráfico em Modo Reunião (Tela Cheia)"><i class="fa-solid fa-expand"></i></button><button type="button" class="chart-print-btn" onclick="printSpecificChart('ovRingCard', 'Meta_do_Time_Rede')" title="Imprimir este gráfico específico"><i class="fa-solid fa-print"></i></button><button type="button" class="chart-snap-btn" onclick="openChartSnapshot('ovRingCard', 'Meta_do_Time_Rede')" title="Gerar foto HD deste card"><i class="fa-solid fa-camera"></i></button>
                             </div>
                         </div>
-                        <div id="ovSideRankList" class="ov-side-rank-list tnum"></div>
+                        <div class="ring-box">
+                            <div class="ring-hero-top">
+                                <div class="ring-svg-wrap">
+                                    <svg viewBox="0 0 164 164">
+                                        <circle cx="82" cy="82" r="66" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="14"></circle>
+                                        <circle id="ovRingArc" cx="82" cy="82" r="66" fill="none" stroke="#c4d62e" stroke-width="14" stroke-linecap="round" stroke-dasharray="414.69" stroke-dashoffset="265"></circle>
+                                    </svg>
+                                    <div class="ring-center">
+                                        <span id="ovRingPct" class="ring-pct tnum">36%</span>
+                                        <span class="ring-sub">atingido</span>
+                                        <span id="ovRingStatusPill" class="ring-status-pill">No Ritmo</span>
+                                    </div>
+                                </div>
+                                <div class="ring-breakdown tnum">
+                                    <div class="rb-row">
+                                        <div class="rb-head">
+                                            <span><i class="fa-solid fa-gears" style="color:var(--kpi-pecas);margin-right:5px;"></i>Peças</span>
+                                            <span id="ovRbPecasPct">0,0%</span>
+                                        </div>
+                                        <div class="rb-track"><div id="ovRbPecasBar" class="rb-fill" style="width:0%;background:linear-gradient(90deg,#c45633,#f08e69);"></div></div>
+                                        <div class="rb-sub"><span id="ovRbPecasReal">R$ 0</span><span id="ovRbPecasMeta">Meta R$ 0</span></div>
+                                    </div>
+                                    <div class="rb-row">
+                                        <div class="rb-head">
+                                            <span><i class="fa-solid fa-screwdriver-wrench" style="color:var(--kpi-mo);margin-right:5px;"></i>Serviços (MO)</span>
+                                            <span id="ovRbMoPct">0,0%</span>
+                                        </div>
+                                        <div class="rb-track"><div id="ovRbMoBar" class="rb-fill" style="width:0%;background:linear-gradient(90deg,#3e648a,#7db4e8);"></div></div>
+                                        <div class="rb-sub"><span id="ovRbMoReal">R$ 0</span><span id="ovRbMoMeta">Meta R$ 0</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ring-stats-6 tnum">
+                                <div class="ring-stat-mini"><small>Realizado</small><strong id="ovRingReal">R$ 0</strong></div>
+                                <div class="ring-stat-mini"><small>Meta Total</small><strong id="ovRingMeta">R$ 0</strong></div>
+                                <div class="ring-stat-mini"><small>Falta (Gap)</small><strong id="ovRingGap" style="color:#ffb294;">R$ 0</strong></div>
+                                <div class="ring-stat-mini"><small>Ritmo Atual</small><strong id="ovRingRitmo">R$ 0/d</strong></div>
+                                <div class="ring-stat-mini"><small>Exigido / Dia</small><strong id="ovRingExig" style="color:#e4f74f;">R$ 0/d</strong></div>
+                                <div class="ring-stat-mini"><small>PAVs &ge; 50%</small><strong id="ovRingAbove50">0 / 9</strong></div>
+                            </div>
+                            <div id="ovRingFoot" class="ring-foot tnum">Calculando ritmo diário da rede...</div>
+                        </div>
                     </div>
 
                     <div id="ovFunnelCard" class="glass-card">
@@ -1408,7 +1462,32 @@
                     </div>
                 </div>
 
-                <!-- 3. Fluxo · Real × Meta · ESTÁTICO (sem valores do lado esquerdo) ao lado de Saúde · Faixas -->
+                <!-- 3. Receita & Desempenho por Unidade (100% original) -->
+                <div id="ovRevCard" class="glass-card">
+                    <div class="ck-glass-head" style="margin-bottom:12px;">
+                        <div class="ck-glass-id">
+                            <span class="ck-dot-sq"></span>
+                            <span class="ck-glass-title" title="Receita &amp; Desempenho por Unidade">Receita &amp; Desempenho</span>
+                            <span id="ovRevScopeTag" class="ck-glass-kpi-tag">· PEÇAS + SERVIÇOS (MO)</span>
+                        </div>
+                        <div class="ck-head-right">
+                            <div class="seg-pills" id="ovScopePills">
+                                <button type="button" class="on" data-sc="total" onclick="setOvScope('total')">Total</button>
+                                <button type="button" data-sc="pecas" onclick="setOvScope('pecas')">Peças</button>
+                                <button type="button" data-sc="mo" onclick="setOvScope('mo')">Serviços</button>
+                            </div>
+                            <div class="seg-pills" id="ovModePills">
+                                <button type="button" class="on" data-md="pavs" onclick="setOvMode('pavs')">Por PAV</button>
+                                <button type="button" data-md="12m" onclick="setOvMode('12m')">12M</button>
+                            </div>
+                            <button type="button" class="chart-present-btn" data-present-card="ovRevCard" onclick="toggleChartMeeting('ovRevCard', 'Receita e Desempenho')" title="Abrir este gráfico em Modo Reunião (Tela Cheia)"><i class="fa-solid fa-expand"></i></button><button type="button" class="chart-print-btn" onclick="printSpecificChart('ovRevCard', 'Receita_e_Desempenho')" title="Imprimir este gráfico específico"><i class="fa-solid fa-print"></i></button><button type="button" class="chart-snap-btn" onclick="openChartSnapshot('ovRevCard', 'Receita_e_Desempenho')" title="Gerar foto HD deste gráfico"><i class="fa-solid fa-camera"></i></button>
+                        </div>
+                    </div>
+                    <div id="ovRevDataStrip" class="rev-data-strip tnum"></div>
+                    <div id="ovCatBarsWrap" class="cat-bars-grid tnum"></div>
+                </div>
+
+                <!-- 4. Fluxo · Real × Meta + Saúde · Faixas -->
                 <div class="overview-split">
                     <div id="ovFlowCard" class="glass-card">
                         <div class="card-head">
