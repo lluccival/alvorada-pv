@@ -421,7 +421,6 @@ h1, h2, h3, h4, p, span, strong, small, td, th, button, input, select, textarea,
 }
 .ik-badge.up { background: rgba(196, 214, 46, 0.18); color: #d8eb44; }
 .ik-badge.warn { background: rgba(223, 107, 66, 0.24); color: #ff9c78; }
-
 /* ==================== CARDS EM VIDRO TRANSPARENTE QUENTE ==================== */
 .glass-card {
     background: var(--glass-1);
@@ -6917,7 +6916,47 @@ body.is-mobile .voc-emp-acts {
 }
 body.is-mobile .top-right-ctrl .vault-pill-btn { display: none !important; }
 
+
 </style>
+
+<style id="mo-kpi-layout-final">
+/* Layout definitivo: valor e atingimento em linhas independentes. */
+#ovCardServicos .ik-val.mo-kpi-stack {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-flow: row !important;
+    row-gap: 7px !important;
+    align-items: start !important;
+    white-space: normal !important;
+    overflow: visible !important;
+}
+#ovCardServicos .ik-val.mo-kpi-stack > #ovKpiServicos,
+#ovCardServicos .ik-val.mo-kpi-stack > .mo-kpi-hit-row {
+    grid-column: 1 / -1 !important;
+    min-width: 0 !important;
+}
+#ovCardServicos .ik-val.mo-kpi-stack > #ovKpiServicos {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+}
+#ovCardServicos .ik-val.mo-kpi-stack > .mo-kpi-hit-row {
+    display: grid !important;
+    grid-template-columns: max-content max-content !important;
+    justify-content: start !important;
+    align-items: center !important;
+    column-gap: 6px !important;
+    width: 100% !important;
+    margin: 0 !important;
+}
+#ovCardServicos #ovKpiServicosBadge {
+    display: inline-flex !important;
+    position: static !important;
+    float: none !important;
+    margin: 0 !important;
+}
+</style>
+
 </head>
 <body>
     <input type="file" id="excelUploadInput" accept=".xlsx,.xls,.csv,.pdf" multiple style="display:none" onchange="handleExcelUpload(this)">
@@ -8126,7 +8165,13 @@ body.is-mobile .top-right-ctrl .vault-pill-btn { display: none !important; }
                     <div id="ovCardServicos" class="inline-kpi" onclick="setOvScope('mo')" title="Filtrar gráfico por Serviços (MO)">
                         <div class="ik-icon steel"><i class="fa-solid fa-screwdriver-wrench"></i></div>
                         <div>
-                            <div class="ik-val tnum"><span id="ovKpiServicos">R$ 0,00</span><span id="ovKpiServicosBadge" class="ik-badge up">0%</span></div>
+                            <div class="ik-val tnum mo-kpi-stack" style="display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;row-gap:7px!important;align-items:start!important;white-space:normal!important;overflow:visible!important;line-height:1.25!important;">
+                                <div id="ovKpiServicos" style="display:block!important;grid-column:1/-1!important;width:100%!important;white-space:nowrap!important;margin:0!important;">R$ 0,00</div>
+                                <div class="mo-kpi-hit-row" style="display:grid!important;grid-template-columns:max-content max-content!important;grid-column:1/-1!important;justify-content:start!important;align-items:center!important;column-gap:6px!important;width:100%!important;white-space:nowrap!important;">
+                                    <span style="display:inline-block!important;font-size:10px!important;font-weight:700!important;opacity:.75!important;margin:0!important;">ATINGIMENTO</span>
+                                    <span id="ovKpiServicosBadge" class="ik-badge up" style="display:inline-flex!important;position:static!important;float:none!important;margin:0!important;white-space:nowrap!important;vertical-align:middle!important;">0%</span>
+                                </div>
+                            </div>
                             <div class="ik-lbl">Realizado Serviços (MO)</div>
                         </div>
                     </div>
@@ -14676,7 +14721,7 @@ function isCompOperationalRole(person) {
                         const mmM = cRound(getPavOsMeta(r.loja, 'merc') * factorQ);
                         const mmS = cRound(getPavOsMeta(r.loja, 'serv') * factorQ);
                         const mmT = cRound(getPavOsMeta(r.loja, 'total') * factorQ);
-                        const realSel = qzMetric === 'merc' ? pd.merc : (qzMetric === 'serv' ? pd.serv : pd.total);
+                        const realSel = cRound(pd.total != null ? pd.total : ((Number(pd.merc) || 0) + (Number(pd.serv) || 0)));
                         const metaSel = qzMetric === 'merc' ? mmM : (qzMetric === 'serv' ? mmS : mmT);
                         const pctSel = metaSel > 0 ? (realSel / metaSel) * 100 : 0;
                         const hit = metaSel > 0 && realSel >= metaSel;
@@ -14696,7 +14741,7 @@ function isCompOperationalRole(person) {
                         Object.entries(pd.techs || {}).forEach(([tNm, td]) => {
                             const metaMes = getTechMetaVal(pavNm, tNm, qzTechBasis);
                             const metaAlvo = metaMes * factorQ;
-                            const realInd = qzTechBasis === 'merc' ? td.merc : (qzTechBasis === 'serv' ? td.serv : td.total);
+                            const realInd = cRound(td.total != null ? td.total : ((Number(td.merc) || 0) + (Number(td.serv) || 0)));
                             const pctInd = metaAlvo > 0 ? (realInd / metaAlvo) * 100 : 0;
                             const hitInd = metaAlvo > 0 && realInd >= metaAlvo;
                             techArr.push({ nome: tNm, pav: pavNm, os: td.os, serv: td.serv, merc: td.merc, total: td.total, metaMes, metaAlvo, realInd, pctInd, hitInd, hasMeta: metaMes > 0 });
@@ -15816,23 +15861,19 @@ function isCompOperationalRole(person) {
                 const norm = row.map(normHeaderStr);
 
                 const dataOficIdx = norm.findIndex(c => c.includes('DATA OFICINA'));
-                const inicioRecepcaoIdx = norm.findIndex(c => c.includes('INICIO RECEPCAO'));
                 const situacaoIdx = norm.findIndex(c => c.includes('SITUACAO'));
                 const estadoIdx = norm.findIndex(c => c === 'ESTADO');
-                const agendaDateIdx = dataOficIdx !== -1 ? dataOficIdx : inicioRecepcaoIdx;
-                const agendaTipoIdx = norm.findIndex(c => c.includes('TIPO O.S') || c.includes('TIPO OS'));
-                const agendaQtdIdx = norm.findIndex(c => c.includes('QUANTIDADE') || c === 'QTD');
-                if (agendaDateIdx !== -1 && ((situacaoIdx !== -1 || estadoIdx !== -1) || (inicioRecepcaoIdx !== -1 && agendaTipoIdx !== -1 && agendaQtdIdx !== -1))) {
+                if (dataOficIdx !== -1 && (situacaoIdx !== -1 || estadoIdx !== -1)) {
                     reportType = 'AGENDAMENTOS';
                     headerRowIdx = r;
                     colIdx = {
                         empresa: norm.findIndex(c => c === 'EMPRESA' || c === 'PAV' || c === 'UNIDADE' || c === 'FILIAL' || c === 'LOJA'),
-                        dataOficina: agendaDateIdx,
-                        estado: estadoIdx,
-                        situacao: situacaoIdx,
+                        dataOficina: dataOficIdx,
+                        estado: estadoIdx !== -1 ? estadoIdx : 4,
+                        situacao: situacaoIdx !== -1 ? situacaoIdx : 7,
                         valor: norm.findIndex(c => c === 'VALOR' || c === 'VALOR TOTAL'),
-                        tipoOs: agendaTipoIdx,
-                        qtd: agendaQtdIdx
+                        tipoOs: norm.findIndex(c => c.includes('TIPO O.S') || c.includes('TIPO OS')),
+                        qtd: norm.findIndex(c => c.includes('QUANTIDADE') || c === 'QTD')
                     };
                     break;
                 }
@@ -15854,9 +15895,7 @@ function isCompOperationalRole(person) {
                         c.includes('NUM OS') ||
                         c.includes('ORDEM') ||
                         c.includes('QTD OS') ||
-                        c.includes('QTDE OS') ||
-                        c.includes('QTD O.S') ||
-                        c.includes('QTDE O.S')
+                        c.includes('QTDE OS')
                     )
                 );
                 const tipoOsServIdx = norm.findIndex(c => c.includes('TIPO O.S') || c.includes('TIPO OS'));
@@ -15867,9 +15906,9 @@ function isCompOperationalRole(person) {
                 if (totServIdx !== -1 && !hasMetaCol && (numOsIdx !== -1 || tipoOsServIdx !== -1 || consultorIdx !== -1 || empColIdx !== -1)) {
                     reportType = 'SERVICOS';
                     headerRowIdx = r;
-                    const isQtdOsCol = numOsIdx !== -1 && (norm[numOsIdx].includes('QTD') || norm[numOsIdx].includes('QTDE') || norm[numOsIdx].includes('QUANT'));
+                    const isQtdOsCol = numOsIdx !== -1 && (norm[numOsIdx].includes('QTD') || norm[numOsIdx].includes('QUANT'));
                     const dateColIdx = (() => {
-                        const iC = norm.findIndex(c => c.includes('DATA CONCLU') || c.includes('CONCLUSAO'));
+                        const iC = norm.findIndex(c => c.includes('DATA CONCLU'));
                         if (iC !== -1) return iC;
                         const iE = norm.findIndex(c => c.includes('DATA EMISS') || c.includes('EMISSAO'));
                         if (iE !== -1) return iE;
@@ -15912,7 +15951,7 @@ function isCompOperationalRole(person) {
             const byMonthStore = {};
             const ensureMS = (mk, stName) => {
                 if (!byMonthStore[mk]) byMonthStore[mk] = {};
-                if (!byMonthStore[mk][stName]) byMonthStore[mk][stName] = { realPecas: 0, lucro: 0, realMo: 0, osCount: 0, hasIndividualOs: false, agend: 0, compar: 0, valorAg: 0, osEst: 0, tipos: {} };
+                if (!byMonthStore[mk][stName]) byMonthStore[mk][stName] = { realPecas: 0, lucro: 0, realMo: 0, osCount: 0, hasIndividualOs: false };
                 return byMonthStore[mk][stName];
             };
             let curStore = sheetName ? resolveStore(sheetName) : null;
@@ -16038,37 +16077,22 @@ function isCompOperationalRole(person) {
                     }
                 } else if (reportType === 'AGENDAMENTOS') {
                     const dt = row[colIdx.dataOficina];
-                    if (!dt || normHeaderStr(dt).includes('DATA')) continue;
-                    const est = colIdx.estado !== -1 ? String(row[colIdx.estado] ?? '').trim().toUpperCase() : '';
-                    const sit = colIdx.situacao !== -1 ? String(row[colIdx.situacao] ?? '').trim().toUpperCase() : '';
+                    const est = String(row[colIdx.estado] ?? '').trim().toUpperCase();
+                    if (!dt || !est || normHeaderStr(dt).includes('DATA') || est === 'ESTADO') continue;
+                    const sit = String(row[colIdx.situacao] ?? '').trim().toUpperCase();
                     const val = colIdx.valor !== -1 ? parseNum(row[colIdx.valor]) : 0;
-                    const tipo = colIdx.tipoOs !== -1 ? (String(row[colIdx.tipoOs] ?? 'OUTROS').trim().toUpperCase() || 'OUTROS') : 'OUTROS';
-                    const qtdRaw = colIdx.qtd !== -1 ? parseNum(row[colIdx.qtd]) : 1;
-                    const qtd = Math.max(0, Math.round(qtdRaw));
-                    if (!qtd) continue;
-                    // Comparecimento só é contado quando a origem fornece um estado/situação explícitos.
-                    const isComp = Boolean(sit && (sit === 'BAIXADO' || sit === 'ABERTO'));
+                    const tipo = String(row[colIdx.tipoOs] ?? 'OUTROS').trim().toUpperCase() || 'OUTROS';
+                    const qtd = colIdx.qtd !== -1 ? (Math.max(1, Math.round(parseNum(row[colIdx.qtd]))) || 1) : 1;
+                    const isComp = (sit === 'BAIXADO' || sit === 'ABERTO');
                     const st = byStore[rowStore];
                     st.agend += qtd;
-                    st.valorAg = cRound(st.valorAg + val);
+                    st.valorAg += val;
                     if (isComp) st.compar += qtd;
                     if (est === 'OS') st.osEst = (st.osEst || 0) + qtd;
                     if (!st.tipos[tipo]) st.tipos[tipo] = { qtd: 0, compar: 0, valor: 0 };
                     st.tipos[tipo].qtd += qtd;
-                    st.tipos[tipo].valor = cRound(st.tipos[tipo].valor + val);
+                    st.tipos[tipo].valor += val;
                     if (isComp) st.tipos[tipo].compar += qtd;
-                    const rowMk = detectMonthKeyFromText(dt);
-                    if (rowMk && DB.monthsDB && DB.monthsDB[rowMk]) {
-                        const ms = ensureMS(rowMk, rowStore);
-                        ms.agend += qtd;
-                        ms.compar += isComp ? qtd : 0;
-                        ms.valorAg = cRound(ms.valorAg + val);
-                        ms.osEst += est === 'OS' ? qtd : 0;
-                        if (!ms.tipos[tipo]) ms.tipos[tipo] = { qtd: 0, compar: 0, valor: 0 };
-                        ms.tipos[tipo].qtd += qtd;
-                        ms.tipos[tipo].compar += isComp ? qtd : 0;
-                        ms.tipos[tipo].valor = cRound(ms.tipos[tipo].valor + val);
-                    }
                     countRows++;
                 }
             }
@@ -16130,8 +16154,8 @@ function isCompOperationalRole(person) {
 
         // ==================== LEITOR AUTOMÁTICO DE PDF MICROWORK (O.S. CONCLUÍDAS) + PAINEL QUINZENAL ====================
         let qzPeriod = 'q1';       // 'q1' (01-15), 'q2' (16-31), 'full' (mês completo)
-        let qzMetric = 'total';    // 'total' (Valor Total), 'merc' (Total Mercadoria), 'serv' (Total Serviço)
-        let qzTechBasis = 'total'; // 'total' (Valor Total), 'merc' (Total Mercadoria), 'serv' (Total Serviço)
+        let qzMetric = 'total';    // REGRA FIXA: todos os cálculos usam Valor Total
+        let qzTechBasis = 'total'; // REGRA FIXA: todos os cálculos usam Valor Total
 
         function getPavOsMeta(pav, metric) {
             if (!DB.osPavMetas) DB.osPavMetas = {};
@@ -16174,8 +16198,9 @@ function isCompOperationalRole(person) {
                     rec.merc = Math.round(val * ratioM * 100) / 100;
                     rec.serv = Math.round((val - rec.merc) * 100) / 100;
                 } else {
-                    rec.merc = Math.round(val * 0.84 * 100) / 100;
-                    rec.serv = Math.round((val - rec.merc) * 100) / 100;
+                    // Não inventar rateio entre mercadoria e serviço.
+                    rec.merc = 0;
+                    rec.serv = 0;
                 }
                 rec.total = val;
             }
@@ -16194,9 +16219,9 @@ function isCompOperationalRole(person) {
             if (basis === 'serv') return Number(rec.serv != null ? rec.serv : rec.mo) || 0;
             return Number(rec.total) || ((Number(rec.merc) || 0) + (Number(rec.serv != null ? rec.serv : rec.mo) || 0));
         }
-        window.setQzTechBasis = function (b) {
-            qzTechBasis = b;
-            document.querySelectorAll('#qzTechBasisPills button').forEach(btn => btn.classList.toggle('on', btn.dataset.qtb === b));
+        window.setQzTechBasis = function () {
+            qzTechBasis = 'total';
+            document.querySelectorAll('#qzTechBasisPills button').forEach(btn => btn.classList.toggle('on', btn.dataset.qtb === 'total'));
             renderQuinzenalPanel();
         };
         window.saveTechMetaInline = function (inputEl) {
@@ -16222,10 +16247,11 @@ function isCompOperationalRole(person) {
                     rec.merc = Math.round(val * ratioM * 100) / 100;
                     rec.serv = Math.round((val - rec.merc) * 100) / 100;
                 } else {
-                    rec.merc = Math.round(val * 0.84 * 100) / 100;
-                    rec.serv = Math.round((val - rec.merc) * 100) / 100;
+                    // Meta cadastrada como Valor Total não recebe rateio fictício.
+                    rec.merc = 0;
+                    rec.serv = 0;
+                    rec.mo = 0;
                 }
-                rec.mo = rec.serv;
                 rec.total = val;
             }
             saveDB();
@@ -16278,11 +16304,11 @@ function isCompOperationalRole(person) {
             document.querySelectorAll('#qzPeriodPills button').forEach(b => b.classList.toggle('on', b.dataset.qp === p));
             renderQuinzenalPanel();
         };
-        window.setQzMetric = function (m) {
-            qzMetric = m;
-            qzTechBasis = m;
-            document.querySelectorAll('#qzMetricPills button').forEach(b => b.classList.toggle('on', b.dataset.qm === m));
-            document.querySelectorAll('#qzTechBasisPills button').forEach(b => b.classList.toggle('on', b.dataset.qtb === m));
+        window.setQzMetric = function () {
+            qzMetric = 'total';
+            qzTechBasis = 'total';
+            document.querySelectorAll('#qzMetricPills button').forEach(b => b.classList.toggle('on', b.dataset.qm === 'total'));
+            document.querySelectorAll('#qzTechBasisPills button').forEach(b => b.classList.toggle('on', b.dataset.qtb === 'total'));
             renderQuinzenalPanel();
         };
 
@@ -16400,14 +16426,26 @@ function isCompOperationalRole(person) {
 
         function parseFlexNumQz(v) {
             if (typeof v === 'number') return isFinite(v) ? Math.round(v * 100) / 100 : 0;
-            const s = String(v == null ? '' : v).replace(/R\$/gi, '').replace(/\s+/g, '').trim();
+            let s = String(v == null ? '' : v).replace(/R\$/gi, '').replace(/\s+/g, '').trim();
             if (!s) return 0;
-            if (/^-?[\d.]+,\d{1,4}$/.test(s)) {
-                const n = parseFloat(s.replace(/\./g, '').replace(',', '.'));
-                return isNaN(n) ? 0 : Math.round(n * 100) / 100;
+            let negative = false;
+            if (s.startsWith('(') && s.endsWith(')')) { negative = true; s = s.slice(1, -1); }
+            if (s.startsWith('-')) { negative = true; s = s.slice(1); }
+            if (s.includes(',') && s.includes('.')) {
+                if (s.lastIndexOf(',') > s.lastIndexOf('.')) s = s.replace(/\./g, '').replace(',', '.');
+                else s = s.replace(/,/g, '');
+            } else if (s.includes(',')) {
+                const parts = s.split(',');
+                s = parts.length > 2 ? s.replace(/,/g, '') : (parts[1].length <= 4 ? s.replace(',', '.') : s.replace(/,/g, ''));
+            } else if (s.includes('.')) {
+                const parts = s.split('.');
+                if (parts.length > 2 || (parts.length === 2 && parts[1].length === 3 && parts[0].length <= 3)) s = s.replace(/\./g, '');
             }
-            const n = parseFloat(s.replace(/,/g, ''));
-            return isNaN(n) ? 0 : Math.round(n * 100) / 100;
+            s = s.replace(/[^\d.]/g, '');
+            const n = parseFloat(s);
+            if (!isFinite(n)) return 0;
+            const rounded = Math.round(n * 100) / 100;
+            return negative ? -rounded : rounded;
         }
 
         function normQzHeader(s) {
@@ -16660,10 +16698,6 @@ function isCompOperationalRole(person) {
                     let servC = colServ !== -1 ? toCents(row[colServ]) : 0;
                     let totC  = colTot !== -1 ? toCents(row[colTot]) : 0;
                     if (!totC && (mercC || servC)) totC = mercC + servC;
-                    if (!mercC && !servC && totC) {
-                        if (qzMetric === 'merc') mercC = totC;
-                        else if (qzMetric === 'serv') servC = totC;
-                    }
                     if (!osVal && !mercC && !servC && !totC) continue;
 
                     if (rawTech) {
@@ -16865,6 +16899,9 @@ function isCompOperationalRole(person) {
         };
 
         function renderQuinzenalPanel() {
+            // Regra financeira única: PAVs e técnicos são apurados pelo Valor Total.
+            qzMetric = 'total';
+            qzTechBasis = 'total';
             const mKey = activeMonth === 'ALL_YEAR' ? '2026-11' : activeMonth;
             const mData = (DB.osQuinzena && DB.osQuinzena[mKey]) || (DB.osQuinzena && DB.osQuinzena['2026-11']) || null;
             const pObj = mData ? (mData[qzPeriod] || mData.full || mData.q1 || mData.q2) : null;
@@ -16919,7 +16956,7 @@ function isCompOperationalRole(person) {
             let sumOs = 0, sumReal = 0, sumMetaMes = 0, sumMetaAlvo = 0;
             const pavRows = rows.map(r => {
                 const pd = (pObj.pavs && pObj.pavs[r.loja]) || { os: 0, merc: 0, serv: 0, total: 0, techs: {} };
-                const realVal = cRound(qzMetric === 'merc' ? pd.merc : (qzMetric === 'serv' ? pd.serv : pd.total));
+                const realVal = cRound(pd.total != null ? pd.total : ((Number(pd.merc) || 0) + (Number(pd.serv) || 0)));
                 const metaMes = cRound(getPavOsMeta(r.loja, qzMetric));
                 const metaVal = cRound(metaMes * factor);
                 const pctVal = metaVal > 0 ? (realVal / metaVal) * 100 : 0;
@@ -16938,7 +16975,7 @@ function isCompOperationalRole(person) {
                 Object.entries(pd.techs || {}).forEach(([tName, td]) => {
                     const metaMes = cRound(getTechMetaVal(pavName, tName, qzTechBasis));
                     const metaAlvo = cRound(metaMes * factor);
-                    const realInd = cRound(qzTechBasis === 'merc' ? td.merc : (qzTechBasis === 'serv' ? td.serv : td.total));
+                    const realInd = cRound(td.total != null ? td.total : ((Number(td.merc) || 0) + (Number(td.serv) || 0)));
                     const pctInd = metaAlvo > 0 ? (realInd / metaAlvo) * 100 : 0;
                     const hitInd = metaAlvo > 0 && realInd >= metaAlvo;
                     allTechs.push({
@@ -17268,8 +17305,9 @@ function isCompOperationalRole(person) {
                                         let totP = 0, totL = 0, lUpd = 0;
                                         (DB.monthsDB[mk].stores || []).forEach(st => {
                                             const d = mw.byMonthStore[mk][st.loja];
-                                            if (d) st.realPecas = cRound(d.realPecas);
-                                            totP = cRound(totP + (Number(st.realPecas) || 0));
+                                            const val = d ? cRound(d.realPecas) : 0;
+                                            st.realPecas = val;
+                                            totP = cRound(totP + val);
                                             if (d) { totL = cRound(totL + (Number(d.lucro) || 0)); lUpd++; }
                                         });
                                         clearMonthStageOverrides(mk);
@@ -17285,8 +17323,9 @@ function isCompOperationalRole(person) {
                                     let totP = 0, totL = 0;
                                     mStores.forEach(st => {
                                         const d = mw.byStore[st.loja];
-                                        if (d) st.realPecas = cRound(d.realPecas);
-                                        totP = cRound(totP + (Number(st.realPecas) || 0));
+                                        const val = d ? cRound(d.realPecas) : 0;
+                                        st.realPecas = val;
+                                        totP = cRound(totP + val);
                                         if (d) {
                                             totL = cRound(totL + (Number(d.lucro) || 0));
                                             lojasUpd++;
@@ -17303,7 +17342,8 @@ function isCompOperationalRole(person) {
                                         let totM = 0, totOs = 0, lUpd = 0;
                                         (DB.monthsDB[mk].stores || []).forEach(st => {
                                             const d = mw.byMonthStore[mk][st.loja];
-                                            if (d) st.realMo = cRound(d.realMo);
+                                            const val = d ? cRound(d.realMo) : 0;
+                                            st.realMo = val;
                                             if (d && d.hasIndividualOs) {
                                                 if (DB.agByMonth && DB.agByMonth[mk] && DB.agByMonth[mk][st.loja]) {
                                                     DB.agByMonth[mk][st.loja].os = d.osCount;
@@ -17312,7 +17352,7 @@ function isCompOperationalRole(person) {
                                                     DB.ag[st.loja].os = d.osCount;
                                                 }
                                             }
-                                            totM = cRound(totM + (Number(st.realMo) || 0));
+                                            totM = cRound(totM + val);
                                             if (d) { totOs += d.osCount; lUpd++; }
                                         });
                                         clearMonthStageOverrides(mk);
@@ -17322,7 +17362,8 @@ function isCompOperationalRole(person) {
                                     let totM = 0, totOs = 0;
                                     mStores.forEach(st => {
                                         const d = mw.byStore[st.loja];
-                                        if (d) st.realMo = cRound(d.realMo);
+                                        const val = d ? cRound(d.realMo) : 0;
+                                        st.realMo = val;
                                         if (!DB.ag[st.loja]) DB.ag[st.loja] = { metaAg: 15, agend: 0, compar: 0, ativos: 0, os: 0, retornos: 0, tsi: 88, valorAg: 0, tipos: {} };
                                         if (d && d.hasIndividualOs) {
                                             DB.ag[st.loja].os = d.osCount;
@@ -17330,7 +17371,7 @@ function isCompOperationalRole(person) {
                                                 DB.agByMonth[mKey][st.loja].os = d.osCount;
                                             }
                                         }
-                                        totM = cRound(totM + (Number(st.realMo) || 0));
+                                        totM = cRound(totM + val);
                                         if (d) {
                                             totOs += d.osCount;
                                             lojasUpd++;
@@ -17341,44 +17382,39 @@ function isCompOperationalRole(person) {
                                 syncTrimestreRealFromMonthsDB();
                                 fileMatched = true; anyUpdated = true;
                             } else if (mw.reportType === 'AGENDAMENTOS') {
+                                let totAg = 0, totCp = 0;
                                 if (!DB.agByMonth) DB.agByMonth = {};
-                                const agendaMonths = Object.keys(mw.byMonthStore || {}).filter(mk => DB.monthsDB && DB.monthsDB[mk]).sort();
-                                const targetMonths = agendaMonths.length ? agendaMonths : [mKey];
-                                targetMonths.forEach(mk => {
-                                    let totAg = 0, totCp = 0, monthUpd = 0;
-                                    const cleanAg = Object.assign({}, DB.agByMonth[mk] || {});
-                                    const cleanTri = {};
-                                    (DB.monthsDB[mk].stores || []).forEach(st => {
-                                        const d = mw.byMonthStore[mk] && mw.byMonthStore[mk][st.loja];
-                                        const base = cleanAg[st.loja] || (mk === activeMonth && DB.ag && DB.ag[st.loja]) || { metaAg: 15, tsi: 90, agend: 0, compar: 0, ativos: 0, os: 0, retornos: 0, valorAg: 0, tipos: {} };
-                                        if (d) {
-                                            cleanAg[st.loja] = {
-                                                metaAg: base.metaAg || 15,
-                                                agend: d.agend || 0,
-                                                compar: d.compar || 0,
-                                                ativos: d.agend || 0,
-                                                os: Math.max(d.osEst || 0, d.compar || 0),
-                                                retornos: base.retornos || 0,
-                                                tsi: base.tsi || 90,
-                                                valorAg: cRound(d.valorAg || 0),
-                                                tipos: d.tipos || {}
-                                            };
-                                            monthUpd++;
-                                        }
-                                        const cur = cleanAg[st.loja] || base;
-                                        totAg += Number(cur.agend) || 0;
-                                        totCp += Number(cur.compar) || 0;
-                                        cleanTri[st.loja] = { ag: Number(cur.agend) || 0, comp: Number(cur.compar) || 0, valor: Number(cur.valorAg) || 0 };
-                                    });
-                                    DB.agByMonth[mk] = cleanAg;
-                                    if (mk === activeMonth || (!DB.ag && mk === mKey)) DB.ag = JSON.parse(JSON.stringify(cleanAg));
-                                    if (DB.trimestreReal) {
-                                        if (!DB.trimestreReal.agByMonth) DB.trimestreReal.agByMonth = {};
-                                        DB.trimestreReal.agByMonth[mk] = cleanTri;
-                                    }
-                                    summaryLogs.push(`Agendamentos (${getMonthLabel(mk)}): ${totAg} agend. / ${totCp} comp. (${monthUpd} PAVs atualizados)`);
+                                const cleanAg = {};
+                                const cleanTri = {};
+                                mStores.forEach(st => {
+                                    const d = mw.byStore[st.loja];
+                                    const base = (DB.agByMonth[mKey] && DB.agByMonth[mKey][st.loja]) || (DB.ag && DB.ag[st.loja]) || { metaAg: 15, tsi: 90 };
+                                    const agend = d ? d.agend : 0;
+                                    const compar = d ? d.compar : 0;
+                                    const valAg = d ? cRound(d.valorAg) : 0;
+                                    cleanAg[st.loja] = {
+                                        metaAg: base.metaAg || 15,
+                                        agend,
+                                        compar,
+                                        ativos: agend,
+                                        os: d ? Math.max(d.osEst || 0, compar) : 0,
+                                        retornos: 0,
+                                        tsi: base.tsi || 90,
+                                        valorAg: valAg,
+                                        tipos: d ? (d.tipos || {}) : {}
+                                    };
+                                    cleanTri[st.loja] = { ag: agend, comp: compar, valor: valAg };
+                                    totAg += agend;
+                                    totCp += compar;
+                                    if (d) lojasUpd++;
                                 });
-                                lojasUpd = targetMonths.reduce((n, mk) => n + Object.keys(mw.byMonthStore[mk] || {}).length, 0);
+                                DB.agByMonth[mKey] = cleanAg;
+                                DB.ag = JSON.parse(JSON.stringify(cleanAg));
+                                if (DB.trimestreReal) {
+                                    if (!DB.trimestreReal.agByMonth) DB.trimestreReal.agByMonth = {};
+                                    DB.trimestreReal.agByMonth[mKey] = cleanTri;
+                                }
+                                summaryLogs.push(`Agendamentos (${getMonthLabel(mKey)}): ${totAg} agend. / ${totCp} comp. (${lojasUpd} PAVs · base documento)`);
                                 fileMatched = true; anyUpdated = true;
                             }
                             return;
@@ -17678,7 +17714,8 @@ function isCompOperationalRole(person) {
                     const sit = iSit !== -1 ? String(row[iSit] || '').toUpperCase() : '';
                     const tipo = (iTipo !== -1 ? String(row[iTipo] || 'OUTROS').trim().toUpperCase() : 'OUTROS') || 'OUTROS';
                     const noShow = est.includes('NÃO COMPARECEU') || est.includes('NAO COMPARECEU') || sit.includes('NÃO COMPARECEU') || sit.includes('NAO COMPARECEU') || sit.includes('CANCELADO');
-                    const comp = noShow ? 0 : q;
+                    const confirmed = /COMPARECEU|ATENDIDO|CONCLUIDO|CONCLUÍDO/.test(est + ' ' + sit);
+                    const comp = confirmed && !noShow ? q : 0;
                     if (!agByM[mk]) agByM[mk] = {};
                     if (!agByM[mk][pav]) agByM[mk][pav] = { ag: 0, comp: 0, valor: 0, tipos: {} };
                     agByM[mk][pav].ag += q;
@@ -17835,6 +17872,71 @@ function isCompOperationalRole(person) {
                 const cand = (rows[r] || []).map(x => String(x || '').trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase());
                 if (cand.some(h => h.includes('DATA OFICINA')) && cand.some(h => h.includes('TIPO O.S') || h.includes('TIPO OS'))) {
                     agHdrIdx = r; hdr = cand; break;
+                }
+            }
+
+            // 0) Agenda por PAV/Consultor: formato hierárquico "Empresa:" + "Consultor:".
+            // A planilha contém início/término da recepção e quantidade, mas não informa comparecimento.
+            let recvHdrIdx = -1, recvHdr = [];
+            for (let r = 0; r < Math.min(rows.length, 15); r++) {
+                const cand = (rows[r] || []).map(x => String(x || '').trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase());
+                if (cand.some(h => h.includes('INICIO RECEPCAO')) && cand.some(h => h === 'QUANTIDADE' || h === 'QTD')) {
+                    recvHdrIdx = r; recvHdr = cand; break;
+                }
+            }
+            if (recvHdrIdx !== -1) {
+                const iStart = recvHdr.findIndex(h => h.includes('INICIO RECEPCAO'));
+                const iType = recvHdr.findIndex(h => h.includes('TIPO O.S') || h.includes('TIPO OS'));
+                const iQty = recvHdr.findIndex(h => h === 'QUANTIDADE' || h === 'QTD');
+                const byM = {};
+                let curPav = null;
+                for (let r = recvHdrIdx + 1; r < rows.length; r++) {
+                    const row = rows[r] || [];
+                    const marker = String(row[0] || '').trim();
+                    const emp = marker.match(/^Empresa:\s*(.+)$/i);
+                    if (emp) {
+                        const code = emp[1].trim().toUpperCase().slice(0, 3);
+                        curPav = MW_CODE_TO_PAV[code] || normPavName(emp[1]);
+                        continue;
+                    }
+                    const rawDate = iStart !== -1 ? row[iStart] : '';
+                    if (!curPav || rawDate === '' || rawDate === null || rawDate === undefined) continue;
+                    const mk = detectMonthKeyFromText(rawDate);
+                    if (!mk || !DB.monthsDB || !DB.monthsDB[mk]) continue;
+                    const rawQty = iQty !== -1 ? row[iQty] : '';
+                    const qty = rawQty === '' || rawQty === null || rawQty === undefined ? 1 : Math.max(0, Math.round(parseBrNumSafe(rawQty)));
+                    if (!qty) continue;
+                    const tipo = String(iType !== -1 ? row[iType] : 'OUTROS').trim().toUpperCase() || 'OUTROS';
+                    if (!byM[mk]) byM[mk] = {};
+                    if (!byM[mk][curPav]) byM[mk][curPav] = { ag: 0, tipos: {} };
+                    byM[mk][curPav].ag += qty;
+                    byM[mk][curPav].tipos[tipo] = (byM[mk][curPav].tipos[tipo] || 0) + qty;
+                }
+                const monthsFound = Object.keys(byM).sort();
+                if (monthsFound.length) {
+                    if (!DB.agByMonth) DB.agByMonth = {};
+                    if (!DB.trimestreReal) DB.trimestreReal = { periodLabel: '', months: ['2026-09', '2026-10', '2026-11'], pavs: {}, totals: { pecas: 0, mo: 0, total: 0 }, agByMonth: {} };
+                    if (!DB.trimestreReal.agByMonth) DB.trimestreReal.agByMonth = {};
+                    monthsFound.forEach(mk => {
+                        const existing = DB.agByMonth[mk] || {};
+                        const triExisting = DB.trimestreReal.agByMonth[mk] || {};
+                        Object.entries(byM[mk]).forEach(([pav, d]) => {
+                            const base = existing[pav] || (DB.ag && DB.ag[pav]) || { metaAg: 15, compar: 0, ativos: 0, os: 0, tsi: 90, valorAg: 0, tipos: {} };
+                            const updated = Object.assign({}, base, {
+                                metaAg: base.metaAg || 15,
+                                agend: d.ag,
+                                tipos: d.tipos
+                            });
+                            // Não deduz comparecimento nem O.S. a partir de agendamento: a fonte não traz esse estado.
+                            existing[pav] = updated;
+                            const triBase = triExisting[pav] || {};
+                            triExisting[pav] = Object.assign({}, triBase, { ag: d.ag, comp: Number(base.compar) || 0, valor: Number(base.valorAg) || 0 });
+                        });
+                        DB.agByMonth[mk] = existing;
+                        DB.trimestreReal.agByMonth[mk] = triExisting;
+                    });
+                    if (DB.agByMonth[activeMonth]) DB.ag = JSON.parse(JSON.stringify(DB.agByMonth[activeMonth]));
+                    return monthsFound;
                 }
             }
 
@@ -22772,6 +22874,46 @@ window.copySnapshotToClipboard = async function () {
                     }
 
                     if (hdrIdx === -1) {
+                        // Relatório agrupado por "Empresa: ..." e "Técnico: ...":
+                        // não possui coluna EMPRESA no cabeçalho. Usa o leitor Microwork
+                        // já validado para reconhecer os blocos e somar o Total Serviço
+                        // de todos os PAVs, em vez de encaminhar o arquivo sem atualizar os KPIs.
+                        const groupedMw = (typeof parseMicroworkRows === 'function')
+                            ? parseMicroworkRows(rows, fname)
+                            : null;
+                        if (groupedMw && groupedMw.reportType === 'SERVICOS') {
+                            audit.microworkPayload.isServ = true;
+                            audit.microworkPayload.byStore = {};
+                            audit.microworkPayload.byMonthStore = {};
+                            let groupedTotal = 0;
+                            let groupedOs = 0;
+                            Object.entries(groupedMw.byStore || {}).forEach(([pav, d]) => {
+                                const value = centsAdd(0, Number(d && d.realMo) || 0);
+                                audit.microworkPayload.byStore[pav] = value;
+                                groupedTotal = centsAdd(groupedTotal, value);
+                                groupedOs += Number(d && d.osCount) || 0;
+                            });
+                            Object.entries(groupedMw.byMonthStore || {}).forEach(([mk, stores]) => {
+                                audit.microworkPayload.byMonthStore[mk] = {};
+                                Object.entries(stores || {}).forEach(([pav, d]) => {
+                                    audit.microworkPayload.byMonthStore[mk][pav] =
+                                        centsAdd(0, Number(d && d.realMo) || 0);
+                                });
+                                audit.months.add(mk);
+                            });
+                            if (!Object.keys(audit.microworkPayload.byMonthStore).length) {
+                                audit.months.add(typeof activeMonth === 'string' && activeMonth !== 'ALL_YEAR' ? activeMonth : '2026-12');
+                            }
+                            audit.validRows += groupedMw.countRows || 0;
+                            audit.totalValue = centsAdd(audit.totalValue, groupedTotal);
+                            audit.totalQty += groupedOs;
+                            audit.details.push(
+                                `<strong>${_esc(fname)}</strong>: relatório agrupado por PAV/técnico · ` +
+                                `${(groupedMw.countRows || 0).toLocaleString('pt-BR')} linhas · ` +
+                                `Serviços (MO): <strong>${_fmtBRL(groupedTotal)}</strong>`
+                            );
+                            continue;
+                        }
                         audit.passthroughFiles.push(file);
                         audit.details.push(`<strong>${_esc(fname)}</strong>: encaminhado ao leitor consolidado.`);
                         continue;
@@ -22955,7 +23097,18 @@ window.copySnapshotToClipboard = async function () {
                         }
                     }
                 } else {
-                    // PECAS ou SERVICOS: atualiza ranking de equipe e giro sem tocar nos KPIs principais
+                    // O faturamento de Serviços (MO) dos KPIs vem exclusivamente do relatório
+                    // "ORDEM DE SERVIÇOS POR TECNICO". O CSV de Consultores/Recepção é
+                    // complementar e não pode substituir o total oficial de mão de obra.
+                    const auditNames = (audit.fileNames || []).map(n => String(n || '')
+                        .normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toUpperCase());
+                    const isAuthoritativeOsTechReport = auditNames.some(n =>
+                        n.includes('ORDEM DE SERVICOS POR TECNICO') ||
+                        n.includes('ORDEM DE SERVICO POR TECNICO')
+                    );
+                    // PECAS continua com o fluxo normal; SERVICOS só atualiza os KPIs
+                    // quando o arquivo é o relatório oficial por técnico.
+                    const allowServiceKpiUpdate = !audit.microworkPayload.isServ || isAuthoritativeOsTechReport;
                     if (dbRef) {
                         if (!Array.isArray(dbRef.empMonthly)) dbRef.empMonthly = [];
                         const byKey = new Map();
@@ -22981,7 +23134,7 @@ window.copySnapshotToClipboard = async function () {
                                 dbRef.monthsDB[mk].stores.forEach(st => {
                                     const v = Number((mP.byMonthStore[mk] && mP.byMonthStore[mk][st.loja]) || 0);
                                     if (mP.isPecas) st.realPecas = centsAdd(0, v);
-                                    if (mP.isServ) st.realMo = centsAdd(0, v);
+                                    if (mP.isServ && allowServiceKpiUpdate) st.realMo = centsAdd(0, v);
                                 });
                             });
                         } else if (Object.keys(mP.byStore || {}).length > 0) {
@@ -22990,12 +23143,12 @@ window.copySnapshotToClipboard = async function () {
                                 dbRef.monthsDB[curMk].stores.forEach(st => {
                                     const v = Number(mP.byStore[st.loja] || 0);
                                     if (mP.isPecas) st.realPecas = centsAdd(0, v);
-                                    if (mP.isServ) st.realMo = centsAdd(0, v);
+                                    if (mP.isServ && allowServiceKpiUpdate) st.realMo = centsAdd(0, v);
                                 });
                             }
                         }
                     }
-                    if (dbRef && audit.microworkPayload.isServ && Object.keys(audit.microworkPayload.osByPav || {}).length > 0) {
+                    if (dbRef && audit.microworkPayload.isServ && allowServiceKpiUpdate && Object.keys(audit.microworkPayload.osByPav || {}).length > 0) {
                         const osMk = audit.microworkPayload.osMonthKey || ((typeof activeMonth === 'string' && activeMonth !== 'ALL_YEAR') ? activeMonth : '2026-12');
                         if (!dbRef.osQuinzena) dbRef.osQuinzena = {};
                         if (!dbRef.osQuinzena[osMk]) dbRef.osQuinzena[osMk] = {};
@@ -23017,7 +23170,6 @@ window.copySnapshotToClipboard = async function () {
                             tecnicos: Object.values(audit.microworkPayload.techByPav || {})
                         };
                         dbRef.osQuinzena[osMk].full = payload;
-                        dbRef.osQuinzena[osMk].q1 = payload;
                         if (typeof renderQuinzenalPanel === 'function') {
                             try { renderQuinzenalPanel(); } catch (e) {}
                         }
