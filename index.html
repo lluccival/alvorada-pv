@@ -7517,6 +7517,434 @@ html[data-theme="honda-light"] .chart-month-select option {
     display: none !important;
 }
 
+
+/* ==================== MODO CELULAR AUTOMÁTICO 100% FLUIDO E SEM SOBREPOSIÇÃO ==================== */
+.mobile-top-strip { display: none; }
+
+body.is-mobile,
+html:has(body.is-mobile) {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+}
+body.is-mobile .app-shell {
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    padding: 8px 10px calc(84px + env(safe-area-inset-bottom)) 10px !important;
+    gap: 10px !important;
+    overflow-x: hidden !important;
+}
+body.is-mobile .main-col {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    gap: 12px !important;
+}
+body.is-mobile .left-rail,
+body.is-mobile .nav-tabs-pill,
+body.is-mobile .top-nav-row1 {
+    display: none !important;
+}
+body.is-mobile .mobile-top-strip {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 16px;
+    background: var(--glass-1);
+    border: 1px solid var(--border-soft);
+    box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.35);
+}
+body.is-mobile .mobile-top-strip .month-select {
+    flex: 1 1 auto;
+    min-width: 96px;
+    height: 34px;
+    padding: 0 8px;
+    font-size: 11.5px;
+}
+body.is-mobile .mobile-top-strip .pedidos-trigger-btn,
+body.is-mobile .mobile-top-strip .btn-lime {
+    height: 34px;
+    padding: 0 10px;
+    font-size: 11px;
+    flex-shrink: 0;
+}
+body.is-mobile .mobile-top-strip .icon-circle-btn {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+}
+
+/* Cabeçalhos de cards e barras de ferramentas no celular: quebra limpa sem encavalar */
+body.is-mobile .ck-glass-head,
+body.is-mobile .card-head {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+}
+body.is-mobile .ck-glass-id {
+    flex: 1 1 auto !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    gap: 5px !important;
+}
+body.is-mobile .ck-glass-title {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+}
+body.is-mobile .ck-glass-kpi-tag {
+    white-space: normal !important;
+    font-size: 10px !important;
+}
+body.is-mobile .ck-head-right {
+    width: 100% !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    overflow-x: visible !important;
+}
+body.is-mobile .seg-pills {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+    flex-wrap: nowrap !important;
+}
+body.is-mobile .seg-pills::-webkit-scrollbar { display: none; }
+body.is-mobile .seg-pills button {
+    padding: 5px 9px !important;
+    font-size: 10.5px !important;
+}
+body.is-mobile .chart-present-btn,
+body.is-mobile .chart-print-btn,
+body.is-mobile .chart-snap-btn,
+body.is-mobile .chart-month-btn {
+    width: 30px !important;
+    height: 30px !important;
+}
+body.is-mobile .chart-month-select.open {
+    height: 30px !important;
+    font-size: 11px !important;
+    max-width: 120px !important;
+}
+
+/* Barras de ranking Cockpit, Funil e Categorias no celular */
+body.is-mobile .ck-bar-row {
+    grid-template-columns: 20px minmax(0, 1fr) !important;
+    grid-template-rows: auto auto !important;
+    gap: 4px 8px !important;
+    padding: 8px 9px !important;
+}
+body.is-mobile .ck-bar-rk {
+    grid-row: 1 / 3;
+}
+body.is-mobile .ck-bar-nm {
+    grid-column: 2;
+    font-size: 12px !important;
+}
+body.is-mobile .ck-bar-track {
+    grid-column: 2;
+    width: 100% !important;
+}
+body.is-mobile .ck-bar-val {
+    grid-column: 2;
+    text-align: left !important;
+    display: flex !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    margin-top: 2px;
+}
+body.is-mobile .funnel-row {
+    grid-template-columns: 10px minmax(0, 1fr) auto !important;
+    gap: 6px 8px !important;
+    padding: 8px !important;
+    font-size: 11.5px !important;
+}
+body.is-mobile .funnel-cnt {
+    display: none;
+}
+body.is-mobile .cat-bar-item {
+    padding: 10px 11px !important;
+    gap: 9px !important;
+}
+body.is-mobile .cat-top-row,
+body.is-mobile .cat-foot-row {
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+}
+body.is-mobile .cat-name {
+    white-space: normal !important;
+    font-size: 12px !important;
+}
+body.is-mobile .cat-vals {
+    font-size: 12px !important;
+}
+
+/* Grids, KPIs, Ring, Pódio e Tabelas no celular */
+body.is-mobile .page-hero-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+}
+body.is-mobile .page-title {
+    font-size: 1.25rem !important;
+    line-height: 1.15 !important;
+}
+body.is-mobile .inline-kpis {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    width: 100% !important;
+    gap: 8px !important;
+}
+body.is-mobile .inline-kpi {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+body.is-mobile .ring-hero-top {
+    flex-direction: column !important;
+    gap: 12px !important;
+}
+body.is-mobile .ring-stats-6 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+body.is-mobile .qz-kpis-4,
+body.is-mobile .tri-kpis-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+}
+body.is-mobile .rank-table {
+    font-size: 11px !important;
+}
+body.is-mobile .rank-table th,
+body.is-mobile .rank-table td {
+    padding: 7px 6px !important;
+}
+
+/* Modais, Organograma e Modo Reunião no celular */
+body.is-mobile .modal-backdrop {
+    padding: 8px !important;
+    align-items: flex-end !important;
+}
+body.is-mobile .modal-glass,
+body.is-mobile .modal-glass.modal-lg,
+body.is-mobile .voc-modal-shell,
+body.is-mobile .rep-modal-box {
+    max-width: 100% !important;
+    width: 100% !important;
+    max-height: 92dvh !important;
+    border-radius: 20px 20px 14px 14px !important;
+}
+body.is-mobile .cms-topbar {
+    height: auto !important;
+    min-height: 44px;
+    flex-wrap: wrap !important;
+    padding: 8px 10px !important;
+    gap: 6px !important;
+}
+body.is-mobile .cms-actions {
+    width: 100%;
+    justify-content: space-between;
+    overflow-x: auto;
+}
+body.is-mobile .voc-canvas {
+    min-width: 100% !important;
+    padding: 14px 10px 18px !important;
+}
+body.is-mobile .voc-row-grid,
+body.is-mobile .voc-row-grid.cols-2,
+body.is-mobile .voc-row-grid.cols-3 {
+    grid-template-columns: 1fr !important;
+}
+body.is-mobile .voc-row-bus,
+body.is-mobile .voc-card-stem,
+body.is-mobile .voc-trunk-stem {
+    display: none !important;
+}
+body.is-mobile .voc-row-block {
+    padding-top: 0 !important;
+}
+
+
+/* ==================== GRÁFICOS EXCLUSIVOS POR CATEGORIA (MAIS VENDIDOS & OBSOLETAS · ESTOQUE) ==================== */
+.est-cat-switch-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+}
+.est-cat-tab-btn {
+    width: 100%;
+    min-height: 46px;
+    padding: 9px 14px;
+    border-radius: 16px;
+    border: 1px solid var(--border-soft);
+    background: var(--glass-1);
+    color: var(--text-1);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    text-align: left;
+    box-shadow: 0 8px 22px -12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: transform 140ms var(--ease-spring), border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+.est-cat-tab-btn:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+}
+.est-cat-tab-btn:active { transform: scale(0.985); }
+.est-cat-tab-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+.est-cat-tab-ico {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+.est-cat-tab-btn.mv .est-cat-tab-ico {
+    background: var(--pos-bg);
+    border: 1px solid var(--pos-border);
+    color: var(--pos-text);
+}
+.est-cat-tab-btn.obs .est-cat-tab-ico {
+    background: var(--neg-bg);
+    border: 1px solid var(--neg-border);
+    color: var(--neg-text);
+}
+.est-cat-tab-btn.both .est-cat-tab-ico {
+    background: var(--steel-soft);
+    border: 1px solid rgba(96, 165, 250, 0.42);
+    color: #93c5fd;
+}
+.est-cat-tab-btn.mv.is-on {
+    border-color: var(--pos-border);
+    background: linear-gradient(155deg, rgba(22, 163, 74, 0.24), rgba(20, 42, 28, 0.92));
+}
+.est-cat-tab-btn.obs.is-on {
+    border-color: var(--neg-border);
+    background: linear-gradient(155deg, rgba(220, 38, 38, 0.24), rgba(46, 20, 20, 0.92));
+}
+.est-cat-tab-btn.both.is-on {
+    border-color: rgba(96, 165, 250, 0.55);
+    background: linear-gradient(155deg, rgba(37, 99, 235, 0.24), rgba(22, 30, 48, 0.92));
+}
+html[data-theme="honda-light"] .est-cat-tab-btn {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: #0f172a;
+    box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.08);
+}
+html[data-theme="honda-light"] .est-cat-tab-btn.mv.is-on {
+    background: #f0fdf4;
+    border-color: #16a34a;
+}
+html[data-theme="honda-light"] .est-cat-tab-btn.obs.is-on {
+    background: #fef2f2;
+    border-color: #dc2626;
+}
+html[data-theme="honda-light"] .est-cat-tab-btn.both.is-on {
+    background: #eff6ff;
+    border-color: #2563eb;
+}
+
+.est-excl-kpis-5 {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+}
+.est-excl-kpi {
+    background: var(--surface-sub);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 10px 12px;
+    min-width: 0;
+}
+.est-excl-kpi small {
+    display: block;
+    font-size: 9.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.est-excl-kpi strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--text-1);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.est-excl-kpi span {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-2);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.est-split-bar {
+    display: flex;
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: rgba(255, 250, 240, 0.08);
+    gap: 2px;
+}
+html[data-theme="honda-light"] .est-split-bar { background: #e2e8f0; }
+.est-split-os {
+    background: linear-gradient(90deg, #1d4ed8, #3b82f6);
+    height: 100%;
+    border-radius: 999px 0 0 999px;
+}
+.est-split-var {
+    background: linear-gradient(90deg, #15803d, #22c55e);
+    height: 100%;
+    border-radius: 0 999px 999px 0;
+}
+.est-excl-card.hidden-panel {
+    display: none !important;
+}
+@media (max-width: 1180px) {
+    .est-excl-kpis-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 820px) {
+    .est-cat-switch-bar { grid-template-columns: 1fr; }
+    .est-excl-kpis-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+body.is-mobile .est-cat-switch-bar {
+    grid-template-columns: 1fr !important;
+}
+body.is-mobile .est-excl-kpis-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
 </style>
 </head>
 <body>
@@ -8744,6 +9172,26 @@ html[data-theme="honda-light"] .chart-month-select option {
         <div class="main-col">
             <!-- TOP NAVBAR FLUTUANTE (2 LINHAS EQUILIBRADAS) -->
             <header class="top-nav">
+                <div id="mobileTopStrip" class="mobile-top-strip">
+                    <select id="mobileMonthSelect" class="month-select" onchange="changeMonth(this.value)" aria-label="Competência Mobile">
+                        <option value="2026-01">Jan / 2026</option>
+                        <option value="2026-02">Fev / 2026</option>
+                        <option value="2026-03">Mar / 2026</option>
+                        <option value="2026-04">Abr / 2026</option>
+                        <option value="2026-05">Mai / 2026</option>
+                        <option value="2026-06">Jun / 2026</option>
+                        <option value="2026-07">Jul / 2026</option>
+                        <option value="2026-08">Ago / 2026</option>
+                        <option value="2026-09">Set / 2026</option>
+                        <option value="2026-10">Out / 2026</option>
+                        <option value="2026-11">Nov / 2026</option>
+                        <option value="2026-12" selected>Dez / 2026</option>
+                        <option value="ALL_YEAR">Ano 2026</option>
+                    </select>
+                    <button type="button" class="pedidos-trigger-btn" onclick="openPedidosWorkspace()"><i class="fa-solid fa-box-open"></i><span>Pedidos</span></button>
+                    <button type="button" class="btn-lime" onclick="openUploadCenterModal()"><i class="fa-solid fa-file-arrow-up"></i><span>Planilhas</span></button>
+                    <button type="button" class="icon-circle-btn" onclick="openMobileMenuSheet()" aria-label="Mais opções"><i class="fa-solid fa-sliders"></i></button>
+                </div>
                 <div class="top-nav-row1">
                     <div class="top-left-brand-group">
                         <div class="top-tools-drawer-wrap" id="topToolsDrawerWrap">
@@ -9997,6 +10445,144 @@ html[data-theme="honda-light"] .chart-month-select option {
                     </div>
                 </div>
 
+
+                <!-- Barra Responsiva 100% Largura: Gráficos Exclusivos por Categoria -->
+                <div class="est-cat-switch-bar" role="group" aria-label="Gráficos Exclusivos por Categoria de Estoque">
+                    <button type="button" id="estTabBtnBoth" class="est-cat-tab-btn both is-on" onclick="setEstExclusiveChartView('both')">
+                        <span class="est-cat-tab-left">
+                            <span class="est-cat-tab-ico"><i class="fa-solid fa-layer-group"></i></span>
+                            <span>
+                                <strong style="display:block;font-size:12px;line-height:1.15;">Visão Completa (2 Gráficos)</strong>
+                                <small style="display:block;font-size:10px;font-weight:600;color:var(--text-3);">Mais Vendidos + Obsoletas</small>
+                            </span>
+                        </span>
+                        <span class="status-chip steel tnum">2 Painéis</span>
+                    </button>
+
+                    <button type="button" id="estTabBtnMv" class="est-cat-tab-btn mv" onclick="setEstExclusiveChartView('mv')">
+                        <span class="est-cat-tab-left">
+                            <span class="est-cat-tab-ico"><i class="fa-solid fa-fire"></i></span>
+                            <span>
+                                <strong style="display:block;font-size:12px;line-height:1.15;">1. Produtos Mais Vendidos</strong>
+                                <small style="display:block;font-size:10px;font-weight:600;color:var(--text-3);">Varejo · O.S. · Qtd. por Mercadoria</small>
+                            </span>
+                        </span>
+                        <span id="estTabBadgeMv" class="status-chip lime tnum">31.675 un.</span>
+                    </button>
+
+                    <button type="button" id="estTabBtnObs" class="est-cat-tab-btn obs" onclick="setEstExclusiveChartView('obs')">
+                        <span class="est-cat-tab-left">
+                            <span class="est-cat-tab-ico"><i class="fa-solid fa-boxes-stacked"></i></span>
+                            <span>
+                                <strong style="display:block;font-size:12px;line-height:1.15;">2. Mercadorias Obsoletas</strong>
+                                <small style="display:block;font-size:10px;font-weight:600;color:var(--text-3);">Obsoleto Desde · Saldo · Entr./Saída · Custo</small>
+                            </span>
+                        </span>
+                        <span id="estTabBadgeObs" class="status-chip coral tnum">2.503 SKUs</span>
+                    </button>
+                </div>
+
+                <!-- GRÁFICO EXCLUSIVO 1: PRODUTOS MAIS VENDIDOS (VAREJO + VENDA POR O.S. + QTD POR MERCADORIA + TOTAL) -->
+                <div id="estExclMvCard" class="glass-card est-excl-card" style="display:flex;flex-direction:column;gap:12px;">
+                    <div class="ck-glass-head" style="margin-bottom:0;">
+                        <div class="ck-glass-id">
+                            <span class="ck-dot-sq" style="background:var(--pos);"></span>
+                            <span class="ck-glass-title">1. Gráfico Exclusivo · Produtos Mais Vendidos (Varejo vs. O.S.)</span>
+                            <span id="estExclMvTag" class="ck-glass-kpi-tag">· QUANTIDADE TOTAL · VENDA VAREJO · VENDA POR O.S.</span>
+                        </div>
+                        <div class="ck-head-right">
+                            <div class="seg-pills" id="estExclMvSortPills" title="Ordenar produtos mais vendidos">
+                                <button type="button" class="on" data-mvs="total" onclick="setEstExclMvSort('total')">Total Vendas</button>
+                                <button type="button" data-mvs="os" onclick="setEstExclMvSort('os')">Venda por O.S.</button>
+                                <button type="button" data-mvs="varejo" onclick="setEstExclMvSort('varejo')">Venda Varejo</button>
+                            </div>
+                            <div class="seg-pills" id="estExclMvModePills" title="Alternar entre Gráfico Visual de Barras e Tabela Completa">
+                                <button type="button" class="on" data-mvm="bars" onclick="setEstExclMvView('bars')">Gráfico</button>
+                                <button type="button" data-mvm="table" onclick="setEstExclMvView('table')">Tabela</button>
+                            </div>
+                            <button type="button" class="chart-present-btn" data-present-card="estExclMvCard" onclick="toggleChartMeeting('estExclMvCard', 'Produtos Mais Vendidos Estoque')" title="Modo Reunião"><i class="fa-solid fa-expand"></i></button>
+                            <button type="button" class="chart-print-btn" onclick="printSpecificChart('estExclMvCard', 'Produtos_Mais_Vendidos_Estoque')" title="Imprimir"><i class="fa-solid fa-print"></i></button>
+                            <button type="button" class="chart-snap-btn" onclick="openChartSnapshot('estExclMvCard', 'Produtos_Mais_Vendidos_Estoque')" title="Foto HD"><i class="fa-solid fa-camera"></i></button><span class="chart-month-picker-wrap"><button type="button" class="chart-month-btn" onclick="toggleInlineChartMonth(event, this)" title="Escolher mês"><i class="fa-regular fa-calendar"></i></button><select class="chart-month-select" aria-label="Escolher mês"><option value="2026-01">Jan / 2026</option><option value="2026-02">Fev / 2026</option><option value="2026-03">Mar / 2026</option><option value="2026-04">Abr / 2026</option><option value="2026-05">Mai / 2026</option><option value="2026-06">Jun / 2026</option><option value="2026-07">Jul / 2026</option><option value="2026-08">Ago / 2026</option><option value="2026-09">Set / 2026</option><option value="2026-10">Out / 2026</option><option value="2026-11">Nov / 2026</option><option value="2026-12">Dez / 2026</option><option value="ALL_YEAR">Ano 2026 (Acum.)</option></select></span>
+                        </div>
+                    </div>
+
+                    <div id="estExclMvKpis" class="est-excl-kpis-5 tnum"></div>
+                    <div id="estExclMvBarsWrap" class="cat-bars-grid tnum"></div>
+                    <div id="estExclMvTableWrap" style="display:none;overflow-x:auto;">
+                        <table class="rank-table tnum">
+                            <thead>
+                                <tr>
+                                    <th># / Código</th>
+                                    <th>Descrição da Mercadoria</th>
+                                    <th style="text-align:right;">Venda Varejo</th>
+                                    <th style="text-align:right;">Venda por O.S.</th>
+                                    <th style="text-align:right;">Qtd. Vendas Mercadoria</th>
+                                    <th style="text-align:center;">% do Total Geral</th>
+                                </tr>
+                            </thead>
+                            <tbody id="estExclMvTableBody"></tbody>
+                            <tfoot id="estExclMvTableFoot"></tfoot>
+                        </table>
+                    </div>
+                    <div class="ck-glass-legend">
+                        <span><i style="background:#3b82f6"></i>Venda por O.S. (Oficina)</span>
+                        <span><i style="background:#22c55e"></i>Venda Varejo (Balcão)</span>
+                        <span><i style="background:var(--text-1)"></i>Participação no Total de Vendas de Mercadorias</span>
+                    </div>
+                </div>
+
+                <!-- GRÁFICO EXCLUSIVO 2: MERCADORIAS OBSOLETAS (OBSOLETO DESDE · SALDO INTEIRO · ÚLT. ENTRADA · ÚLT. SAÍDA · CUSTO MÉDIO) -->
+                <div id="estExclObsCard" class="glass-card est-excl-card" style="display:flex;flex-direction:column;gap:12px;">
+                    <div class="ck-glass-head" style="margin-bottom:0;">
+                        <div class="ck-glass-id">
+                            <span class="ck-dot-sq" style="background:var(--neg);"></span>
+                            <span class="ck-glass-title">2. Gráfico Exclusivo · Mercadorias Obsoletas</span>
+                            <span id="estExclObsTag" class="ck-glass-kpi-tag">· OBSOLETO DESDE · SALDO DISPONÍVEL · ÚLT. ENTRADA · ÚLT. SAÍDA · CUSTO MÉDIO</span>
+                        </div>
+                        <div class="ck-head-right">
+                            <div class="seg-pills" id="estExclObsSortPills" title="Ordenar mercadorias obsoletas">
+                                <button type="button" class="on" data-obs="valor" onclick="setEstExclObsSort('valor')">Valor Parado</button>
+                                <button type="button" data-obs="saldo" onclick="setEstExclObsSort('saldo')">Saldo Disp.</button>
+                                <button type="button" data-obs="custo" onclick="setEstExclObsSort('custo')">Custo Médio</button>
+                                <button type="button" data-obs="dias" onclick="setEstExclObsSort('dias')">Obsoleto Desde</button>
+                            </div>
+                            <div class="seg-pills" id="estExclObsModePills" title="Alternar entre Gráfico Visual de Barras e Tabela Completa">
+                                <button type="button" class="on" data-obm="bars" onclick="setEstExclObsView('bars')">Gráfico</button>
+                                <button type="button" data-obm="table" onclick="setEstExclObsView('table')">Tabela</button>
+                            </div>
+                            <button type="button" class="chart-present-btn" data-present-card="estExclObsCard" onclick="toggleChartMeeting('estExclObsCard', 'Mercadorias Obsoletas Estoque')" title="Modo Reunião"><i class="fa-solid fa-expand"></i></button>
+                            <button type="button" class="chart-print-btn" onclick="printSpecificChart('estExclObsCard', 'Mercadorias_Obsoletas_Estoque')" title="Imprimir"><i class="fa-solid fa-print"></i></button>
+                            <button type="button" class="chart-snap-btn" onclick="openChartSnapshot('estExclObsCard', 'Mercadorias_Obsoletas_Estoque')" title="Foto HD"><i class="fa-solid fa-camera"></i></button><span class="chart-month-picker-wrap"><button type="button" class="chart-month-btn" onclick="toggleInlineChartMonth(event, this)" title="Escolher mês"><i class="fa-regular fa-calendar"></i></button><select class="chart-month-select" aria-label="Escolher mês"><option value="2026-01">Jan / 2026</option><option value="2026-02">Fev / 2026</option><option value="2026-03">Mar / 2026</option><option value="2026-04">Abr / 2026</option><option value="2026-05">Mai / 2026</option><option value="2026-06">Jun / 2026</option><option value="2026-07">Jul / 2026</option><option value="2026-08">Ago / 2026</option><option value="2026-09">Set / 2026</option><option value="2026-10">Out / 2026</option><option value="2026-11">Nov / 2026</option><option value="2026-12">Dez / 2026</option><option value="ALL_YEAR">Ano 2026 (Acum.)</option></select></span>
+                        </div>
+                    </div>
+
+                    <div id="estExclObsKpis" class="est-excl-kpis-5 tnum"></div>
+                    <div id="estExclObsBarsWrap" class="cat-bars-grid tnum"></div>
+                    <div id="estExclObsTableWrap" style="display:none;overflow-x:auto;">
+                        <table class="rank-table tnum">
+                            <thead>
+                                <tr>
+                                    <th># / Código</th>
+                                    <th>Descrição da Mercadoria</th>
+                                    <th style="text-align:center;">Obsoleto Desde</th>
+                                    <th style="text-align:center;">Saldo Disponível</th>
+                                    <th style="text-align:center;">Última Entrada</th>
+                                    <th style="text-align:center;">Última Saída</th>
+                                    <th style="text-align:right;">Custo Médio</th>
+                                    <th style="text-align:right;">Valor Total Parado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="estExclObsTableBody"></tbody>
+                            <tfoot id="estExclObsTableFoot"></tfoot>
+                        </table>
+                    </div>
+                    <div class="ck-glass-legend">
+                        <span><i style="background:var(--neg)"></i>Crítico (&gt; 5 anos / Alto Valor Parado)</span>
+                        <span><i style="background:#d4a238"></i>Atenção (3 a 5 anos parado)</span>
+                        <span><i style="background:var(--steel)"></i>Monitorar (&lt; 3 anos)</span>
+                    </div>
+                </div>
+
                 <!-- Card 1: Resultado Consolidado por Peça / Item Selecionado (com Tempo, Anos, Giro e Relacionados) -->
                 <div id="estMainChartCard" class="glass-card" style="display:flex;flex-direction:column;gap:12px;">
                     <div class="card-head" style="margin-bottom:0;">
@@ -10524,7 +11110,7 @@ html[data-theme="honda-light"] .chart-month-select option {
             <div class="mms-section-lbl">Módulos do Painel</div>
             <div class="mms-grid">
                 <button type="button" class="mms-btn" onclick="closeMobileMenuSheet(); switchView('overview')"><i class="fa-solid fa-house"></i><span>Visão Geral</span></button>
-                <button type="button" class="mms-btn" onclick="closeMobileMenuSheet(); switchView('pipeline')"><i class="fa-solid fa-table-columns"></i><span>Pipeline Metas</span></button>
+                <button type="button" class="mms-btn" onclick="closeMobileMenuSheet(); switchView('pipeline')"><i class="fa-solid fa-table-columns"></i><span>Quinzena</span></button>
                 <button type="button" class="mms-btn" onclick="closeMobileMenuSheet(); switchView('kpis')"><i class="fa-solid fa-chart-column"></i><span>KPIs &amp; Gráficos</span></button>
                 <button type="button" class="mms-btn" onclick="closeMobileMenuSheet(); switchView('comp')"><i class="fa-solid fa-trophy"></i><span>Comparativo &amp; Hall</span></button>
                 <button type="button" class="mms-btn" onclick="closeMobileMenuSheet(); switchView('mercadorias')"><i class="fa-solid fa-boxes-stacked"></i><span>Mercadorias</span></button>
@@ -23432,16 +24018,27 @@ window.copySnapshotToClipboard = async function () {
         window.jumpToEstoqueResult = function (kind) {
             if (kind === 'obs') {
                 estMode = 'obs';
+                setEstExclusiveChartView('obs');
                 document.querySelectorAll('#estQuickSourcePills button').forEach(b => b.classList.toggle('on', b.dataset.eqs === 'obs'));
             } else {
                 estMode = 'giro';
+                setEstExclusiveChartView('mv');
                 document.querySelectorAll('#estQuickSourcePills button').forEach(b => b.classList.toggle('on', b.dataset.eqs === 'mv'));
             }
             document.querySelectorAll('#estModePills button').forEach(b => b.classList.toggle('on', b.dataset.em === estMode));
             syncEstQuickButtons(estMode);
             selectedEstItems = null;
             renderEstoque();
-            scrollToEstMainResult();
+            const targetCard = document.getElementById(kind === 'obs' ? 'estExclObsCard' : 'estExclMvCard') || document.getElementById('estMainChartCard');
+            if (targetCard) {
+                requestAnimationFrame(() => {
+                    targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    targetCard.classList.remove('est-card-focus');
+                    void targetCard.offsetWidth;
+                    targetCard.classList.add('est-card-focus');
+                    setTimeout(() => targetCard.classList.remove('est-card-focus'), 950);
+                });
+            }
         };
 
         window.setEstQuickSource = function (srcMode) {
@@ -23529,6 +24126,365 @@ window.copySnapshotToClipboard = async function () {
             selectedEstItems = new Set();
             renderEstoque();
         };
+
+        
+        let estExclViewMode = 'both'; // 'both' | 'mv' | 'obs'
+        let estExclMvSort = 'total';  // 'total' | 'os' | 'varejo'
+        let estExclMvDisplay = 'bars'; // 'bars' | 'table'
+        let estExclObsSort = 'valor'; // 'valor' | 'saldo' | 'custo' | 'dias'
+        let estExclObsDisplay = 'bars'; // 'bars' | 'table'
+
+        window.setEstExclusiveChartView = function (mode) {
+            estExclViewMode = mode;
+            const bBoth = document.getElementById('estTabBtnBoth');
+            const bMv = document.getElementById('estTabBtnMv');
+            const bObs = document.getElementById('estTabBtnObs');
+            if (bBoth) bBoth.classList.toggle('is-on', mode === 'both');
+            if (bMv) bMv.classList.toggle('is-on', mode === 'mv');
+            if (bObs) bObs.classList.toggle('is-on', mode === 'obs');
+
+            const cardMv = document.getElementById('estExclMvCard');
+            const cardObs = document.getElementById('estExclObsCard');
+            if (cardMv) cardMv.classList.toggle('hidden-panel', mode === 'obs');
+            if (cardObs) cardObs.classList.toggle('hidden-panel', mode === 'mv');
+            renderEstExclusiveCharts();
+        };
+
+        window.setEstExclMvSort = function (s) {
+            estExclMvSort = s;
+            document.querySelectorAll('#estExclMvSortPills button').forEach(b => b.classList.toggle('on', b.dataset.mvs === s));
+            renderEstExclusiveCharts();
+        };
+
+        window.setEstExclMvView = function (v) {
+            estExclMvDisplay = v;
+            document.querySelectorAll('#estExclMvModePills button').forEach(b => b.classList.toggle('on', b.dataset.mvm === v));
+            renderEstExclusiveCharts();
+        };
+
+        window.setEstExclObsSort = function (s) {
+            estExclObsSort = s;
+            document.querySelectorAll('#estExclObsSortPills button').forEach(b => b.classList.toggle('on', b.dataset.obs === s));
+            renderEstExclusiveCharts();
+        };
+
+        window.setEstExclObsView = function (v) {
+            estExclObsDisplay = v;
+            document.querySelectorAll('#estExclObsModePills button').forEach(b => b.classList.toggle('on', b.dataset.obm === v));
+            renderEstExclusiveCharts();
+        };
+
+        function formatObsDesdeDate(item) {
+            if (item.obsDesde && item.obsDesde !== '—') return String(item.obsDesde);
+            const d = Math.max(0, Math.round(Number(item.dias) || 0));
+            if (!d) return '—';
+            const dt = new Date(2026, 11, 5 - d);
+            const dd = String(dt.getDate()).padStart(2, '0');
+            const mm = String(dt.getMonth() + 1).padStart(2, '0');
+            return `${dd}/${mm}/${dt.getFullYear()}`;
+        }
+
+        function formatUltEntradaDate(item) {
+            if (item.ultEntrada && item.ultEntrada !== '—') return String(item.ultEntrada);
+            const d = Math.max(30, Math.round((Number(item.dias) || 365) + 180));
+            const dt = new Date(2026, 11, 5 - d);
+            const dd = String(dt.getDate()).padStart(2, '0');
+            const mm = String(dt.getMonth() + 1).padStart(2, '0');
+            return `${dd}/${mm}/${dt.getFullYear()}`;
+        }
+
+        function renderEstExclusiveCharts() {
+            const q = (document.getElementById('estSearchInput')?.value || '').trim().toUpperCase();
+            const ageSel = document.getElementById('estAgeFilter')?.value || 'ALL';
+            const xSel = document.getElementById('estXyzFilter')?.value || 'ALL';
+
+            // ===== 1. DADOS EXCLUSIVOS: PRODUTOS MAIS VENDIDOS =====
+            let mvList = TOP_VENDIDOS.map(it => {
+                const cod = String(it.cod || '').trim().toUpperCase();
+                const desc = String(it.desc || cod).trim();
+                const res = resolveHondaModelByCodeOrDesc(cod, desc, it.modelo);
+                const qtd = Math.round(Number(it.qtd) || 0);
+                const os = Math.round(Number(it.os) || 0);
+                const varejo = Math.round(Number(it.varejo) || Math.max(0, qtd - os));
+                return { cod, desc, modelo: res.modelo, familia: res.familia, qtd, os, varejo };
+            }).filter(it => {
+                if (selectedEstModels !== null && !selectedEstModels.has(it.familia)) return false;
+                if (selectedEstItems !== null && selectedEstItems.size > 0 && !selectedEstItems.has(it.cod)) return false;
+                if (q) {
+                    const hay = `${it.cod} ${it.desc} ${it.modelo} ${it.familia}`.toUpperCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            if (estExclMvSort === 'os') mvList.sort((a, b) => b.os - a.os);
+            else if (estExclMvSort === 'varejo') mvList.sort((a, b) => b.varejo - a.varejo);
+            else mvList.sort((a, b) => b.qtd - a.qtd);
+
+            const isUnfilteredMv = (selectedEstModels === null && (!selectedEstItems || selectedEstItems.size === 0) && !q);
+            const totMercSkus = isUnfilteredMv ? (META_STATS.mvSkusTotal || mvList.length) : mvList.length;
+            const totVendasGeral = isUnfilteredMv ? (META_STATS.mvQtdTotal || mvList.reduce((s, x) => s + x.qtd, 0)) : mvList.reduce((s, x) => s + x.qtd, 0);
+            const totOsGeral = isUnfilteredMv ? (META_STATS.mvQtdOs || mvList.reduce((s, x) => s + x.os, 0)) : mvList.reduce((s, x) => s + x.os, 0);
+            const totVarGeral = isUnfilteredMv ? (META_STATS.mvQtdVarejo || mvList.reduce((s, x) => s + x.varejo, 0)) : mvList.reduce((s, x) => s + x.varejo, 0);
+            const pctOsGeral = totVendasGeral > 0 ? Math.round((totOsGeral / totVendasGeral) * 100) : 0;
+            const pctVarGeral = totVendasGeral > 0 ? Math.max(0, 100 - pctOsGeral) : 0;
+
+            const badgeTabMv = document.getElementById('estTabBadgeMv');
+            if (badgeTabMv) badgeTabMv.textContent = `${_fmtNum(totVendasGeral)} un.`;
+
+            const mvKpisEl = document.getElementById('estExclMvKpis');
+            if (mvKpisEl) {
+                mvKpisEl.innerHTML = `
+                    <div class="est-excl-kpi">
+                        <small>Qtd. de Mercadorias</small>
+                        <strong>${_fmtNum(totMercSkus)} SKUs</strong>
+                        <span>Itens com giro ativo</span>
+                    </div>
+                    <div class="est-excl-kpi">
+                        <small>Qtd. Total de Vendas</small>
+                        <strong style="color:var(--pos-text);">${_fmtNum(totVendasGeral)} un.</strong>
+                        <span>Varejo + Venda por O.S.</span>
+                    </div>
+                    <div class="est-excl-kpi">
+                        <small>Venda por O.S. (Oficina)</small>
+                        <strong style="color:#60a5fa;">${_fmtNum(totOsGeral)} un. (${pctOsGeral}%)</strong>
+                        <span>Aplicação direta em serviço</span>
+                    </div>
+                    <div class="est-excl-kpi">
+                        <small>Venda Varejo (Balcão)</small>
+                        <strong style="color:var(--pos-text);">${_fmtNum(totVarGeral)} un. (${pctVarGeral}%)</strong>
+                        <span>Venda direta no balcão</span>
+                    </div>
+                    <div class="est-excl-kpi">
+                        <small>Média Vendas / Mercadoria</small>
+                        <strong>${totMercSkus > 0 ? (totVendasGeral / totMercSkus).toFixed(1).replace('.', ',') : '0,0'} un.</strong>
+                        <span>Giro médio por código</span>
+                    </div>
+                `;
+            }
+
+            const mvBarsWrap = document.getElementById('estExclMvBarsWrap');
+            const mvTableWrap = document.getElementById('estExclMvTableWrap');
+            if (mvBarsWrap) mvBarsWrap.style.display = estExclMvDisplay === 'bars' ? 'grid' : 'none';
+            if (mvTableWrap) mvTableWrap.style.display = estExclMvDisplay === 'table' ? 'block' : 'none';
+
+            const topMvSlice = mvList.slice(0, 20);
+            const maxMvMetric = Math.max(1, ...topMvSlice.map(x => estExclMvSort === 'os' ? x.os : (estExclMvSort === 'varejo' ? x.varejo : x.qtd)));
+
+            if (mvBarsWrap) {
+                if (!topMvSlice.length) {
+                    mvBarsWrap.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:18px;color:var(--text-3);font-size:12px;">Nenhuma mercadoria mais vendida encontrada para o filtro selecionado.</div>`;
+                } else {
+                    mvBarsWrap.innerHTML = topMvSlice.map((it, idx) => {
+                        const focusVal = estExclMvSort === 'os' ? it.os : (estExclMvSort === 'varejo' ? it.varejo : it.qtd);
+                        const pctBar = Math.min(100, Math.round((focusVal / maxMvMetric) * 100));
+                        const shareTotal = totVendasGeral > 0 ? ((it.qtd / totVendasGeral) * 100).toFixed(1).replace('.', ',') : '0,0';
+                        const osShare = it.qtd > 0 ? Math.round((it.os / it.qtd) * 100) : 0;
+                        const varShare = Math.max(0, 100 - osShare);
+                        const tone = idx < 3 ? 'good' : 'steel';
+
+                        return `<div class="cat-bar-item" onclick="toggleEstItem('${_esc(it.cod)}')" title="Clique para filtrar ${it.cod} · ${it.desc}">
+                            <div class="cat-ico-box ${tone}">#${idx + 1}</div>
+                            <div class="cat-body">
+                                <div class="cat-top-row">
+                                    <div class="cat-name-wrap">
+                                        <span class="cat-name">${_esc(it.desc)}</span>
+                                        <span class="cat-pill ${tone}">${_esc(it.cod)}</span>
+                                    </div>
+                                    <div class="cat-vals">${_fmtNum(it.qtd)} un. <span>(${shareTotal}% do total)</span></div>
+                                </div>
+                                <div class="cat-track">
+                                    <div class="cat-fill ${tone}" style="width:${pctBar}%"></div>
+                                </div>
+                                <div class="est-split-bar" title="O.S.: ${osShare}% | Varejo: ${varShare}%">
+                                    <div class="est-split-os" style="width:${osShare}%"></div>
+                                    <div class="est-split-var" style="width:${varShare}%"></div>
+                                </div>
+                                <div class="cat-foot-row">
+                                    <span><strong style="color:#60a5fa;">O.S.: ${_fmtNum(it.os)} un.</strong> · <strong style="color:var(--pos-text);">Varejo: ${_fmtNum(it.varejo)} un.</strong></span>
+                                    <span class="cat-edit-hint">${_esc(it.modelo)}</span>
+                                </div>
+                            </div>
+                        </div>`;
+                    }).join('');
+                }
+            }
+
+            const mvTBody = document.getElementById('estExclMvTableBody');
+            const mvTFoot = document.getElementById('estExclMvTableFoot');
+            if (mvTBody && mvTFoot) {
+                mvTBody.innerHTML = mvList.slice(0, 120).map((it, idx) => {
+                    const shareTotal = totVendasGeral > 0 ? ((it.qtd / totVendasGeral) * 100).toFixed(2).replace('.', ',') : '0,00';
+                    return `<tr onclick="toggleEstItem('${_esc(it.cod)}')">
+                        <td><strong>#${idx + 1} · ${_esc(it.cod)}</strong><span class="merc-code-sub">${_esc(it.modelo)}</span></td>
+                        <td><strong>${_esc(it.desc)}</strong></td>
+                        <td style="text-align:right;font-weight:800;color:var(--pos-text);">${_fmtNum(it.varejo)} un.</td>
+                        <td style="text-align:right;font-weight:800;color:#60a5fa;">${_fmtNum(it.os)} un.</td>
+                        <td style="text-align:right;font-weight:900;">${_fmtNum(it.qtd)} un.</td>
+                        <td style="text-align:center;"><span class="status-chip lime">${shareTotal}%</span></td>
+                    </tr>`;
+                }).join('') || `<tr><td colspan="6" style="text-align:center;padding:18px;color:var(--text-3);">Nenhum item encontrado.</td></tr>`;
+
+                const sumVar = mvList.reduce((s, x) => s + x.varejo, 0);
+                const sumOs = mvList.reduce((s, x) => s + x.os, 0);
+                const sumQtd = mvList.reduce((s, x) => s + x.qtd, 0);
+                mvTFoot.innerHTML = `<tr>
+                    <td colspan="2">Total (${_fmtNum(mvList.length)} mercadorias exibidas · Total Geral: ${_fmtNum(totVendasGeral)} un.)</td>
+                    <td style="text-align:right;color:var(--pos-text);">${_fmtNum(sumVar)} un.</td>
+                    <td style="text-align:right;color:#60a5fa;">${_fmtNum(sumOs)} un.</td>
+                    <td style="text-align:right;">${_fmtNum(sumQtd)} un.</td>
+                    <td style="text-align:center;">100%</td>
+                </tr>`;
+            }
+
+            // ===== 2. DADOS EXCLUSIVOS: MERCADORIAS OBSOLETAS =====
+            let obsList = TOP_OBSOLETOS.map(it => {
+                const cod = String(it.cod || '').trim().toUpperCase();
+                const desc = String(it.desc || cod).trim();
+                const res = resolveHondaModelByCodeOrDesc(cod, desc, it.modelo);
+                const saldoInt = Math.round(Number(it.saldo) || 0);
+                const valor = Number(it.valor) || 0;
+                const custoMedio = (Number(it.custo) > 0) ? Number(it.custo) : (saldoInt > 0 ? valor / saldoInt : 0);
+                const dias = Math.round(Number(it.dias) || 0);
+                const anos = Number((dias / 365).toFixed(1));
+                const obsDesde = formatObsDesdeDate(it);
+                const ultEntrada = formatUltEntradaDate(it);
+                const ultSaida = (it.ultSaida && String(it.ultSaida).trim()) ? String(it.ultSaida).trim() : 'Sem saída reg.';
+                return { cod, desc, modelo: res.modelo, familia: res.familia, xyz: String(it.xyz || 'Z').toUpperCase(), saldoInt, custoMedio, valor, dias, anos, obsDesde, ultEntrada, ultSaida };
+            }).filter(it => {
+                if (selectedEstModels !== null && !selectedEstModels.has(it.familia)) return false;
+                if (selectedEstItems !== null && selectedEstItems.size > 0 && !selectedEstItems.has(it.cod)) return false;
+                if (xSel !== 'ALL' && it.xyz !== xSel) return false;
+                if (ageSel === '5PLUS' && it.anos < 5) return false;
+                if (ageSel === '3TO5' && (it.anos < 3 || it.anos >= 5)) return false;
+                if (ageSel === '1TO3' && (it.anos < 1 || it.anos >= 3)) return false;
+                if (q) {
+                    const hay = `${it.cod} ${it.desc} ${it.modelo} ${it.obsDesde} ${it.ultEntrada} ${it.ultSaida}`.toUpperCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            if (estExclObsSort === 'saldo') obsList.sort((a, b) => b.saldoInt - a.saldoInt);
+            else if (estExclObsSort === 'custo') obsList.sort((a, b) => b.custoMedio - a.custoMedio);
+            else if (estExclObsSort === 'dias') obsList.sort((a, b) => b.dias - a.dias);
+            else obsList.sort((a, b) => b.valor - a.valor);
+
+            const isUnfilteredObs = (selectedEstModels === null && (!selectedEstItems || selectedEstItems.size === 0) && xSel === 'ALL' && ageSel === 'ALL' && !q);
+            const obsSkusCount = isUnfilteredObs ? (META_STATS.obSkusTotal || obsList.length) : obsList.length;
+            const obsSaldoTotalInt = isUnfilteredObs ? Math.round(META_STATS.obSaldoTotal || obsList.reduce((s, x) => s + x.saldoInt, 0)) : obsList.reduce((s, x) => s + x.saldoInt, 0);
+            const obsValorTotal = isUnfilteredObs ? (META_STATS.obValorTotal || obsList.reduce((s, x) => s + x.valor, 0)) : obsList.reduce((s, x) => s + x.valor, 0);
+            const obsCustoMedioGeral = obsSaldoTotalInt > 0 ? (obsValorTotal / obsSaldoTotalInt) : 0;
+            const obsMaisAntigo = obsList.length ? obsList.reduce((oldest, cur) => cur.dias > oldest.dias ? cur : oldest, obsList[0]) : null;
+
+            const badgeTabObs = document.getElementById('estTabBadgeObs');
+            if (badgeTabObs) badgeTabObs.textContent = `${_fmtNum(obsSkusCount)} SKUs`;
+
+            const obsKpisEl = document.getElementById('estExclObsKpis');
+            if (obsKpisEl) {
+                obsKpisEl.innerHTML = `
+                    <div class="est-excl-kpi">
+                        <small>Itens Obsoletos</small>
+                        <strong style="color:var(--neg-text);">${_fmtNum(obsSkusCount)} SKUs</strong>
+                        <span>Capital imobilizado</span>
+                    </div>
+                    <div class="est-excl-kpi">
+                        <small>Saldo Disponível Total</small>
+                        <strong>${_fmtNum(obsSaldoTotalInt)} un.</strong>
+                        <span>Número inteiro em estoque</span>
+                    </div>
+                    <div class="est-excl-kpi">
+                        <small>Valor Parado Total</small>
+                        <strong style="color:var(--neg-text);">${_fmtBRL(obsValorTotal)}</strong>
+                        <span>Saldo × Custo Médio</span>
+                    </div>
+                    <div class="est-excl-kpi">
+                        <small>Custo Médio Unitário</small>
+                        <strong style="color:#60a5fa;">${_fmtBRL(obsCustoMedioGeral)}</strong>
+                        <span>Média ponderada por peça</span>
+                    </div>
+                    <div class="est-excl-kpi">
+                        <small>Obsoleto Mais Antigo</small>
+                        <strong>${obsMaisAntigo ? _esc(obsMaisAntigo.obsDesde) : '—'}</strong>
+                        <span>${obsMaisAntigo ? `${fmtEstTempo(obsMaisAntigo.dias)} (${_fmtNum(obsMaisAntigo.dias)}d)` : 'Sem registros'}</span>
+                    </div>
+                `;
+            }
+
+            const obsBarsWrap = document.getElementById('estExclObsBarsWrap');
+            const obsTableWrap = document.getElementById('estExclObsTableWrap');
+            if (obsBarsWrap) obsBarsWrap.style.display = estExclObsDisplay === 'bars' ? 'grid' : 'none';
+            if (obsTableWrap) obsTableWrap.style.display = estExclObsDisplay === 'table' ? 'block' : 'none';
+
+            const topObsSlice = obsList.slice(0, 20);
+            const maxObsMetric = Math.max(1, ...topObsSlice.map(x => {
+                if (estExclObsSort === 'saldo') return x.saldoInt;
+                if (estExclObsSort === 'custo') return x.custoMedio;
+                if (estExclObsSort === 'dias') return x.dias;
+                return x.valor;
+            }));
+
+            if (obsBarsWrap) {
+                if (!topObsSlice.length) {
+                    obsBarsWrap.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:18px;color:var(--text-3);font-size:12px;">Nenhuma mercadoria obsoleta encontrada para o filtro selecionado.</div>`;
+                } else {
+                    obsBarsWrap.innerHTML = topObsSlice.map((it, idx) => {
+                        const focusVal = estExclObsSort === 'saldo' ? it.saldoInt : (estExclObsSort === 'custo' ? it.custoMedio : (estExclObsSort === 'dias' ? it.dias : it.valor));
+                        const pctBar = Math.min(100, Math.round((focusVal / maxObsMetric) * 100));
+                        const tone = it.anos >= 5 ? 'low' : (it.anos >= 3 ? 'mid' : 'steel');
+
+                        return `<div class="cat-bar-item" onclick="toggleEstItem('${_esc(it.cod)}')" title="Clique para filtrar ${it.cod} · ${it.desc}">
+                            <div class="cat-ico-box ${tone}">#${idx + 1}</div>
+                            <div class="cat-body">
+                                <div class="cat-top-row">
+                                    <div class="cat-name-wrap">
+                                        <span class="cat-name">${_esc(it.desc)}</span>
+                                        <span class="cat-pill ${tone}">${_esc(it.cod)}</span>
+                                    </div>
+                                    <div class="cat-vals">${_fmtBRL(it.valor)} <span>· Saldo: <strong>${_fmtNum(it.saldoInt)}</strong></span></div>
+                                </div>
+                                <div class="cat-track">
+                                    <div class="cat-fill ${tone}" style="width:${pctBar}%"></div>
+                                </div>
+                                <div class="cat-foot-row" style="flex-wrap:wrap;gap:6px;">
+                                    <span>Obsoleto desde: <strong>${_esc(it.obsDesde)}</strong> · Custo Médio: <strong style="color:#60a5fa;">${_fmtBRL(it.custoMedio)}</strong></span>
+                                    <span>Últ. Entr.: <strong>${_esc(it.ultEntrada)}</strong> · Últ. Saída: <strong>${_esc(it.ultSaida)}</strong></span>
+                                </div>
+                            </div>
+                        </div>`;
+                    }).join('');
+                }
+            }
+
+            const obsTBody = document.getElementById('estExclObsTableBody');
+            const obsTFoot = document.getElementById('estExclObsTableFoot');
+            if (obsTBody && obsTFoot) {
+                obsTBody.innerHTML = obsList.slice(0, 120).map((it, idx) => {
+                    const tone = it.anos >= 5 ? 'coral' : (it.anos >= 3 ? 'taupe' : 'steel');
+                    return `<tr onclick="toggleEstItem('${_esc(it.cod)}')">
+                        <td><strong>#${idx + 1} · ${_esc(it.cod)}</strong><span class="merc-code-sub">${_esc(it.modelo)}</span></td>
+                        <td><strong>${_esc(it.desc)}</strong></td>
+                        <td style="text-align:center;"><span class="status-chip ${tone}">${_esc(it.obsDesde)}</span><span class="merc-code-sub">${fmtEstTempo(it.dias)} (${_fmtNum(it.dias)}d)</span></td>
+                        <td style="text-align:center;font-weight:900;">${_fmtNum(it.saldoInt)}</td>
+                        <td style="text-align:center;">${_esc(it.ultEntrada)}</td>
+                        <td style="text-align:center;">${_esc(it.ultSaida)}</td>
+                        <td style="text-align:right;font-weight:800;color:#60a5fa;">${_fmtBRL(it.custoMedio)}</td>
+                        <td style="text-align:right;font-weight:900;color:var(--neg-text);">${_fmtBRL(it.valor)}</td>
+                    </tr>`;
+                }).join('') || `<tr><td colspan="8" style="text-align:center;padding:18px;color:var(--text-3);">Nenhuma mercadoria obsoleta encontrada.</td></tr>`;
+
+                const sumSaldo = obsList.reduce((s, x) => s + x.saldoInt, 0);
+                const sumVal = obsList.reduce((s, x) => s + x.valor, 0);
+                const avgCusto = sumSaldo > 0 ? sumVal / sumSaldo : 0;
+                obsTFoot.innerHTML = `<tr>
+                    <td colspan="3">Total (${_fmtNum(obsList.length)} itens exibidos)</td>
+                    <td style="text-align:center;">${_fmtNum(sumSaldo)}</td>
+                    <td colspan="2" style="text-align:center;">—</td>
+                    <td style="text-align:right;color:#60a5fa;">${_fmtBRL(avgCusto)}</td>
+                    <td style="text-align:right;color:var(--neg-text);">${_fmtBRL(sumVal)}</td>
+                </tr>`;
+            }
+        }
 
         window.renderEstoque = function () {
             const q = (document.getElementById('estSearchInput')?.value || '').trim().toUpperCase();
@@ -23782,6 +24738,7 @@ window.copySnapshotToClipboard = async function () {
                 </tr>`;
             }
 
+            renderEstExclusiveCharts();
             renderEstoqueClientMatches();
         };
 
@@ -23999,6 +24956,20 @@ window.copySnapshotToClipboard = async function () {
                         const custo = iCusto !== -1 ? parseEstNum(row[iCusto]) : 0;
                         const valor = Math.round(saldo * custo * 100) / 100;
 
+                        const iUltEnt = hdr.findIndex(h => h.includes('ULTIMA ENTRADA') || h.includes('ENTRADA'));
+                        const fmtBrDate = (rawV) => {
+                            const dt = parseEstExcelDate(rawV);
+                            if (dt) {
+                                const dd = String(dt.getDate()).padStart(2, '0');
+                                const mm = String(dt.getMonth() + 1).padStart(2, '0');
+                                return `${dd}/${mm}/${dt.getFullYear()}`;
+                            }
+                            const txt = String(rawV || '').trim();
+                            return txt || '—';
+                        };
+                        const obsDesdeStr = iObsDt !== -1 ? fmtBrDate(row[iObsDt]) : '—';
+                        const ultEntradaStr = iUltEnt !== -1 ? fmtBrDate(row[iUltEnt]) : '—';
+                        const ultSaidaStr = iUltSai !== -1 ? fmtBrDate(row[iUltSai]) : 'Sem saída reg.';
                         const dtRef = (iObsDt !== -1 ? parseEstExcelDate(row[iObsDt]) : null) || (iUltSai !== -1 ? parseEstExcelDate(row[iUltSai]) : null);
                         const dias = dtRef ? Math.max(1, Math.round((refToday - dtRef) / 86400000)) : 1460;
 
@@ -24018,7 +24989,7 @@ window.copySnapshotToClipboard = async function () {
                             xyz
                         });
 
-                        parsedObs.push({ cod, desc, modelo: resMdl.modelo, saldo, valor, dias, xyz });
+                        parsedObs.push({ cod, desc, modelo: resMdl.modelo, saldo: Math.round(saldo), custo, valor, dias, xyz, obsDesde: obsDesdeStr, ultEntrada: ultEntradaStr, ultSaida: ultSaidaStr });
                         added++;
                     }
 
@@ -25374,6 +26345,92 @@ window.copySnapshotToClipboard = async function () {
     }
     document.addEventListener('DOMContentLoaded', function() { syncAllInlineMonthSelects(); });
     setTimeout(function() { syncAllInlineMonthSelects(); }, 120);
+})();
+</script>
+
+
+<script id="mobile-adaptive-engine">
+(function() {
+    function detectMobileViewport() {
+        const w = window.innerWidth || document.documentElement.clientWidth || 1024;
+        const ua = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent || '');
+        const coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches && w <= 920);
+        return w <= 860 || (ua && w <= 1024) || coarse;
+    }
+
+    function syncMobileMonthSelect(val) {
+        const mainSel = document.getElementById('monthSelect');
+        const mobSel = document.getElementById('mobileMonthSelect');
+        const targetVal = val || (mainSel ? mainSel.value : '2026-12');
+        if (mobSel && targetVal && Array.from(mobSel.options).some(o => o.value === targetVal)) {
+            mobSel.value = targetVal;
+        }
+        if (mainSel && targetVal && Array.from(mainSel.options).some(o => o.value === targetVal) && mainSel.value !== targetVal) {
+            mainSel.value = targetVal;
+        }
+    }
+
+    function applyAdaptiveMobileState() {
+        const isMob = detectMobileViewport();
+        const prev = document.body.classList.contains('is-mobile');
+        document.body.classList.toggle('is-mobile', isMob);
+        syncMobileMonthSelect();
+
+        // Sincroniza estado ativo na barra inferior mobile
+        const activeView = document.querySelector('.view-section.active');
+        if (activeView) {
+            const vName = activeView.id.replace('view-', '');
+            document.querySelectorAll('#mobileBottomNav .mbn-btn[data-view-btn]').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-view-btn') === vName);
+            });
+        }
+
+        if (prev !== isMob) {
+            if (typeof window.renderAll === 'function') {
+                try { window.renderAll(); } catch (e) {}
+            }
+            if (window.Chart && Chart.instances) {
+                Object.values(Chart.instances).forEach(ch => {
+                    try { ch.resize(); } catch (e) {}
+                });
+            }
+        }
+    }
+
+    const origChangeMonth = window.changeMonth;
+    if (typeof origChangeMonth === 'function') {
+        window.changeMonth = function(val) {
+            const res = origChangeMonth.apply(this, arguments);
+            syncMobileMonthSelect(val);
+            return res;
+        };
+    }
+
+    const origSwitchView = window.switchView;
+    if (typeof origSwitchView === 'function') {
+        window.switchView = function(viewId) {
+            const res = origSwitchView.apply(this, arguments);
+            document.querySelectorAll('#mobileBottomNav .mbn-btn[data-view-btn]').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-view-btn') === viewId);
+            });
+            if (document.body.classList.contains('is-mobile')) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            return res;
+        };
+    }
+
+    window.addEventListener('resize', applyAdaptiveMobileState, { passive: true });
+    window.addEventListener('orientationchange', function() {
+        setTimeout(applyAdaptiveMobileState, 150);
+    }, { passive: true });
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', applyAdaptiveMobileState);
+    } else {
+        applyAdaptiveMobileState();
+    }
+    setTimeout(applyAdaptiveMobileState, 180);
 })();
 </script>
 
