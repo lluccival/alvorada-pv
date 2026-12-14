@@ -8845,7 +8845,7 @@ div[style*="overflow-x: auto"] {
                             Campo de Dados das Tabelas Anexadas (Relatório Visual &amp; Impressão):
                         </span>
                         <div class="rep-bar-actions">
-                            <button type="button" class="rep-act-btn" onclick="document.getElementById('excelUploadInput').click()" title="Importar planilha .xlsx ou .csv de Resumo dos Departamentos">
+                            <button type="button" class="rep-act-btn" onclick="document.getElementById('dedAllocInput').click()" title="Importar planilha .xlsx ou .csv de Resumo dos Departamentos">
                                 <i class="fa-solid fa-file-arrow-up" style="color:#2563eb;"></i> Importar Planilha (.xlsx/.csv)
                             </button>
                             <button type="button" class="rep-act-btn" onclick="toggleRepPasteBox()" title="Colar dados copiados do Excel ou tabelas">
@@ -10409,7 +10409,7 @@ div[style*="overflow-x: auto"] {
                     </div>
                     <div class="merc-toolbar-right">
                         <button type="button" class="btn-glass" style="height:32px;font-size:11.5px;" onclick="openMercModal(null)"><i class="fa-solid fa-plus" style="color:var(--lime);"></i> Novo Item</button>
-                        <button type="button" class="btn-glass" style="height:32px;font-size:11.5px;" onclick="document.getElementById('excelUploadInput').click()"><i class="fa-solid fa-file-arrow-up" style="color:var(--kpi-mo);"></i> Importar Excel</button>
+                        <button type="button" class="btn-glass" style="height:32px;font-size:11.5px;" onclick="document.getElementById('mercExcelInput').click()"><i class="fa-solid fa-file-arrow-up" style="color:var(--kpi-mo);"></i> Importar Excel</button>
                         <button type="button" class="btn-glass" style="height:32px;font-size:11.5px;" onclick="exportMercadoriasExcel()"><i class="fa-solid fa-file-excel" style="color:var(--lime);"></i> Exportar</button>
                     </div>
                 </div>
@@ -17530,12 +17530,24 @@ function isCompOperationalRole(person) {
 
             const byStore = {};
             const byMonthStore = {};
+            const empByMonth = {};
+            const accMwEmp = (mk, role, rawName, pav, pAdd, mAdd, osAdd) => {
+                const nm = String(rawName || '').trim().toUpperCase();
+                if (!nm || !pav || !mk) return;
+                if (!empByMonth[mk]) empByMonth[mk] = {};
+                const k = `${role}||${nm}||${pav}`;
+                if (!empByMonth[mk][k]) empByMonth[mk][k] = { r: role, n: nm, p: pav, pSum: 0, mSum: 0, osSum: 0 };
+                empByMonth[mk][k].pSum = cRound(empByMonth[mk][k].pSum + (Number(pAdd) || 0));
+                empByMonth[mk][k].mSum = cRound(empByMonth[mk][k].mSum + (Number(mAdd) || 0));
+                empByMonth[mk][k].osSum += (Number(osAdd) || 0);
+            };
             const ensureMS = (mk, stName) => {
                 if (!byMonthStore[mk]) byMonthStore[mk] = {};
                 if (!byMonthStore[mk][stName]) byMonthStore[mk][stName] = { realPecas: 0, lucro: 0, realMo: 0, osCount: 0, hasIndividualOs: false };
                 return byMonthStore[mk][stName];
             };
             let curStore = sheetName ? resolveStore(sheetName) : null;
+            let curPersonName = null;
             if (curStore) {
                 byStore[curStore] = { realPecas: 0, lucro: 0, realMo: 0, osCount: 0, agend: 0, compar: 0, valorAg: 0, tipos: {} };
             }
@@ -17558,9 +17570,22 @@ function isCompOperationalRole(person) {
                 }
                 if (foundEmp) {
                     curStore = foundEmp;
+                    curPersonName = null;
                     if (!byStore[curStore]) {
                         byStore[curStore] = { realPecas: 0, lucro: 0, realMo: 0, osCount: 0, agend: 0, compar: 0, valorAg: 0, tipos: {} };
                     }
+                    continue;
+                }
+                let foundPerson = null;
+                for (let c = 0; c < Math.min(row.length, 4); c++) {
+                    const s = String(row[c] || '').trim();
+                    if (/^(vendedor|consultor|t[eé]cnico|mec[aâ]nico)\s*:/i.test(s)) {
+                        foundPerson = s.split(':').slice(1).join(':').trim().toUpperCase();
+                        break;
+                    }
+                }
+                if (foundPerson) {
+                    curPersonName = foundPerson;
                     continue;
                 }
 
@@ -17596,6 +17621,7 @@ function isCompOperationalRole(person) {
                             const ms = ensureMS(rowMk, rowStore);
                             ms.realPecas = cRound(ms.realPecas + val);
                             ms.lucro = cRound(ms.lucro + luc);
+                            if (curPersonName) accMwEmp(rowMk, 'vendedor', curPersonName, rowStore, val, 0, 0);
                         }
                         countRows++;
                     }
@@ -17679,17 +17705,17 @@ function isCompOperationalRole(person) {
             }
 
             if (countRows === 0 || Object.keys(byStore).length === 0) return null;
-            return { reportType, byStore, byMonthStore, countRows };
+            return { reportType, byStore, byMonthStore, empByMonth, countRows };
         }
 
         function refreshUploadCenterModal() {
+            const mKey = (typeof activeMonth === 'string' && activeMonth !== 'ALL_YEAR') ? activeMonth : '2026-12';
             const proc = (typeof getProcessed === 'function') ? getProcessed() : { sum: { rp: 0, rm: 0, os: 0, agend: 0, compar: 0, valorAg: 0 }, dd: 1, dr: 23 };
             const sum = proc.sum || { rp: 0, rm: 0, os: 0, agend: 0, compar: 0, valorAg: 0 };
             const mObjCur = (typeof DB !== 'undefined' && DB && DB.monthsDB && DB.monthsDB[mKey]) ? DB.monthsDB[mKey] : null;
-            const dd = Number(proc.dd ?? (mObjCur && mObjCur.dd) ?? 1) || 1;
-            const drRawVal = Number(proc.dr ?? (mObjCur && mObjCur.dr) ?? 23);
+            const dd = Number((mObjCur && mObjCur.dd) ?? proc.dd ?? 1) || 1;
+            const drRawVal = Number((mObjCur && mObjCur.dr) ?? proc.dr ?? 23);
             const dr = Number.isFinite(drRawVal) ? Math.max(0, drRawVal) : 0;
-            const mKey = (typeof activeMonth === 'string' && activeMonth !== 'ALL_YEAR') ? activeMonth : '2026-12';
             const mLbl = (typeof getMonthLabel === 'function') ? getMonthLabel(mKey) : mKey;
             const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
             setTxt('ucMonthBadge', mLbl);
@@ -17722,7 +17748,7 @@ function isCompOperationalRole(person) {
         };
 
         window.updateMonthDaysFromModal = function () {
-            const mKey = activeMonth === 'ALL_YEAR' ? '2026-11' : activeMonth;
+            const mKey = activeMonth === 'ALL_YEAR' ? '2026-12' : activeMonth;
             const dd = Math.max(1, parseInt(document.getElementById('ucDaysDd').value, 10) || 1);
             const drRaw = parseInt(document.getElementById('ucDaysDr').value, 10); const dr = isNaN(drRaw) ? 0 : Math.max(0, drRaw);
             if (DB.monthsDB[mKey]) {
@@ -17730,6 +17756,7 @@ function isCompOperationalRole(person) {
                 DB.monthsDB[mKey].dr = dr;
                 saveDB();
                 renderAll();
+                if (typeof refreshUploadCenterModal === 'function') refreshUploadCenterModal();
                 toast('Dias úteis atualizados', `${dd} decorridos · ${dr} restantes em ${getMonthLabel(mKey)}.`);
             }
         };
@@ -18400,6 +18427,9 @@ function isCompOperationalRole(person) {
                         const mSel = document.getElementById('monthSelect');
                         if (mSel) mSel.value = activeMonth;
                     }
+                    if (typeof syncEmpMonthlyFromPayload === 'function') {
+                        syncEmpMonthlyFromPayload('tecnico', res.monthKey, res.payload.pavs || {});
+                    }
                     qzPeriod = res.periodKey;
                     document.querySelectorAll('#qzPeriodPills button').forEach(b => b.classList.toggle('on', b.dataset.qp === qzPeriod));
                     importedCount++;
@@ -18729,6 +18759,63 @@ function isCompOperationalRole(person) {
             DB.trimestreReal.totals = { pecas: totP, mo: totM, total: cRound(totP + totM) };
         }
 
+        function syncEmpMonthlyFromPayload(role, mk, pavsObj) {
+            if (!DB || !mk || !pavsObj) return;
+            if (!Array.isArray(DB.empMonthly)) DB.empMonthly = [];
+            DB.empMonthly.forEach(e => {
+                if (e && e.r === role && e.m && e.m[mk]) delete e.m[mk];
+            });
+            const byKey = new Map();
+            DB.empMonthly.forEach(e => {
+                if (e) byKey.set(`${e.r}||${String(e.n || '').trim().toUpperCase()}||${e.p || ''}`, e);
+            });
+            Object.entries(pavsObj).forEach(([pavNm, pd]) => {
+                Object.entries((pd && pd.techs) || {}).forEach(([tNm, td]) => {
+                    const up = String(tNm || '').trim().toUpperCase();
+                    if (!up) return;
+                    const k = `${role}||${up}||${pavNm}`;
+                    let ent = byKey.get(k);
+                    if (!ent) {
+                        ent = { n: up, r: role, p: pavNm, m: {} };
+                        DB.empMonthly.push(ent);
+                        byKey.set(k, ent);
+                    }
+                    if (!ent.m) ent.m = {};
+                    ent.m[mk] = [cRound(td.merc || 0), cRound(td.serv || 0), Number(td.os) || 0];
+                });
+            });
+        }
+
+        function mergeMwEmpByMonth(role, empByMonthObj) {
+            if (!DB || !empByMonthObj) return;
+            const mks = Object.keys(empByMonthObj);
+            if (!mks.length) return;
+            if (!Array.isArray(DB.empMonthly)) DB.empMonthly = [];
+            mks.forEach(mk => {
+                DB.empMonthly.forEach(e => {
+                    if (e && e.r === role && e.m && e.m[mk]) delete e.m[mk];
+                });
+            });
+            const byKey = new Map();
+            DB.empMonthly.forEach(e => {
+                if (e) byKey.set(`${e.r}||${String(e.n || '').trim().toUpperCase()}||${e.p || ''}`, e);
+            });
+            mks.forEach(mk => {
+                Object.values(empByMonthObj[mk] || {}).forEach(inc => {
+                    if (inc.r !== role) return;
+                    const k = `${inc.r}||${inc.n}||${inc.p}`;
+                    let ent = byKey.get(k);
+                    if (!ent) {
+                        ent = { n: inc.n, r: inc.r, p: inc.p, m: {} };
+                        DB.empMonthly.push(ent);
+                        byKey.set(k, ent);
+                    }
+                    if (!ent.m) ent.m = {};
+                    ent.m[mk] = [cRound(inc.pSum || 0), cRound(inc.mSum || 0), Number(inc.osSum) || 0];
+                });
+            });
+        }
+
         window.handleExcelUpload = async function (input) {
             const files = Array.from(input.files || []);
             if (!files.length || typeof XLSX === 'undefined') return;
@@ -18753,16 +18840,39 @@ function isCompOperationalRole(person) {
                         if (!DB.osQuinzena) DB.osQuinzena = {};
                         if (!DB.osQuinzena[qzRes.monthKey]) DB.osQuinzena[qzRes.monthKey] = {};
                         DB.osQuinzena[qzRes.monthKey][qzRes.periodKey] = qzRes.payload;
-                        if (DB.monthsDB && DB.monthsDB[qzRes.monthKey] && activeMonth !== qzRes.monthKey) {
-                            activeMonth = qzRes.monthKey;
-                            const mSel = document.getElementById('monthSelect');
-                            if (mSel) mSel.value = activeMonth;
+                        if (qzRes.periodKey === 'full' || !DB.osQuinzena[qzRes.monthKey].full) {
+                            Object.entries(qzRes.payload.pavs || {}).forEach(([pavNm, pd]) => {
+                                if (DB.ag && DB.ag[pavNm]) DB.ag[pavNm].os = pd.os;
+                                if (DB.agByMonth && DB.agByMonth[qzRes.monthKey] && DB.agByMonth[qzRes.monthKey][pavNm]) {
+                                    DB.agByMonth[qzRes.monthKey][pavNm].os = pd.os;
+                                }
+                            });
+                        }
+                        if (DB.monthsDB && DB.monthsDB[qzRes.monthKey]) {
+                            const hasRealMo = DB.monthsDB[qzRes.monthKey].stores.some(st => (Number(st.realMo) || 0) > 0);
+                            if (qzRes.periodKey === 'full' || !hasRealMo) {
+                                DB.monthsDB[qzRes.monthKey].stores.forEach(st => {
+                                    const pd = qzRes.payload.pavs && qzRes.payload.pavs[st.loja];
+                                    if (pd && pd.serv > 0) st.realMo = cRound(pd.serv);
+                                });
+                                clearMonthStageOverrides(qzRes.monthKey);
+                                syncTrimestreRealFromMonthsDB();
+                            }
+                            if (activeMonth !== qzRes.monthKey) {
+                                activeMonth = qzRes.monthKey;
+                                const mSel = document.getElementById('monthSelect');
+                                if (mSel) mSel.value = activeMonth;
+                            }
+                        }
+                        if (typeof syncEmpMonthlyFromPayload === 'function') {
+                            syncEmpMonthlyFromPayload('tecnico', qzRes.monthKey, qzRes.payload.pavs || {});
                         }
                         qzPeriod = qzRes.periodKey;
                         document.querySelectorAll('#qzPeriodPills button').forEach(b => b.classList.toggle('on', b.dataset.qp === qzPeriod));
                         const pLbl = qzRes.periodKey === 'q1' ? '1ª Quinzena' : (qzRes.periodKey === 'q2' ? '2ª Quinzena' : 'Mês Completo');
                         const nTechs = Object.values(qzRes.payload.pavs || {}).reduce((a, p) => a + Object.keys(p.techs || {}).length, 0);
-                        logs.push(`Excel O.S. (${pLbl} ${qzRes.payload.dtIni}–${qzRes.payload.dtFim}): ${qzRes.payload.os} O.S. · ${nTechs} técnicos · Total ${fmtBRL(qzRes.payload.total)}`);
+                        summaryLogs.push(`Excel O.S. (${pLbl} ${qzRes.payload.dtIni}–${qzRes.payload.dtFim}): ${qzRes.payload.os} O.S. · ${nTechs} técnicos · Total ${fmtBRL(qzRes.payload.total)}`);
+                        anyUpdated = true;
                         continue;
                     }
                     if (/\.pdf$/i.test(file.name || '')) {
@@ -18904,6 +19014,7 @@ function isCompOperationalRole(person) {
                                     if (DB.pv && totL > 0) DB.pv.lucro = cRound(totL);
                                     summaryLogs.push(`Peças (${getMonthLabel(mKey)}): ${fmtBRL(totP)} (${lojasUpd} PAVs · base documento)`);
                                 }
+                                if (mw.empByMonth) mergeMwEmpByMonth('vendedor', mw.empByMonth);
                                 syncTrimestreRealFromMonthsDB();
                                 fileMatched = true; anyUpdated = true;
                             } else if (mw.reportType === 'SERVICOS') {
