@@ -369,7 +369,7 @@ h1, h2, h3, h4, p, span, strong, small, td, th, button, input, select, textarea,
     display: flex;
     align-items: center;
     gap: 11px;
-    padding: 9px 15px 9px 11px;
+    padding: 10px 15px;
     border-radius: 16px;
     background: #22201c;
     border: 1px solid var(--border-soft);
@@ -2579,7 +2579,8 @@ h1, h2, h3, h4, p, span, strong, small, td, th, button, input, select, textarea,
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 3px 10px;
     font-size: 11px;
     font-weight: 600;
     color: var(--text-2);
@@ -8722,9 +8723,13 @@ div[style*="overflow-x: auto"] {
             <div class="upd-days-bar">
                 <div>
                     <div style="font-size:11.5px;font-weight:800;color:#ffffff;">Dias úteis da competência</div>
-                    <div style="font-size:10.5px;color:var(--text-3);">Ajuste para recalcular ritmo diário e projeção de fecho</div>
+                    <div id="ucDaysHintSub" style="font-size:10.5px;color:var(--text-3);">Identificação automática pela data da planilha · Edição manual liberada</div>
                 </div>
-                <div style="display:flex;align-items:center;gap:8px;">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <label style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--lime);font-weight:800;cursor:pointer;user-select:none;" title="Calcula automaticamente decorridos e restantes a partir da maior data encontrada nas planilhas de Peças e Serviços">
+                        <input id="ucAutoDaysChk" type="checkbox" checked onchange="toggleAutoDaysSetting(this.checked)" style="accent-color:var(--lime);cursor:pointer;">
+                        Auto por data
+                    </label>
                     <label style="font-size:11px;color:var(--text-2);font-weight:700;">Decorridos:
                         <input id="ucDaysDd" type="number" min="1" max="31" class="f-input tnum" style="width:62px;padding:6px 8px;margin-left:4px;text-align:center;display:inline-block;" onchange="updateMonthDaysFromModal()">
                     </label>
@@ -9480,21 +9485,18 @@ div[style*="overflow-x: auto"] {
             <section id="view-overview" class="view-section active">
                 <div class="ov-hero-kpis">
                     <div id="ovCardTotal" class="inline-kpi is-active" onclick="setOvScope('total')" title="Filtrar gráfico por Total (Peças + Serviços)">
-                        <div class="ik-icon lime"><i class="fa-solid fa-sack-dollar"></i></div>
                         <div>
                             <div class="ik-val tnum"><span id="ovKpiReal">R$ 0,00</span><span id="ovKpiPctBadge" class="ik-badge up">0%</span></div>
                             <div id="ovKpiRealLbl" class="ik-lbl">Total realizado (Peças + Serviços)</div>
                         </div>
                     </div>
                     <div id="ovCardPecas" class="inline-kpi" onclick="setOvScope('pecas')" title="Filtrar gráfico por Peças">
-                        <div class="ik-icon coral"><i class="fa-solid fa-gears"></i></div>
                         <div>
                             <div class="ik-val tnum"><span id="ovKpiPecas">R$ 0,00</span><span id="ovKpiPecasBadge" class="ik-badge warn">0%</span></div>
                             <div class="ik-lbl">Realizado Peças</div>
                         </div>
                     </div>
                     <div id="ovCardServicos" class="inline-kpi" onclick="setOvScope('mo')" title="Filtrar gráfico por Serviços (MO)">
-                        <div class="ik-icon steel"><i class="fa-solid fa-screwdriver-wrench"></i></div>
                         <div>
                             <div class="ik-val tnum"><span id="ovKpiServicos">R$ 0,00</span><span id="ovKpiServicosBadge" class="ik-badge up">0%</span></div>
                             <div class="ik-lbl">Realizado Serviços (MO)</div>
@@ -9530,12 +9532,12 @@ div[style*="overflow-x: auto"] {
                                 </div>
                                 <div class="ring-breakdown tnum">
                                     <div class="rb-row">
-                                        <div class="rb-head"><span><i class="fa-solid fa-gears" style="color:var(--kpi-pecas);margin-right:5px;"></i>Peças</span><span id="ovRbPecasPct">0%</span></div>
+                                        <div class="rb-head"><span>Peças</span><span id="ovRbPecasPct">0%</span></div>
                                         <div class="rb-track"><div id="ovRbPecasBar" class="rb-fill" style="width:0%;background:#ff9c78;"></div></div>
                                         <div class="rb-sub"><span id="ovRbPecasReal">R$ 0,00</span><span id="ovRbPecasMeta">Meta R$ 0,00</span></div>
                                     </div>
                                     <div class="rb-row">
-                                        <div class="rb-head"><span><i class="fa-solid fa-screwdriver-wrench" style="color:var(--kpi-mo);margin-right:5px;"></i>Serviços (MO)</span><span id="ovRbMoPct">0%</span></div>
+                                        <div class="rb-head"><span>Serviços (MO)</span><span id="ovRbMoPct">0%</span></div>
                                         <div class="rb-track"><div id="ovRbMoBar" class="rb-fill" style="width:0%;background:#8ec5f8;"></div></div>
                                         <div class="rb-sub"><span id="ovRbMoReal">R$ 0,00</span><span id="ovRbMoMeta">Meta R$ 0,00</span></div>
                                     </div>
@@ -9637,14 +9639,12 @@ div[style*="overflow-x: auto"] {
                     <h1 class="page-title">Quinzena<span>Apuração quinzenal (50%) e mensal (100%) de O.S., PAVs e técnicos</span></h1>
                     <div class="inline-kpis">
                         <div class="inline-kpi">
-                            <div class="ik-icon lime"><i class="fa-solid fa-flag-checkered"></i></div>
                             <div>
                                 <div id="qzHeroAlvoTop" class="ik-val tnum">R$ 0,00</div>
                                 <div class="ik-lbl">Meta alvo do período</div>
                             </div>
                         </div>
                         <div class="inline-kpi">
-                            <div class="ik-icon steel"><i class="fa-solid fa-wrench"></i></div>
                             <div>
                                 <div id="qzHeroRealTop" class="ik-val tnum">R$ 0,00</div>
                                 <div class="ik-lbl">Realizado no período</div>
@@ -9760,21 +9760,18 @@ div[style*="overflow-x: auto"] {
                     <h1 class="page-title">Organograma &amp; Carteira de Unidades<span>Clique em qualquer unidade para ver todos os funcionários, cargos, setores, folgas e KPIs</span></h1>
                     <div class="inline-kpis">
                         <div class="inline-kpi">
-                            <div class="ik-icon"><i class="fa-solid fa-store"></i></div>
                             <div>
                                 <div id="unKpiCount" class="ik-val tnum">9</div>
                                 <div class="ik-lbl">PAVs ativos na rede</div>
                             </div>
                         </div>
                         <div class="inline-kpi">
-                            <div class="ik-icon lime"><i class="fa-solid fa-calendar-check"></i></div>
                             <div>
                                 <div id="unKpiAg" class="ik-val tnum">321</div>
                                 <div class="ik-lbl">Agendamentos no mês</div>
                             </div>
                         </div>
                         <div class="inline-kpi">
-                            <div class="ik-icon coral"><i class="fa-solid fa-sack-dollar"></i></div>
                             <div>
                                 <div id="unKpiMeta" class="ik-val tnum">R$ 0,00</div>
                                 <div class="ik-lbl">Meta consolidada</div>
@@ -9806,21 +9803,18 @@ div[style*="overflow-x: auto"] {
                     <h1 class="page-title">Agenda de oficina<span>Agendamentos reais, comparecimentos e tipos de O.S. por PAV</span></h1>
                     <div class="inline-kpis">
                         <div class="inline-kpi">
-                            <div class="ik-icon lime"><i class="fa-solid fa-calendar-check"></i></div>
                             <div>
                                 <div id="agKpiTotal" class="ik-val tnum">321</div>
                                 <div class="ik-lbl">Agendados no mês</div>
                             </div>
                         </div>
                         <div class="inline-kpi">
-                            <div class="ik-icon steel"><i class="fa-solid fa-user-check"></i></div>
                             <div>
                                 <div id="agKpiComp" class="ik-val tnum">199</div>
                                 <div class="ik-lbl">Compareceram</div>
                             </div>
                         </div>
                         <div class="inline-kpi">
-                            <div class="ik-icon coral"><i class="fa-solid fa-user-xmark"></i></div>
                             <div>
                                 <div id="agKpiFaltas" class="ik-val tnum">122</div>
                                 <div class="ik-lbl">Faltas (No-Show)</div>
@@ -9876,21 +9870,18 @@ div[style*="overflow-x: auto"] {
                     <h1 class="page-title">Receita e faturamento<span>Fluxo consolidado de Peças, Serviços (MO) e gap por PAV</span></h1>
                     <div class="inline-kpis">
                         <div class="inline-kpi">
-                            <div class="ik-icon lime"><i class="fa-solid fa-gears"></i></div>
                             <div>
                                 <div id="finKpiPecas" class="ik-val tnum">R$ 0,00</div>
                                 <div class="ik-lbl">Realizado Peças</div>
                             </div>
                         </div>
                         <div class="inline-kpi">
-                            <div class="ik-icon steel"><i class="fa-solid fa-screwdriver-wrench"></i></div>
                             <div>
                                 <div id="finKpiMo" class="ik-val tnum">R$ 0,00</div>
                                 <div class="ik-lbl">Realizado Serviços (MO)</div>
                             </div>
                         </div>
                         <div class="inline-kpi">
-                            <div class="ik-icon coral"><i class="fa-solid fa-scale-unbalanced"></i></div>
                             <div>
                                 <div id="finKpiGap" class="ik-val tnum">R$ 0,00</div>
                                 <div class="ik-lbl">Falta p/ meta total</div>
@@ -9970,14 +9961,12 @@ div[style*="overflow-x: auto"] {
                     <h1 class="page-title">Relatórios &amp; análises<span>Mix de serviços agendados, ticket médio e taxa de conversão</span></h1>
                     <div class="inline-kpis">
                         <div class="inline-kpi">
-                            <div class="ik-icon lime"><i class="fa-solid fa-receipt"></i></div>
                             <div>
                                 <div id="repKpiTicket" class="ik-val tnum">R$ 0,00</div>
                                 <div class="ik-lbl">Ticket médio por O.S.</div>
                             </div>
                         </div>
                         <div class="inline-kpi">
-                            <div class="ik-icon steel"><i class="fa-solid fa-wrench"></i></div>
                             <div>
                                 <div id="repKpiOs" class="ik-val tnum">222</div>
                                 <div class="ik-lbl">Total de O.S. no mês</div>
@@ -10140,14 +10129,12 @@ div[style*="overflow-x: auto"] {
                     <h1 class="page-title">KPIs &amp; Simulador Cockpit<span>Atingimento Real vs. Meta, Ranking por PAV, Simulador de Ritmo Diário e Comparecimento</span></h1>
                     <div class="inline-kpis">
                         <div class="inline-kpi">
-                            <div class="ik-icon lime"><i class="fa-solid fa-flag-checkered"></i></div>
                             <div>
                                 <div id="ckHeroProj" class="ik-val tnum">R$ 0,00</div>
                                 <div class="ik-lbl">Realizado Consolidado (Rede)</div>
                             </div>
                         </div>
                         <div class="inline-kpi">
-                            <div class="ik-icon coral"><i class="fa-solid fa-gauge-high"></i></div>
                             <div>
                                 <div id="ckHeroExig" class="ik-val tnum">R$ 0,00/d</div>
                                 <div class="ik-lbl">Meta Exigida / Dia</div>
@@ -10217,7 +10204,7 @@ div[style*="overflow-x: auto"] {
                             <div class="ck-glass-id">
                                 <span class="ck-dot-sq" style="background:var(--steel);"></span>
                                 <span class="ck-glass-title" title="Simulador de Ritmo Diário">Ritmo Diário</span>
-                                <span class="ck-glass-kpi-tag">· R$/DIA ATUAL VS. EXIGIDO</span>
+                                <span class="ck-glass-kpi-tag">· R$/DIA · ATINGIMENTO &amp; QUINZENAS</span>
                             </div>
                             <div class="chart-icon-strip"><button type="button" class="chart-present-btn" data-present-card="ckCardRitmo" onclick="toggleChartMeeting('ckCardRitmo', 'Simulador Ritmo Diario')" title="Abrir este gráfico em Modo Reunião (Tela Cheia)"><i class="fa-solid fa-expand"></i></button><button type="button" class="chart-print-btn" onclick="printSpecificChart('ckCardRitmo', 'Simulador_Ritmo_Diario')" title="Imprimir este gráfico específico"><i class="fa-solid fa-print"></i></button><div class="chart-icon-strip"><button type="button" class="chart-snap-btn" onclick="openChartSnapshot('ckCardRitmo', 'Simulador_Ritmo_Diario')" title="Gerar foto HD deste gráfico"><i class="fa-solid fa-camera"></i></button><span class="chart-month-picker-wrap"><button type="button" class="chart-month-btn" onclick="toggleInlineChartMonth(event, this)" title="Escolher mês"><i class="fa-regular fa-calendar"></i></button><select class="chart-month-select" aria-label="Escolher mês"><option value="2026-01">Jan / 2026</option><option value="2026-02">Fev / 2026</option><option value="2026-03">Mar / 2026</option><option value="2026-04">Abr / 2026</option><option value="2026-05">Mai / 2026</option><option value="2026-06">Jun / 2026</option><option value="2026-07">Jul / 2026</option><option value="2026-08">Ago / 2026</option><option value="2026-09">Set / 2026</option><option value="2026-10">Out / 2026</option><option value="2026-11">Nov / 2026</option><option value="2026-12">Dez / 2026</option><option value="ALL_YEAR">Ano 2026 (Acum.)</option></select></span>
                         </div></div></div>
@@ -10369,21 +10356,18 @@ div[style*="overflow-x: auto"] {
                     <h1 class="page-title">Venda de Mercadorias<span>Selecione os PAVs e os itens que deseja comparar, com visão Mensal ou Diária em tempo real</span></h1>
                     <div class="inline-kpis">
                         <div class="inline-kpi">
-                            <div class="ik-icon lime"><i class="fa-solid fa-boxes-stacked"></i></div>
                             <div>
                                 <div class="ik-val tnum"><span id="mercKpiVendas">R$ 0,00</span><span id="mercKpiPct" class="ik-badge up">0%</span></div>
                                 <div id="mercKpiVendasLbl" class="ik-lbl">Vendas selecionadas (Mensal)</div>
                             </div>
                         </div>
                         <div class="inline-kpi">
-                            <div class="ik-icon steel"><i class="fa-solid fa-cubes"></i></div>
                             <div>
                                 <div id="mercKpiQtd" class="ik-val tnum">0 un.</div>
                                 <div id="mercKpiQtdLbl" class="ik-lbl">Quantidade vendida (Mensal)</div>
                             </div>
                         </div>
                         <div class="inline-kpi">
-                            <div class="ik-icon coral"><i class="fa-solid fa-sack-dollar"></i></div>
                             <div>
                                 <div id="mercKpiLucro" class="ik-val tnum">R$ 0,00</div>
                                 <div id="mercKpiLucroLbl" class="ik-lbl">Lucro bruto estimado</div>
@@ -10525,21 +10509,18 @@ div[style*="overflow-x: auto"] {
                     <h1 class="page-title">Estoque Inteligente<span>Selecione os modelos Honda e as peças que deseja visualizar, com tempo parado, anos, giro 2026 e itens relacionados</span></h1>
                     <div class="inline-kpis">
                         <div class="inline-kpi" style="cursor:pointer;" onclick="jumpToEstoqueResult('mv')" title="Clique para ver as Peças Mais Vendidas 2026 no resultado">
-                            <div class="ik-icon lime"><i class="fa-solid fa-fire"></i></div>
                             <div>
                                 <div class="ik-val tnum"><span id="estKpiGiro">31.675 un.</span><span id="estKpiGiroBadge" class="ik-badge up">Giro 2026</span></div>
                                 <div id="estKpiGiroLbl" class="ik-lbl">Saída Mais Vendidos 2026 (2.732 SKUs)</div>
                             </div>
                         </div>
                         <div class="inline-kpi" style="cursor:pointer;" onclick="jumpToEstoqueResult('obs')" title="Clique para ver as Peças Obsoletas no resultado">
-                            <div class="ik-icon coral"><i class="fa-solid fa-boxes-stacked"></i></div>
                             <div>
                                 <div class="ik-val tnum"><span id="estKpiObsVal">R$ 547.159,37</span><span id="estKpiObsBadge" class="ik-badge warn">Parado</span></div>
                                 <div id="estKpiObsSub" class="ik-lbl">Obsoletos parados (2.503 SKUs · 17.768 un.)</div>
                             </div>
                         </div>
                         <div class="inline-kpi">
-                            <div class="ik-icon steel"><i class="fa-solid fa-repeat"></i></div>
                             <div>
                                 <div id="estKpiOverlap" class="ik-val tnum">214 SKUs</div>
                                 <div class="ik-lbl">Obsoletos com giro real em 2026</div>
@@ -10906,21 +10887,18 @@ div[style*="overflow-x: auto"] {
                     <h1 class="page-title">Dimensionamento &amp; Realocação de Mecânicos<span>Arraste qualquer mecânico entre os PAVs para simular o equilíbrio de O.S., Mão de Obra e Faturamento (Base Real 01/09/2026 a 30/11/2026)</span></h1>
                     <div class="inline-kpis">
                         <div class="inline-kpi">
-                            <div class="ik-icon lime"><i class="fa-solid fa-wrench"></i></div>
                             <div>
                                 <div id="alKpiMecs" class="ik-val tnum">18,5</div>
                                 <div class="ik-lbl">Mecânicos prod. (8 PAVs base)</div>
                             </div>
                         </div>
                         <div class="inline-kpi">
-                            <div class="ik-icon coral"><i class="fa-solid fa-triangle-exclamation"></i></div>
                             <div>
                                 <div id="alKpiOver" class="ik-val tnum">0 PAVs</div>
                                 <div class="ik-lbl">Em sobrecarga (&gt;110%)</div>
                             </div>
                         </div>
                         <div class="inline-kpi">
-                            <div class="ik-icon steel"><i class="fa-solid fa-scale-balanced"></i></div>
                             <div>
                                 <div id="alKpiGive" class="ik-val tnum">0 PAVs</div>
                                 <div class="ik-lbl">Com folga p/ ceder (&lt;80%)</div>
@@ -11079,21 +11057,18 @@ div[style*="overflow-x: auto"] {
                     <h1 class="page-title">Escala anual &amp; rodízio 2026<span>Rodízio inteligente para os 12 meses sem repetir o dia de folga consecutivo · Atualização automática para toda a equipe</span></h1>
                     <div class="inline-kpis">
                         <div class="inline-kpi">
-                            <div class="ik-icon lime"><i class="fa-solid fa-users"></i></div>
                             <div>
                                 <div id="escKpiTotal" class="ik-val tnum">42</div>
                                 <div class="ik-lbl">Colaboradores na escala</div>
                             </div>
                         </div>
                         <div class="inline-kpi">
-                            <div class="ik-icon steel"><i class="fa-solid fa-user-check"></i></div>
                             <div>
                                 <div id="escKpiAtivos" class="ik-val tnum">34</div>
                                 <div class="ik-lbl">Trabalhando / dia (média)</div>
                             </div>
                         </div>
                         <div class="inline-kpi">
-                            <div class="ik-icon coral"><i class="fa-solid fa-calendar-day"></i></div>
                             <div>
                                 <div id="escKpiFolgas" class="ik-val tnum">8</div>
                                 <div class="ik-lbl">Folgas / dia útil</div>
@@ -12420,10 +12395,10 @@ function updateReadableSummary(payload, nowIso) {
             const tickHtml = (typeof tickPct === 'number' && tickPct > 0 && tickPct <= 100)
                 ? `<div class="cat-tick" style="left:${Math.min(99, Math.max(2, tickPct)).toFixed(1)}%;" title="Referência esperada (${fmtPct(tickPct)})"></div>`
                 : '';
-            const icoInner = rankText ? `<span>${esc(rankText)}</span>` : `<i class="fa-solid ${icon || 'fa-store'}"></i>`;
+            const icoBoxHtml = rankText ? `<div class="cat-ico-box ${tone}"><span>${esc(rankText)}</span></div>` : '';
             const leftCol = tone === 'good' ? 'var(--kpi-good)' : (tone === 'low' ? 'var(--kpi-warn)' : 'var(--text-2)');
             return `<div class="cat-bar-item ${fullSize ? '' : 'compact'} motion-enter" style="--item-delay:${itemDelay}ms;--bar-delay:${barDelay}ms;" ${onclick ? `onclick="${onclick}"` : ''}>
-                <div class="cat-ico-box ${tone}">${icoInner}</div>
+                ${icoBoxHtml}
                 <div class="cat-body">
                     <div class="cat-top-row">
                         <div class="cat-name-wrap">
@@ -14887,7 +14862,7 @@ function updateReadableSummary(payload, nowIso) {
                 });
             }).join('');
 
-            // 3. Simulador de Ritmo Diário (Marcador vertical = Exigido / dia)
+            // 3. Simulador de Ritmo Diário (Marcador vertical = Exigido / dia + Atingimento % + Falta Quinzenas)
             const maxRit = Math.max(1, ...rows.map(r => {
                 const alvoDia = dr > 0 ? r.metaDia : r.metaMediaDia;
                 return Math.max(r.ritmoDia, alvoDia) * 1.08;
@@ -14898,13 +14873,21 @@ function updateReadableSummary(payload, nowIso) {
                 const diff = cRound(r.ritmoDia - alvoDia);
                 const tone = ok ? 'good' : (r.ritmoDia >= alvoDia * 0.75 ? 'mid' : 'low');
                 const lblAlvo = dr > 0 ? `exig. ${fmtBRL0(alvoDia)}/d` : `meta/d ${fmtBRL0(alvoDia)}`;
-                const footTxt = dr > 0
+                const metaQ1 = cRound(r.metaTotal * 0.5);
+                const faltaQ1 = cRound(Math.max(0, metaQ1 - r.realTotal));
+                const metaQ2 = cRound(r.metaTotal);
+                const faltaQ2 = cRound(Math.max(0, metaQ2 - r.realTotal));
+                const q1Txt = faltaQ1 === 0 ? '1ª Quinz. (50%): batida' : `1ª Quinz. (50%): falta ${fmtBRL0(faltaQ1)}`;
+                const q2Txt = faltaQ2 === 0 ? '2ª Quinz. (100%): batida' : `2ª Quinz. (100%): falta ${fmtBRL0(faltaQ2)}`;
+                const footRitmo = dr > 0
                     ? (diff >= 0 ? `Folga de +${fmtBRL0(diff)}/dia sobre o exigido` : `Falta +${fmtBRL0(Math.abs(diff))}/dia para fechar 100%`)
                     : (diff >= 0 ? `Fechou +${fmtBRL0(diff)}/dia acima da meta média` : `Fechou ${fmtBRL0(Math.abs(diff))}/dia abaixo da meta média`);
+                const footTxt = `${footRitmo} · ${q1Txt} · ${q2Txt}`;
+                const stBase = dr > 0 ? (ok ? 'No ritmo' : 'Acelerar') : (ok ? 'Acima meta/d' : 'Abaixo meta/d');
                 return renderPillBarItem({
                     rankText: `${i + 1}º`,
                     title: r.loja,
-                    statusText: dr > 0 ? (ok ? 'No ritmo' : 'Acelerar') : (ok ? 'Acima meta/d' : 'Abaixo meta/d'),
+                    statusText: `${fmtPct(r.atingTotal)} · ${stBase}`,
                     tone,
                     valMain: `${fmtBRL0(r.ritmoDia)}/d`,
                     valRef: lblAlvo,
@@ -17531,6 +17514,16 @@ function isCompOperationalRole(person) {
             const byStore = {};
             const byMonthStore = {};
             const empByMonth = {};
+            const maxDateByMonth = {};
+            // Captura eventual período no cabeçalho superior da planilha (ex.: 01/12/2026 a 15/12/2026)
+            for (let hr = 0; hr < Math.min(rows.length, 15); hr++) {
+                const hLine = (rows[hr] || []).map(v => String(v ?? '')).join(' ');
+                const mSpan = hLine.match(/(\d{2}\/\d{2}\/\d{4})\s*(?:a|at[eé]|-)\s*(\d{2}\/\d{2}\/\d{4})/i);
+                if (mSpan) {
+                    const diEnd = extractFullDateInfo(mSpan[2]);
+                    if (diEnd) recordMaxDate(maxDateByMonth, diEnd);
+                }
+            }
             const accMwEmp = (mk, role, rawName, pav, pAdd, mAdd, osAdd) => {
                 const nm = String(rawName || '').trim().toUpperCase();
                 if (!nm || !pav || !mk) return;
@@ -17616,7 +17609,9 @@ function isCompOperationalRole(person) {
                     if (val !== 0 || luc !== 0) {
                         byStore[rowStore].realPecas = cRound(byStore[rowStore].realPecas + val);
                         byStore[rowStore].lucro = cRound(byStore[rowStore].lucro + luc);
-                        const rowMk = (colIdx.dateCol !== undefined && colIdx.dateCol !== -1) ? detectMonthKeyFromText(row[colIdx.dateCol]) : null;
+                        const rowDi = (colIdx.dateCol !== undefined && colIdx.dateCol !== -1) ? extractFullDateInfo(row[colIdx.dateCol]) : null;
+                        const rowMk = rowDi ? rowDi.mk : ((colIdx.dateCol !== undefined && colIdx.dateCol !== -1) ? detectMonthKeyFromText(row[colIdx.dateCol]) : null);
+                        if (rowDi) recordMaxDate(maxDateByMonth, rowDi);
                         if (rowMk && DB.monthsDB && DB.monthsDB[rowMk]) {
                             const ms = ensureMS(rowMk, rowStore);
                             ms.realPecas = cRound(ms.realPecas + val);
@@ -17640,9 +17635,13 @@ function isCompOperationalRole(person) {
                             byStore[rowStore].realMo += servVal;
                             byStore[rowStore].osCount += 1;
                             byStore[rowStore].hasIndividualOs = true;
+                            const rowDi1 = (colIdx.dateCol !== undefined && colIdx.dateCol !== -1) ? extractFullDateInfo(row[colIdx.dateCol]) : null;
+                            if (rowDi1) recordMaxDate(maxDateByMonth, rowDi1);
                             countRows++;
                         } else if (servVal !== 0 && colIdx.consultor !== -1 && String(row[colIdx.consultor] ?? '').trim() !== '') {
                             byStore[rowStore].realMo += servVal;
+                            const rowDi1b = (colIdx.dateCol !== undefined && colIdx.dateCol !== -1) ? extractFullDateInfo(row[colIdx.dateCol]) : null;
+                            if (rowDi1b) recordMaxDate(maxDateByMonth, rowDi1b);
                             countRows++;
                         }
                     } else if (colIdx.os === -1 && colIdx.tipoOs !== -1) {
@@ -17652,6 +17651,8 @@ function isCompOperationalRole(person) {
                         if (!tipoRaw || tipoNorm.includes('TIPO O.S') || tipoNorm.includes('TIPO OS') || tipoNorm.includes('TOTAL')) continue;
                         if (typeof servRaw === 'string' && servRaw.includes('R$')) continue;
                         byStore[rowStore].realMo = cRound(byStore[rowStore].realMo + servVal);
+                        const rowDi2 = (colIdx.dateCol !== undefined && colIdx.dateCol !== -1) ? extractFullDateInfo(row[colIdx.dateCol]) : null;
+                        if (rowDi2) recordMaxDate(maxDateByMonth, rowDi2);
                         countRows++;
                     } else {
                         const consRaw = colIdx.consultor !== -1 ? String(row[colIdx.consultor] ?? '').trim() : '';
@@ -17670,7 +17671,9 @@ function isCompOperationalRole(person) {
                                 byStore[rowStore].osCount += qOs;
                                 byStore[rowStore].hasIndividualOs = true;
                             }
-                            const rowMk = (colIdx.dateCol !== undefined && colIdx.dateCol !== -1) ? detectMonthKeyFromText(row[colIdx.dateCol]) : null;
+                            const rowDi = (colIdx.dateCol !== undefined && colIdx.dateCol !== -1) ? extractFullDateInfo(row[colIdx.dateCol]) : null;
+                            const rowMk = rowDi ? rowDi.mk : ((colIdx.dateCol !== undefined && colIdx.dateCol !== -1) ? detectMonthKeyFromText(row[colIdx.dateCol]) : null);
+                            if (rowDi) recordMaxDate(maxDateByMonth, rowDi);
                             if (rowMk && DB.monthsDB && DB.monthsDB[rowMk]) {
                                 const ms = ensureMS(rowMk, rowStore);
                                 ms.realMo = cRound(ms.realMo + servVal);
@@ -17705,7 +17708,7 @@ function isCompOperationalRole(person) {
             }
 
             if (countRows === 0 || Object.keys(byStore).length === 0) return null;
-            return { reportType, byStore, byMonthStore, empByMonth, countRows };
+            return { reportType, byStore, byMonthStore, empByMonth, maxDateByMonth, countRows };
         }
 
         function refreshUploadCenterModal() {
@@ -17731,6 +17734,16 @@ function isCompOperationalRole(person) {
             setTxt('ucSubEsc', `${Math.max(0, escArr.length - feriasCnt)} ativos · ${feriasCnt} férias · ${typeof getMonthLabel === 'function' ? getMonthLabel(eMonth) : eMonth}`);
             const elDd = document.getElementById('ucDaysDd'); if (elDd) elDd.value = dd;
             const elDr = document.getElementById('ucDaysDr'); if (elDr) elDr.value = dr;
+            const autoOn = isAutoDaysEnabled();
+            const elAuto = document.getElementById('ucAutoDaysChk'); if (elAuto) elAuto.checked = autoOn;
+            const elHint = document.getElementById('ucDaysHintSub');
+            if (elHint) {
+                const lastIso = mObjCur && mObjCur.lastDataDate;
+                const brLast = lastIso && /^\d{4}-\d{2}-\d{2}$/.test(lastIso) ? `${lastIso.slice(8,10)}/${lastIso.slice(5,7)}/${lastIso.slice(0,4)}` : '';
+                elHint.textContent = autoOn
+                    ? (brLast ? `Automático ativo (última planilha até ${brLast}) · Edição manual liberada` : 'Automático ativo pela data das planilhas · Edição manual liberada')
+                    : 'Modo 100% manual · Ajuste para recalcular ritmo diário';
+            }
         }
 
         window.openUploadCenterModal = function () {
@@ -18021,6 +18034,7 @@ function isCompOperationalRole(person) {
             }
 
             if (!Object.keys(pavs).length) throw new Error('Nenhuma empresa/PAV reconhecida no PDF.');
+            const pdfMaxDi = dtFim ? extractFullDateInfo(dtFim) : null;
             const payload = {
                 dtIni, dtFim,
                 os: grandOs || Object.values(pavs).reduce((a, b) => a + b.os, 0),
@@ -18029,7 +18043,7 @@ function isCompOperationalRole(person) {
                 total: grandTot || Math.round(Object.values(pavs).reduce((a, b) => a + b.total, 0) * 100) / 100,
                 pavs
             };
-            return { monthKey, periodKey, payload };
+            return { monthKey, periodKey, maxDateInfo: pdfMaxDi, payload };
         }
 
         function parseFlexNumQz(v) {
@@ -18365,14 +18379,18 @@ function isCompOperationalRole(person) {
                 throw new Error('Nenhuma empresa/PAV ou técnico reconhecido na planilha Excel.');
             }
 
+            let qzMaxDi = null;
             if (!dtIni && detectedYm && minDay <= maxDay) {
                 monthKey = detectedYm;
                 const [yy, mm] = detectedYm.split('-');
                 dtIni = String(minDay).padStart(2, '0') + '/' + mm + '/' + yy;
                 dtFim = String(maxDay).padStart(2, '0') + '/' + mm + '/' + yy;
+                qzMaxDi = extractFullDateInfo(dtFim);
                 if (minDay >= 1 && maxDay <= 15) periodKey = 'q1';
                 else if (minDay >= 16) periodKey = 'q2';
                 else periodKey = 'full';
+            } else if (dtFim) {
+                qzMaxDi = extractFullDateInfo(dtFim);
             }
             if (!dtIni) {
                 const [yy, mm] = monthKey.split('-');
@@ -18390,7 +18408,7 @@ function isCompOperationalRole(person) {
                 total: grandTotC / 100,
                 pavs
             };
-            return { monthKey, periodKey, payload };
+            return { monthKey, periodKey, maxDateInfo: qzMaxDi, payload };
         }
 
         window.handleQuinzenaExcelUpload = async function (input) {
@@ -18399,8 +18417,10 @@ function isCompOperationalRole(person) {
             try {
                 let importedCount = 0;
                 let lastRes = null;
+                const qzBatchDates = {};
                 for (const file of files) {
                     const res = await parseQuinzenaOsExcel(file);
+                    if (res.maxDateInfo) recordMaxDate(qzBatchDates, res.maxDateInfo);
                     if (!DB.osQuinzena) DB.osQuinzena = {};
                     if (!DB.osQuinzena[res.monthKey]) DB.osQuinzena[res.monthKey] = {};
                     DB.osQuinzena[res.monthKey][res.periodKey] = res.payload;
@@ -18436,8 +18456,11 @@ function isCompOperationalRole(person) {
                     lastRes = res;
                 }
                 if (importedCount > 0 && lastRes) {
+                    const qzDayLogs = [];
+                    applyAutoBusinessDaysFromMaxDates(qzBatchDates, qzDayLogs);
                     saveDB();
                     renderAll();
+                    if (typeof refreshUploadCenterModal === 'function') refreshUploadCenterModal();
                     const pLbl = lastRes.periodKey === 'q1' ? '1ª Quinzena' : (lastRes.periodKey === 'q2' ? '2ª Quinzena' : 'Mês Completo');
                     const nPavs = Object.keys(lastRes.payload.pavs || {}).length;
                     const nTechs = Object.values(lastRes.payload.pavs || {}).reduce((a, p) => a + Object.keys(p.techs || {}).length, 0);
@@ -18823,6 +18846,7 @@ function isCompOperationalRole(person) {
             const mStores = DB.monthsDB[mKey].stores;
             const summaryLogs = [];
             const batchFingerprints = new Set();
+            const batchMaxDateByMonth = {};
             let anyUpdated = false;
 
             for (const file of files) {
@@ -18864,6 +18888,7 @@ function isCompOperationalRole(person) {
                                 if (mSel) mSel.value = activeMonth;
                             }
                         }
+                        if (qzRes.maxDateInfo) recordMaxDate(batchMaxDateByMonth, qzRes.maxDateInfo);
                         if (typeof syncEmpMonthlyFromPayload === 'function') {
                             syncEmpMonthlyFromPayload('tecnico', qzRes.monthKey, qzRes.payload.pavs || {});
                         }
@@ -18877,6 +18902,7 @@ function isCompOperationalRole(person) {
                     }
                     if (/\.pdf$/i.test(file.name || '')) {
                         const pdfRes = await parseMicroworkOsPdf(file);
+                        if (pdfRes.maxDateInfo) recordMaxDate(batchMaxDateByMonth, pdfRes.maxDateInfo);
                         if (!DB.osQuinzena) DB.osQuinzena = {};
                         if (!DB.osQuinzena[pdfRes.monthKey]) DB.osQuinzena[pdfRes.monthKey] = {};
                         DB.osQuinzena[pdfRes.monthKey][pdfRes.periodKey] = pdfRes.payload;
@@ -18909,6 +18935,7 @@ function isCompOperationalRole(person) {
                         const csvRows = parseDelimitedCsvText(txt);
                         const flatRes = tryParseDatedFlatRows(csvRows, file.name);
                         if (flatRes) {
+                            Object.values(flatRes.maxDateByMonth || {}).forEach(di => recordMaxDate(batchMaxDateByMonth, di));
                             summaryLogs.push(`${flatRes.label} por data (${flatRes.months.map(formatMonthShort).join(', ')})`);
                             anyUpdated = true;
                             continue;
@@ -18918,6 +18945,7 @@ function isCompOperationalRole(person) {
                     const firstSheetRows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
                     const flatXlsx = tryParseDatedFlatRows(firstSheetRows, file.name);
                     if (flatXlsx) {
+                        Object.values(flatXlsx.maxDateByMonth || {}).forEach(di => recordMaxDate(batchMaxDateByMonth, di));
                         summaryLogs.push(`${flatXlsx.label} por data (${flatXlsx.months.map(formatMonthShort).join(', ')})`);
                         anyUpdated = true;
                         continue;
@@ -18980,6 +19008,7 @@ function isCompOperationalRole(person) {
                             let lojasUpd = 0;
                             const datedMonths = Object.keys(mw.byMonthStore || {}).filter(mk => DB.monthsDB && DB.monthsDB[mk]).sort();
                             if (mw.reportType === 'PECAS') {
+                                Object.values(mw.maxDateByMonth || {}).forEach(di => recordMaxDate(batchMaxDateByMonth, di));
                                 if (datedMonths.length > 0) {
                                     datedMonths.forEach(mk => {
                                         let totP = 0, totL = 0, lUpd = 0;
@@ -19018,6 +19047,7 @@ function isCompOperationalRole(person) {
                                 syncTrimestreRealFromMonthsDB();
                                 fileMatched = true; anyUpdated = true;
                             } else if (mw.reportType === 'SERVICOS') {
+                                Object.values(mw.maxDateByMonth || {}).forEach(di => recordMaxDate(batchMaxDateByMonth, di));
                                 if (datedMonths.length > 0) {
                                     datedMonths.forEach(mk => {
                                         let totM = 0, totOs = 0, lUpd = 0;
@@ -19161,6 +19191,7 @@ function isCompOperationalRole(person) {
 
             input.value = '';
             if (anyUpdated) {
+                applyAutoBusinessDaysFromMaxDates(batchMaxDateByMonth, summaryLogs);
                 clearMonthStageOverrides(mKey);
                 saveDB();
                 renderAll();
@@ -19241,6 +19272,143 @@ function isCompOperationalRole(person) {
             COH: 'COHAB', COP: 'CIDADE OPERARIA', 'PAÇ': 'MAIOBÃO', PAC: 'MAIOBÃO',
             MAI: 'MAIOBÃO', SAO: 'MATRIZ', MAT: 'MATRIZ'
         };
+
+        // ==================== MOTOR AUTOMÁTICO DE DIAS ÚTEIS (SÃO LUÍS / MA · SEG–SÁB) ====================
+        function isAutoDaysEnabled() {
+            return !(typeof DB !== 'undefined' && DB && DB.autoDaysEnabled === false);
+        }
+
+        window.toggleAutoDaysSetting = function (enabled) {
+            if (typeof DB !== 'undefined' && DB) {
+                DB.autoDaysEnabled = !!enabled;
+                if (typeof saveDB === 'function') saveDB();
+                if (typeof refreshUploadCenterModal === 'function') refreshUploadCenterModal();
+                toast(enabled ? 'Cálculo automático ativado' : 'Modo 100% manual ativado',
+                      enabled ? 'Os dias decorridos e restantes serão atualizados pela data das planilhas enviadas.' : 'Os dias úteis só mudarão quando você editar manualmente.');
+            }
+        };
+
+        function extractFullDateInfo(val, fallbackYear) {
+            if (val === null || val === undefined || val === '') return null;
+            const build = (y, m, d) => {
+                if (y < 2020 || y > 2035 || m < 1 || m > 12 || d < 1) return null;
+                const maxD = new Date(y, m, 0).getDate();
+                if (d > maxD) return null;
+                const mk = `${y}-${String(m).padStart(2, '0')}`;
+                const iso = `${mk}-${String(d).padStart(2, '0')}`;
+                return { y, m, d, mk, iso };
+            };
+            if (val instanceof Date && !isNaN(val.getTime())) {
+                const h = val.getUTCHours();
+                const adj = (h >= 21 || h <= 3) ? new Date(val.getTime() + 4 * 3600 * 1000) : val;
+                return build(adj.getUTCFullYear(), adj.getUTCMonth() + 1, adj.getUTCDate());
+            }
+            if (typeof val === 'number' && val > 35000 && val < 65000) {
+                const dt = new Date(Math.round((val - 25569) * 86400 * 1000));
+                if (!isNaN(dt.getTime())) return build(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+            }
+            const str = String(val).trim();
+            let m = str.match(/(\d{2})\/(\d{2})\/(\d{4})/);
+            if (m) return build(parseInt(m[3], 10), parseInt(m[2], 10), parseInt(m[1], 10));
+            m = str.match(/(\d{4})-(\d{2})-(\d{2})/);
+            if (m) return build(parseInt(m[1], 10), parseInt(m[2], 10), parseInt(m[3], 10));
+            m = str.match(/(\d{2})\/(\d{2})\/(\d{2})(?!\d)/);
+            if (m) return build(2000 + parseInt(m[3], 10), parseInt(m[2], 10), parseInt(m[1], 10));
+            return null;
+        }
+
+        function recordMaxDate(mapObj, di) {
+            if (!mapObj || !di || !di.mk || !di.iso) return;
+            const cur = mapObj[di.mk];
+            if (!cur || di.iso > cur.iso) {
+                mapObj[di.mk] = { y: di.y, m: di.m, d: di.d, mk: di.mk, iso: di.iso };
+            }
+        }
+
+        function getHolidaysSetForYear(y) {
+            // Feriados Nacionais + Estaduais (MA) + Municipais (São Luís) + Móveis (Carnaval, Sexta-Feira Santa, Corpus Christi)
+            const a = y % 19;
+            const b = Math.floor(y / 100);
+            const c = y % 100;
+            const d = Math.floor(b / 4);
+            const e = b % 4;
+            const f = Math.floor((b + 8) / 25);
+            const g = Math.floor((b - f + 1) / 3);
+            const h = (19 * a + b - d - g + 15) % 30;
+            const i = Math.floor(c / 4);
+            const k = c % 4;
+            const l = (32 + 2 * e + 2 * i - h - k) % 7;
+            const m = Math.floor((a + 11 * h + 22 * l) / 451);
+            const easterMonth = Math.floor((h + l - 7 * m + 114) / 31);
+            const easterDay = ((h + l - 7 * m + 114) % 31) + 1;
+            const easterUtc = Date.UTC(y, easterMonth - 1, easterDay);
+            const fmtUtc = (ms) => {
+                const dt = new Date(ms);
+                return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
+            };
+            const dayMs = 86400 * 1000;
+            return new Set([
+                `${y}-01-01`, // Confraternização Universal
+                `${y}-04-21`, // Tiradentes
+                `${y}-05-01`, // Dia do Trabalho
+                `${y}-07-28`, // Adesão do Maranhão
+                `${y}-09-07`, // Independência do Brasil
+                `${y}-09-08`, // Aniversário de São Luís
+                `${y}-10-12`, // N. Sra. Aparecida
+                `${y}-11-02`, // Finados
+                `${y}-11-15`, // Proclamação da República
+                `${y}-11-20`, // Consciência Negra
+                `${y}-12-08`, // Imaculada Conceição (São Luís)
+                `${y}-12-25`, // Natal
+                fmtUtc(easterUtc - 48 * dayMs), // Segunda de Carnaval
+                fmtUtc(easterUtc - 47 * dayMs), // Terça de Carnaval
+                fmtUtc(easterUtc - 2 * dayMs),  // Sexta-Feira Santa
+                fmtUtc(easterUtc + 60 * dayMs)  // Corpus Christi
+            ]);
+        }
+
+        function computeDealershipBusinessDays(y, m, upToDay, monthTotalDt) {
+            const lastDayOfMonth = new Date(y, m, 0).getDate();
+            const safeTotal = Math.max(1, Number(monthTotalDt) || 24);
+            if (upToDay >= lastDayOfMonth) return safeTotal;
+            const holidays = getHolidaysSetForYear(y);
+            let count = 0;
+            const lim = Math.min(lastDayOfMonth, Math.max(1, upToDay));
+            for (let day = 1; day <= lim; day++) {
+                const dow = new Date(Date.UTC(y, m - 1, day)).getUTCDay();
+                if (dow === 0) continue; // Domingo fechado
+                const iso = `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                if (holidays.has(iso)) continue;
+                count++;
+            }
+            return Math.min(safeTotal, Math.max(1, count));
+        }
+
+        function applyAutoBusinessDaysFromMaxDates(maxDateMap, logsOut) {
+            if (!isAutoDaysEnabled() || !maxDateMap || !DB || !DB.monthsDB) return false;
+            let anyDaysChanged = false;
+            Object.keys(maxDateMap).sort().forEach(mk => {
+                const di = maxDateMap[mk];
+                const mObj = DB.monthsDB[mk];
+                if (!di || !mObj) return;
+                const prevDd = Math.max(1, Number(mObj.dd) || 1);
+                const prevDr = (mObj.dr === 0 || mObj.dr === '0') ? 0 : Math.max(0, Number(mObj.dr) || 0);
+                const dt = Math.max(1, (prevDd + prevDr) || 24);
+                const newDd = computeDealershipBusinessDays(di.y, di.m, di.d, dt);
+                const newDr = Math.max(0, dt - newDd);
+                mObj.dd = newDd;
+                mObj.dr = newDr;
+                mObj.lastDataDate = di.iso;
+                if (newDd !== prevDd || newDr !== prevDr) {
+                    anyDaysChanged = true;
+                }
+                if (Array.isArray(logsOut)) {
+                    const brDate = `${String(di.d).padStart(2, '0')}/${String(di.m).padStart(2, '0')}/${di.y}`;
+                    logsOut.push(`Dias úteis (${formatMonthShort(mk)} · até ${brDate}): ${newDd} decorridos · ${newDr} restantes`);
+                }
+            });
+            return anyDaysChanged;
+        }
 
         function detectMonthKeyFromText(str, fallbackYear) {
             if (str === null || str === undefined || str === '') return null;
@@ -19355,6 +19523,7 @@ function isCompOperationalRole(person) {
             const osByM  = {};
             const agByM  = {};
             const touchedMonths = new Set();
+            const flatMaxDates = {};
 
             for (let r = hdrIdx + 1; r < rows.length; r++) {
                 const row = rows[r] || [];
@@ -19372,7 +19541,8 @@ function isCompOperationalRole(person) {
 
                 // Determinar ano e mês (prioridade: Mês Movimentação numérico/texto + Ano da Data)
                 let yr = '2026';
-                let mkFromDate = (iDate !== -1) ? detectMonthKeyFromText(row[iDate], '2026') : null;
+                const diFromDate = (iDate !== -1) ? extractFullDateInfo(row[iDate], '2026') : null;
+                let mkFromDate = diFromDate ? diFromDate.mk : ((iDate !== -1) ? detectMonthKeyFromText(row[iDate], '2026') : null);
                 if (mkFromDate) yr = mkFromDate.slice(0, 4);
                 let mk = null;
                 if (iMesMov !== -1 && row[iMesMov] !== '' && row[iMesMov] !== null && row[iMesMov] !== undefined) {
@@ -19388,6 +19558,9 @@ function isCompOperationalRole(person) {
                 if (!mk || !DB.monthsDB[mk]) continue;
 
                 touchedMonths.add(mk);
+                if (mode !== 'AG' && diFromDate && diFromDate.mk === mk) {
+                    recordMaxDate(flatMaxDates, diFromDate);
+                }
                 if (mode === 'AG') {
                     const q = (iQtd !== -1 ? parseInt(row[iQtd], 10) : 1) || 1;
                     const v = iValTot !== -1 ? parseBrNumSafe(row[iValTot]) : 0;
@@ -19529,7 +19702,7 @@ function isCompOperationalRole(person) {
             }
 
             const lbl = mode === 'AG' ? 'Agendamentos' : (mode === 'SERV' ? 'Serviços (MO)' : (mode === 'BOTH' ? 'Peças + Serviços (c/ Quinzenas)' : 'Peças (Mercadoria)'));
-            return { months: mList, label: lbl, mode };
+            return { months: mList, label: lbl, mode, maxDateByMonth: flatMaxDates };
         }
 
         function parseBrNumSafe(v) {
@@ -25185,7 +25358,6 @@ window.copySnapshotToClipboard = async function () {
                     const tempoMed = g.obsCount > 0 ? fmtEstTempo(diasMed) : '0.0m';
                     const tone = g.giro26 > 0 ? 'good' : (g.valor >= 75000 ? 'low' : 'mid');
                     return `<div class="cat-bar-item compact" onclick="toggleEstModel('${_esc(g.familia)}')">
-                        <div class="cat-ico-box ${tone}"><i class="fa-solid fa-motorcycle"></i></div>
                         <div class="cat-body">
                             <div class="cat-top-row">
                                 <div class="cat-name-wrap">
