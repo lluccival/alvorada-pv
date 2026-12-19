@@ -9241,6 +9241,541 @@ html[data-theme="honda-light"] .chip-btn.auto-rateio-pill.active {
     color: #166534;
 }
 
+
+/* ==================== LAYOUT UNIFICADO FOTO HD (PÓDIO + RANKING TÉCNICOS) ==================== */
+.snap-export-stack-wide {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+.snap-export-frame .rt-podium-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+}
+.snap-export-frame .rt-bar-card {
+    grid-template-columns: 36px minmax(200px, 250px) minmax(180px, 1fr) minmax(290px, auto) !important;
+}
+.snap-export-frame .rt-goal-pills.with-bonus {
+    grid-template-columns: repeat(4, minmax(70px, 1fr)) !important;
+}
+
+
+/* ==================== SEÇÃO DEDICADA · POSTAGEM WHATSAPP (CARDS GRANDES HD) ==================== */
+.rt-wa-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: var(--surface-sub);
+    border: 1px solid var(--border-soft);
+}
+.rt-wa-preview-shell {
+    width: 100%;
+    overflow-x: auto;
+    padding: 16px 10px;
+    border-radius: 18px;
+    background: repeating-linear-gradient(135deg, rgba(255,255,255,0.02) 0 12px, rgba(0,0,0,0.04) 12px 24px);
+    border: 1px dashed var(--border-strong);
+    display: flex;
+    justify-content: center;
+}
+.rt-wa-poster {
+    width: 760px;
+    min-width: 760px;
+    border-radius: 26px;
+    padding: 26px 26px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    box-shadow: 0 24px 56px -14px rgba(0, 0, 0, 0.70);
+    position: relative;
+    overflow: hidden;
+}
+.rt-wa-poster.wa-dark {
+    background: linear-gradient(165deg, #121418 0%, #0b0d10 58%, #090a0d 100%);
+    border: 2px solid rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+}
+.rt-wa-poster.wa-light {
+    background: linear-gradient(180deg, #ffffff 0%, #f4f6f9 100%);
+    border: 2px solid #cbd5e1;
+    color: #0f172a;
+}
+
+/* Cabeçalho do Poster WhatsApp */
+.wa-p-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 20px;
+    border-radius: 20px;
+    border-left: 6px solid #e11d2e;
+}
+.rt-wa-poster.wa-dark .wa-p-header {
+    background: linear-gradient(135deg, #1b1e25 0%, #14171d 100%);
+    border-top: 1px solid rgba(255,255,255,0.12);
+    border-right: 1px solid rgba(255,255,255,0.12);
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+.rt-wa-poster.wa-light .wa-p-header {
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 6px 18px -10px rgba(15, 23, 42, 0.12);
+}
+.wa-p-kicker {
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ef4444;
+}
+.wa-p-title {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    margin-top: 3px;
+}
+.wa-p-sub {
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-top: 4px;
+    opacity: 0.78;
+}
+.wa-p-badge-pill {
+    padding: 8px 14px;
+    border-radius: 14px;
+    text-align: right;
+    flex-shrink: 0;
+}
+.rt-wa-poster.wa-dark .wa-p-badge-pill {
+    background: rgba(34, 197, 94, 0.16);
+    border: 1px solid rgba(74, 222, 128, 0.45);
+}
+.rt-wa-poster.wa-light .wa-p-badge-pill {
+    background: #dcfce7;
+    border: 1px solid #86efac;
+}
+.wa-p-badge-pill small {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.8;
+}
+.wa-p-badge-pill strong {
+    display: block;
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    margin-top: 1px;
+}
+.rt-wa-poster.wa-dark .wa-p-badge-pill strong { color: #4ade80; }
+.rt-wa-poster.wa-light .wa-p-badge-pill strong { color: #15803d; }
+
+/* Faixa de Resumo Rápido (3 números grandes) */
+.wa-p-summary-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+.wa-p-sbox {
+    border-radius: 16px;
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.rt-wa-poster.wa-dark .wa-p-sbox {
+    background: #171a20;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+}
+.rt-wa-poster.wa-light .wa-p-sbox {
+    background: #ffffff;
+    border: 1px solid #dbe2ea;
+}
+.wa-p-sbox small {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    opacity: 0.68;
+}
+.wa-p-sbox strong {
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+.wa-p-sbox span {
+    font-size: 11.5px;
+    font-weight: 700;
+    opacity: 0.78;
+}
+
+/* Pódio 1 + 2 (Ouro gigante full-width + Prata e Bronze grandes 50%/50%) */
+.wa-p-podium {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.wa-p-pod-row2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+.wa-pod-big {
+    border-radius: 22px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.rt-wa-poster.wa-dark .wa-pod-big.p1 {
+    background: radial-gradient(circle at 14% 12%, rgba(34, 197, 94, 0.30), transparent 55%), linear-gradient(155deg, #0d2f1d 0%, #141918 100%);
+    border: 2px solid rgba(74, 222, 128, 0.65);
+}
+.rt-wa-poster.wa-dark .wa-pod-big.p2 {
+    background: radial-gradient(circle at 14% 12%, rgba(59, 130, 246, 0.25), transparent 55%), linear-gradient(155deg, #11223a 0%, #141820 100%);
+    border: 2px solid rgba(96, 165, 250, 0.55);
+}
+.rt-wa-poster.wa-dark .wa-pod-big.p3 {
+    background: radial-gradient(circle at 14% 12%, rgba(245, 158, 11, 0.25), transparent 55%), linear-gradient(155deg, #2d1e10 0%, #191614 100%);
+    border: 2px solid rgba(251, 191, 36, 0.55);
+}
+.rt-wa-poster.wa-light .wa-pod-big.p1 {
+    background: linear-gradient(155deg, #064e3b 0%, #0f172a 100%);
+    border: 2px solid #16a34a;
+    color: #ffffff;
+}
+.rt-wa-poster.wa-light .wa-pod-big.p2 {
+    background: #ffffff;
+    border: 2px solid #2563eb;
+    color: #0f172a;
+}
+.rt-wa-poster.wa-light .wa-pod-big.p3 {
+    background: #ffffff;
+    border: 2px solid #d97706;
+    color: #0f172a;
+}
+
+.wa-pod-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.wa-pod-medal {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+.wa-pod-big.p1 .wa-pod-medal { background: rgba(34, 197, 94, 0.26); border: 1.5px solid #4ade80; color: #86efac; }
+.wa-pod-big.p2 .wa-pod-medal { background: rgba(59, 130, 246, 0.22); border: 1.5px solid #60a5fa; color: #93c5fd; }
+.wa-pod-big.p3 .wa-pod-medal { background: rgba(245, 158, 11, 0.22); border: 1.5px solid #fbbf24; color: #fde68a; }
+.rt-wa-poster.wa-light .wa-pod-big.p2 .wa-pod-medal { background: #dbeafe; border-color: #2563eb; color: #1d4ed8; }
+.rt-wa-poster.wa-light .wa-pod-big.p3 .wa-pod-medal { background: #fef3c7; border-color: #d97706; color: #b45309; }
+
+.wa-pod-chip {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 900;
+    background: rgba(34, 197, 94, 0.22);
+    border: 1.5px solid #4ade80;
+    color: #86efac;
+}
+.rt-wa-poster.wa-light .wa-pod-big.p2 .wa-pod-chip,
+.rt-wa-poster.wa-light .wa-pod-big.p3 .wa-pod-chip {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #166534;
+}
+
+.wa-pod-main-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.wa-pod-name-1 { font-size: 23px; font-weight: 900; line-height: 1.15; letter-spacing: -0.02em; }
+.wa-pod-name-2 { font-size: 17.5px; font-weight: 900; line-height: 1.2; letter-spacing: -0.015em; }
+.wa-pod-pav { font-size: 13px; font-weight: 700; opacity: 0.78; margin-top: 3px; }
+.wa-pod-val-1 { font-size: 38px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; }
+.wa-pod-val-2 { font-size: 29px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; }
+
+.wa-pod-sub3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding: 11px 0;
+    border-top: 1px solid rgba(148, 163, 184, 0.24);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+}
+.wa-pod-sub3 small { display: block; font-size: 10.5px; font-weight: 800; text-transform: uppercase; opacity: 0.70; }
+.wa-pod-sub3 strong { display: block; font-size: 14.5px; font-weight: 900; margin-top: 2px; }
+
+.wa-pod-metas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+}
+.wa-meta-pill {
+    border-radius: 12px;
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: rgba(0, 0, 0, 0.30);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.rt-wa-poster.wa-light .wa-pod-big.p2 .wa-meta-pill,
+.rt-wa-poster.wa-light .wa-pod-big.p3 .wa-meta-pill {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+.wa-meta-pill-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 800;
+}
+.wa-meta-pill-bar {
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.25);
+    overflow: hidden;
+}
+.wa-meta-pill-bar span { display: block; height: 100%; border-radius: 999px; }
+
+/* Cards Grandes do Ranking (#4 em diante ou todos) */
+.wa-p-list-title {
+    font-size: 13px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.78;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.wa-p-cards-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+.wa-tec-bigcard {
+    border-radius: 18px;
+    padding: 15px 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.rt-wa-poster.wa-dark .wa-tec-bigcard {
+    background: #161920;
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+}
+.rt-wa-poster.wa-light .wa-tec-bigcard {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+}
+.wa-tc-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.wa-tc-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+.wa-tc-rk {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: rgba(148, 163, 184, 0.18);
+    border: 1.5px solid rgba(148, 163, 184, 0.35);
+}
+.wa-tc-rk.r1 { background: rgba(34, 197, 94, 0.22); border-color: #4ade80; color: #4ade80; }
+.wa-tc-rk.r2 { background: rgba(59, 130, 246, 0.22); border-color: #60a5fa; color: #60a5fa; }
+.wa-tc-rk.r3 { background: rgba(245, 158, 11, 0.22); border-color: #fbbf24; color: #fbbf24; }
+.rt-wa-poster.wa-light .wa-tc-rk.r1 { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+.rt-wa-poster.wa-light .wa-tc-rk.r2 { background: #dbeafe; border-color: #2563eb; color: #1d4ed8; }
+.rt-wa-poster.wa-light .wa-tc-rk.r3 { background: #fef3c7; border-color: #d97706; color: #b45309; }
+
+.wa-tc-name {
+    font-size: 16.5px;
+    font-weight: 900;
+    line-height: 1.18;
+}
+.wa-tc-sub {
+    font-size: 12.5px;
+    font-weight: 700;
+    opacity: 0.72;
+    margin-top: 2px;
+}
+.wa-tc-val {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.wa-tc-bar-track {
+    width: 100%;
+    height: 14px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.22);
+    display: flex;
+    overflow: hidden;
+    gap: 2px;
+}
+.wa-tc-pills4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+.wa-tc-pill {
+    border-radius: 11px;
+    padding: 7px 8px;
+    text-align: center;
+    line-height: 1.15;
+    border: 1.5px solid rgba(148, 163, 184, 0.25);
+    background: rgba(148, 163, 184, 0.10);
+}
+.wa-tc-pill small { display: block; font-size: 10px; font-weight: 800; text-transform: uppercase; opacity: 0.84; }
+.wa-tc-pill strong { display: block; font-size: 14px; font-weight: 900; margin-top: 2px; }
+.wa-tc-pill.g-hit  { background: rgba(34, 197, 94, 0.20); border-color: #4ade80; color: #4ade80; }
+.wa-tc-pill.g-high { background: rgba(59, 130, 246, 0.20); border-color: #60a5fa; color: #93c5fd; }
+.wa-tc-pill.g-mid  { background: rgba(245, 158, 11, 0.20); border-color: #fbbf24; color: #fde68a; }
+.wa-tc-pill.g-low  { background: rgba(239, 68, 68, 0.20); border-color: #f87171; color: #fca5a5; }
+.rt-wa-poster.wa-light .wa-tc-pill.g-hit  { background: #dcfce7; border-color: #16a34a; color: #166534; }
+.rt-wa-poster.wa-light .wa-tc-pill.g-high { background: #dbeafe; border-color: #2563eb; color: #1e40af; }
+.rt-wa-poster.wa-light .wa-tc-pill.g-mid  { background: #fef3c7; border-color: #d97706; color: #92400e; }
+.rt-wa-poster.wa-light .wa-tc-pill.g-low  { background: #fee2e2; border-color: #dc2626; color: #b91c1c; }
+
+.wa-p-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0.72;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.24);
+}
+@media (max-width: 860px) {
+    .rt-wa-preview-shell { justify-content: flex-start; }
+}
+
+
+/* ==================== PADRONIZAÇÃO RIGOROSA DOS CARDS DE FUNCIONÁRIOS (MODELO RICARDO ANDRE DA ROCHA) ==================== */
+.org-emp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 10px;
+    align-items: stretch;
+}
+.org-emp-card {
+    height: 100%;
+    min-height: 132px;
+    padding: 12px 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+}
+.org-emp-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+}
+.org-emp-top > div:first-child {
+    flex: 1 1 0%;
+    min-width: 0;
+}
+.org-emp-name {
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.22;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.org-emp-role {
+    font-size: 11px;
+    line-height: 1.25;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.org-emp-sub {
+    font-size: 10px;
+    line-height: 1.32;
+    margin-top: 3px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.org-emp-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+}
+.org-emp-actions .status-chip {
+    max-width: 96px;
+    padding: 3px 9px;
+    font-size: 10.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: inline-block;
+    text-align: center;
+}
+.org-emp-wa-row {
+    margin-top: auto;
+}
+@media (max-width: 760px) {
+    .org-emp-grid {
+        grid-template-columns: 1fr;
+    }
+}
 </style>
 </head>
 <body class="" style="">
@@ -10911,6 +11446,9 @@ MAIOBÃO; 2100; 215000,00; 98000,00; 620; 29500,00; 148000,00; 177500,00"></text
                 <button type="button" class="chip-btn" data-sp="kpis_all4" onclick="renderSnapshotPreset('kpis_all4')">Painel 4 Gráficos (KPIs)</button>
                 <button type="button" class="chip-btn" data-sp="ov_rev" onclick="renderSnapshotPreset('ov_rev')">Receita &amp; PAVs</button>
                 <button type="button" class="chip-btn" data-sp="hall_podium" onclick="renderSnapshotPreset('hall_podium')">Hall dos Campeões</button>
+                <button type="button" class="chip-btn" data-sp="rt_podium_bars" onclick="renderSnapshotPreset('rt_podium_bars')">Pódio + Ranking Técnicos</button>
+                <button type="button" class="chip-btn" data-sp="rt_full" onclick="renderSnapshotPreset('rt_full')">Técnicos Completo (+ Bônus)</button>
+                <button type="button" class="chip-btn" data-sp="rt_whatsapp" onclick="renderSnapshotPreset('rt_whatsapp')">Postagem WhatsApp (Cards Grandes)</button>
             </div>
 
             <div class="snap-opts-bar">
@@ -12221,6 +12759,12 @@ MAIOBÃO; 2100; 215000,00; 98000,00; 620; 29500,00; 148000,00; 177500,00"></text
                         <button type="button" class="btn-glass" onclick="switchView('pipeline')" title="Voltar para a aba Quinzena">
                             <i class="fa-solid fa-table-columns"></i><span>Aba Quinzena</span>
                         </button>
+                        <button type="button" class="btn-glass" style="border-color:var(--pos-border);color:var(--pos-text);" onclick="scrollToRtWaStudio()" title="Ir para a seção dedicada de Postagem WhatsApp com cards grandes em alta legibilidade para celular e computador">
+                            <i class="fa-brands fa-whatsapp"></i><span>Postagem WhatsApp</span>
+                        </button>
+                        <button type="button" class="btn-glass" onclick="renderSnapshotPreset('rt_podium_bars')" title="Juntar Pódio Top 3 + Ranking Visual de Técnicos em uma única Foto HD para baixar ou enviar no WhatsApp">
+                            <i class="fa-solid fa-camera" style="color:var(--lime);"></i><span>Foto HD (Pódio + Ranking)</span>
+                        </button>
                         <button type="button" class="btn-glass" onclick="exportRankTecExcel()" title="Exportar ranking completo dos técnicos em Excel (.xlsx)">
                             <i class="fa-solid fa-file-excel" style="color:var(--pos-text);"></i><span>Exportar Excel</span>
                         </button>
@@ -12479,6 +13023,59 @@ MAIOBÃO; 2100; 215000,00; 98000,00; 620; 29500,00; 148000,00; 177500,00"></text
                         </table>
                     </div>
                 </div>
+
+                <!-- Seção Específica · Postagem WhatsApp (Cards Grandes HD p/ Celular e Computador) -->
+                <div id="ckCardRankTecWhatsApp" class="ck-glass">
+                    <div class="ck-glass-head">
+                        <div class="ck-glass-id">
+                            <span class="ck-dot-sq" style="background:#25d366;"></span>
+                            <span class="ck-glass-title">Estúdio de Postagem WhatsApp · Cards Grandes</span>
+                            <span id="rtWaTag" class="ck-glass-kpi-tag">· Otimizado 100% Celular &amp; PC</span>
+                        </div>
+                        <div class="ck-head-right">
+                            <button type="button" class="btn-glass" style="height:32px;font-size:11.5px;" onclick="copyRtWaPosterToClipboard()" title="Copiar imagem nítida pronta para colar (Ctrl+V) no WhatsApp">
+                                <i class="fa-regular fa-copy" style="color:#25d366;"></i><span>Copiar p/ WhatsApp</span>
+                            </button>
+                            <button type="button" class="btn-lime" style="height:32px;font-size:11.5px;" onclick="downloadRtWaPosterPng()" title="Baixar PNG em alta resolução (2280px) para enviar como Documento ou HD no WhatsApp">
+                                <i class="fa-brands fa-whatsapp"></i><span>Baixar Foto WhatsApp (HD)</span>
+                            </button>
+                            <div class="chart-icon-strip">
+                                <button type="button" class="chart-present-btn" onclick="enterChartMeetingMode('ckCardRankTecWhatsApp', 'Postagem WhatsApp · Ranking Técnicos')" title="Tela Cheia"><i class="fa-solid fa-expand"></i></button>
+                                <button type="button" class="chart-snap-btn" onclick="openChartSnapshot('rtWaPosterCanvas', 'WhatsApp_Ranking_Tecnicos')" title="Abrir no Estúdio Foto HD (2x/3x/4x)"><i class="fa-solid fa-camera"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rt-wa-toolbar">
+                        <div class="rt-ctrl-group">
+                            <span class="rt-ctrl-lbl">Exibir na Arte:</span>
+                            <div class="seg-pills" id="rtWaLimitPills">
+                                <button type="button" data-wal="3" onclick="setRtWaLimit('3')">Só Top 3</button>
+                                <button type="button" data-wal="5" onclick="setRtWaLimit('5')">Top 5</button>
+                                <button type="button" class="on" data-wal="8" onclick="setRtWaLimit('8')">Top 8</button>
+                                <button type="button" data-wal="10" onclick="setRtWaLimit('10')">Top 10</button>
+                                <button type="button" data-wal="winners" onclick="setRtWaLimit('winners')">Só Premiados</button>
+                                <button type="button" data-wal="all" onclick="setRtWaLimit('all')">Todos</button>
+                            </div>
+                        </div>
+                        <div class="rt-ctrl-group">
+                            <span class="rt-ctrl-lbl">Visual:</span>
+                            <div class="seg-pills" id="rtWaThemePills">
+                                <button type="button" class="on" data-wat="dark" onclick="setRtWaTheme('dark')">Escuro Honda</button>
+                                <button type="button" data-wat="light" onclick="setRtWaTheme('light')">Branco HD</button>
+                            </div>
+                            <label class="snap-check-lbl" style="margin-left:4px;">
+                                <input type="checkbox" id="rtWaShowBonusChk" checked onchange="renderRtWaPoster()">
+                                Resumo Bônus
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="rt-wa-preview-shell">
+                        <div id="rtWaPosterCanvas" class="rt-wa-poster wa-dark tnum"></div>
+                    </div>
+                </div>
+
             </section>
 
             <!-- ==================== 8. KPIs & GRÁFICOS (COCKPIT REPLICADO) ==================== -->
@@ -23738,6 +24335,11 @@ function updateReadableSummary(payload, nowIso) {
             document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === 'view-' + v));
             document.querySelectorAll('[data-view-btn]').forEach(b => b.classList.toggle('active', b.getAttribute('data-view-btn') === v));
             renderAll();
+            try {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (_) {
+                window.scrollTo(0, 0);
+            }
         };
 
         function syncActiveAgForMonth(mKey) {
@@ -25955,14 +26557,14 @@ function updateReadableSummary(payload, nowIso) {
                                 <div class="org-emp-top">
                                     <div style="display:flex;align-items:center;gap:10px;min-width:0;">
                                         <div class="org-emp-av">${initials(m.nome)}</div>
-                                        <div style="min-width:0;">
-                                            <div class="org-emp-name">${esc(m.nome)}</div>
-                                            <div class="org-emp-role">${esc(m.cargo)}</div>
-                                            <div class="org-emp-sub tnum">Folga: ${esc(m.folga || '—')} · ${esc(m.horario || '—')}${m.obs ? ' · ' + esc(m.obs) : ''}</div>
+                                        <div style="min-width:0;flex:1 1 0%;">
+                                            <div class="org-emp-name" title="${esc(m.nome)}">${esc(m.nome)}</div>
+                                            <div class="org-emp-role" title="${esc(m.cargo)}">${esc(m.cargo)}</div>
+                                            <div class="org-emp-sub tnum" title="Folga: ${esc(m.folga || '—')} · ${esc(m.horario || '—')}${m.obs ? ' · ' + esc(m.obs) : ''}">Folga: ${esc(m.folga || '—')} · ${esc(m.horario || '—')}${m.obs ? ' · ' + esc(m.obs) : ''}</div>
                                         </div>
                                     </div>
                                     <div class="org-emp-actions">
-                                        <span class="status-chip ${stCls}">${esc(m.status || 'Ativo')}</span>
+                                        <span class="status-chip ${stCls}" title="${esc(m.status || 'Ativo')}">${esc(m.status || 'Ativo')}</span>
                                         <button type="button" class="org-emp-edit-btn" onclick="openOrgEmpEditModal(${m._idx}, event)" title="Editar função ou transferir ${esc(m.nome)}">
                                             <i class="fa-solid fa-pen"></i>
                                         </button>
@@ -29782,7 +30384,303 @@ function isCompOperationalRole(person) {
                     <td style="text-align:right;color:var(--pos-text);">${fmtBRL(bTotSumC/100)}</td>
                 </tr>`;
             }
+
+            if (typeof window.renderRtWaPoster === 'function') {
+                const _waFmtMetric = (r) => {
+                    if (rtCategory === 'os') return `${r.curOs} O.S.`;
+                    if (rtCategory === 'merc') return fmtBRL(r.curMerc);
+                    if (rtCategory === 'serv') return fmtBRL(r.curServ);
+                    if (rtCategory === 'bonus') return fmtBRL(r.bonusTot);
+                    if (rtCategory === 'meta_q1') return r.hasMeta ? `${r.pctQ1.toFixed(1)}%` : '—';
+                    if (rtCategory === 'meta_q2') return r.hasMeta ? `${r.pctQ2.toFixed(1)}%` : '—';
+                    if (rtCategory === 'meta_mes') return r.hasMeta ? `${r.pctMes.toFixed(1)}%` : '—';
+                    return fmtBRL(r.curTot);
+                };
+                const _waCfg = (typeof getRtBonusCfg === 'function') ? getRtBonusCfg() : { mode: 'integral' };
+                window.renderRtWaPoster({
+                    rows,
+                    mLabel: data.mLabel,
+                    catLbl: cLabels[rtCategory] || 'Valor Total',
+                    perLbl: pLabels[rtPeriod] || 'Mês Acumulado',
+                    pavFilter: rtPavFilter,
+                    sumTotC,
+                    sumOs,
+                    bTotSumC,
+                    bWinnersCnt: bAnyCnt,
+                    bQ1Cnt,
+                    bQ2Cnt,
+                    bMesCnt,
+                    bMode: _waCfg.mode,
+                    getSortVal,
+                    fmtMetric: _waFmtMetric
+                });
+            }
         };
+
+        // ==================== ESTÚDIO DE POSTAGEM WHATSAPP (CARDS GRANDES HD) ====================
+        let rtWaLimit = '8';
+        let rtWaTheme = 'dark';
+        let rtWaLastCtx = null;
+
+        window.scrollToRtWaStudio = function () {
+            const el = document.getElementById('ckCardRankTecWhatsApp');
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        };
+
+        window.setRtWaLimit = function (lim) {
+            rtWaLimit = String(lim || '8');
+            document.querySelectorAll('#rtWaLimitPills button').forEach(b => b.classList.toggle('on', b.getAttribute('data-wal') === rtWaLimit));
+            renderRtWaPoster();
+        };
+
+        window.setRtWaTheme = function (th) {
+            rtWaTheme = th === 'light' ? 'light' : 'dark';
+            document.querySelectorAll('#rtWaThemePills button').forEach(b => b.classList.toggle('on', b.getAttribute('data-wat') === rtWaTheme));
+            renderRtWaPoster();
+        };
+
+        window.renderRtWaPoster = function (ctxOpt) {
+            if (ctxOpt) rtWaLastCtx = ctxOpt;
+            if (!rtWaLastCtx && typeof window.renderRankTec === 'function') {
+                window.renderRankTec();
+                return;
+            }
+            const ctx = rtWaLastCtx;
+            const canvasEl = document.getElementById('rtWaPosterCanvas');
+            if (!canvasEl || !ctx) return;
+
+            canvasEl.classList.toggle('wa-dark', rtWaTheme === 'dark');
+            canvasEl.classList.toggle('wa-light', rtWaTheme === 'light');
+
+            const showBonus = document.getElementById('rtWaShowBonusChk')?.checked !== false;
+            const allRows = ctx.rows || [];
+            let list = allRows.slice();
+            if (rtWaLimit === 'winners') {
+                list = list.filter(r => r.bonusTotC > 0);
+            } else if (rtWaLimit !== 'all') {
+                const n = Math.max(3, parseInt(rtWaLimit, 10) || 8);
+                list = list.slice(0, n);
+            }
+
+            const tagEl = document.getElementById('rtWaTag');
+            if (tagEl) {
+                const limLbl = rtWaLimit === 'all' ? `Todos (${list.length})` : (rtWaLimit === 'winners' ? `Premiados (${list.length})` : `Top ${list.length}`);
+                tagEl.textContent = `· ${limLbl} · ${rtWaTheme === 'light' ? 'Branco HD' : 'Escuro Honda'} · 760px (3x = 2280px)`;
+            }
+
+            const pctColor = (p, hasM) => {
+                if (!hasM) return '#94a3b8';
+                if (p >= 100) return rtWaTheme === 'light' ? '#16a34a' : '#4ade80';
+                if (p >= 70) return rtWaTheme === 'light' ? '#2563eb' : '#60a5fa';
+                if (p >= 50) return rtWaTheme === 'light' ? '#d97706' : '#fbbf24';
+                return rtWaTheme === 'light' ? '#dc2626' : '#f87171';
+            };
+            const pillCls = (p, hasM) => {
+                if (!hasM) return '';
+                if (p >= 100) return 'g-hit';
+                if (p >= 70) return 'g-high';
+                if (p >= 50) return 'g-mid';
+                return 'g-low';
+            };
+
+            const nowStr = new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+            const pavTxt = ctx.pavFilter === 'ALL' ? 'Rede Completa (9 PAVs)' : `Unidade ${ctx.pavFilter}`;
+
+            // Pódio Top 3 (1 full-width Ouro + 2 side-by-side Prata & Bronze)
+            const pod = list.slice(0, 3);
+            const rest = list.slice(3);
+
+            const renderPodCard = (r, rankIdx) => {
+                const isFirst = rankIdx === 0;
+                const pCls = isFirst ? 'p1' : (rankIdx === 1 ? 'p2' : 'p3');
+                const medTxt = isFirst ? '1º LUGAR · OURO' : (rankIdx === 1 ? '2º LUGAR · PRATA' : '3º LUGAR · BRONZE');
+                const medIco = isFirst ? 'fa-crown' : 'fa-medal';
+                const rightBadge = r.bonusTotC > 0 ? `<span class="wa-pod-chip"><i class="fa-solid fa-gift" style="margin-right:5px;"></i>${fmtBRL(r.bonusTot)}</span>` : `<span class="wa-pod-chip" style="background:rgba(148,163,184,0.16);border-color:rgba(148,163,184,0.45);color:inherit;">${r.curOs} O.S.</span>`;
+                const metaRow = (lbl, pct, hasM) => {
+                    const col = pctColor(pct, hasM);
+                    const w = hasM ? Math.min(100, Math.max(4, pct)) : 0;
+                    return `<div class="wa-meta-pill">
+                        <div class="wa-meta-pill-top"><span>${lbl}</span><span style="color:${col};">${hasM ? pct.toFixed(1) + '%' : '—'}</span></div>
+                        <div class="wa-meta-pill-bar"><span style="width:${w}%;background:${col};"></span></div>
+                    </div>`;
+                };
+                return `
+                <div class="wa-pod-big ${pCls}">
+                    <div class="wa-pod-top">
+                        <span class="wa-pod-medal"><i class="fa-solid ${medIco}"></i>${medTxt}</span>
+                        ${rightBadge}
+                    </div>
+                    <div class="wa-pod-main-row">
+                        <div style="min-width:0;flex:1 1 220px;">
+                            <div class="${isFirst ? 'wa-pod-name-1' : 'wa-pod-name-2'}">${r.nome}</div>
+                            <div class="wa-pod-pav"><i class="fa-solid fa-store" style="margin-right:5px;"></i>${r.pavLabel} · ${r.curOs} O.S. · Ticket ${fmtBRL(r.curTicket)}</div>
+                        </div>
+                        <div class="${isFirst ? 'wa-pod-val-1' : 'wa-pod-val-2'}">${ctx.fmtMetric(r)}</div>
+                    </div>
+                    <div class="wa-pod-sub3">
+                        <div><small>Mercadoria</small><strong>${fmtBRL(r.curMerc)}</strong></div>
+                        <div><small>Serviço (MO)</small><strong>${fmtBRL(r.curServ)}</strong></div>
+                        <div><small>Meta Mensal</small><strong>${r.hasMeta ? fmtBRL(r.metaMes) : 'Sem meta'}</strong></div>
+                    </div>
+                    <div class="wa-pod-metas">
+                        ${metaRow('1ª Q.', r.pctQ1, r.hasMeta)}
+                        ${metaRow('2ª Q.', r.pctQ2, r.hasMeta)}
+                        ${metaRow('Mensal', r.pctMes, r.hasMeta)}
+                    </div>
+                </div>`;
+            };
+
+            let podiumHtml = '';
+            if (pod.length) {
+                const row2 = pod.slice(1).map((r, idx) => renderPodCard(r, idx + 1)).join('');
+                podiumHtml = `<div class="wa-p-podium">
+                    ${renderPodCard(pod[0], 0)}
+                    ${row2 ? `<div class="wa-p-pod-row2">${row2}</div>` : ''}
+                </div>`;
+            }
+
+            const maxVal = Math.max(1, ...allRows.map(r => ctx.getSortVal(r)));
+            const restHtml = rest.length ? `
+                <div class="wa-p-list-title">
+                    <span>Demais Colocados (${rest.length} técnico${rest.length > 1 ? 's' : ''})</span>
+                    <span>Mercadoria (Laranja) + Serviço (Azul)</span>
+                </div>
+                <div class="wa-p-cards-stack">
+                    ${rest.map((r, i) => {
+                        const rk = i + 4;
+                        const totW = Math.min(100, (ctx.getSortVal(r) / maxVal) * 100);
+                        let barInner = '';
+                        if (rtCategory === 'total') {
+                            const mW = r.curTot > 0 ? totW * (r.curMerc / r.curTot) : 0;
+                            const sW = Math.max(0, totW - mW);
+                            barInner = `<div class="rt-seg-merc" style="width:${mW.toFixed(2)}%"></div><div class="rt-seg-serv" style="width:${sW.toFixed(2)}%"></div>`;
+                        } else {
+                            const col = rtCategory === 'merc' ? '#fb923c' : (rtCategory === 'serv' ? '#60a5fa' : '#22c55e');
+                            barInner = `<div class="rt-seg-single" style="width:${totW.toFixed(2)}%;background:${col};"></div>`;
+                        }
+                        return `
+                        <div class="wa-tec-bigcard">
+                            <div class="wa-tc-top">
+                                <div class="wa-tc-left">
+                                    <span class="wa-tc-rk">#${rk}</span>
+                                    <div>
+                                        <div class="wa-tc-name">${r.nome}</div>
+                                        <div class="wa-tc-sub">${r.pavLabel} · ${r.curOs} O.S. · Merc. ${fmtBRL(r.curMerc)} · MO ${fmtBRL(r.curServ)}</div>
+                                    </div>
+                                </div>
+                                <div class="wa-tc-val">${ctx.fmtMetric(r)}</div>
+                            </div>
+                            <div class="wa-tc-bar-track">${barInner}</div>
+                            <div class="wa-tc-pills4">
+                                <div class="wa-tc-pill ${pillCls(r.pctQ1, r.hasMeta)}"><small>1ª Q.</small><strong>${r.hasMeta ? r.pctQ1.toFixed(1) + '%' : '—'}</strong></div>
+                                <div class="wa-tc-pill ${pillCls(r.pctQ2, r.hasMeta)}"><small>2ª Q.</small><strong>${r.hasMeta ? r.pctQ2.toFixed(1) + '%' : '—'}</strong></div>
+                                <div class="wa-tc-pill ${pillCls(r.pctMes, r.hasMeta)}"><small>Mensal</small><strong>${r.hasMeta ? r.pctMes.toFixed(1) + '%' : '—'}</strong></div>
+                                <div class="wa-tc-pill ${r.bonusTotC > 0 ? 'g-hit' : ''}"><small>Bônus</small><strong>${r.bonusTotC > 0 ? fmtBRL(r.bonusTot) : 'R$ 0'}</strong></div>
+                            </div>
+                        </div>`;
+                    }).join('')}
+                </div>` : '';
+
+            const summaryHtml = showBonus ? `
+                <div class="wa-p-summary-3">
+                    <div class="wa-p-sbox">
+                        <small>Faturamento do Recorte</small>
+                        <strong>${fmtBRL(ctx.sumTotC / 100)}</strong>
+                        <span>${ctx.sumOs} O.S. · ${allRows.length} técnicos</span>
+                    </div>
+                    <div class="wa-p-sbox">
+                        <small>Premiados (Bônus)</small>
+                        <strong style="color:${rtWaTheme === 'light' ? '#15803d' : '#4ade80'};">${ctx.bWinnersCnt} técnico${ctx.bWinnersCnt === 1 ? '' : 's'}</strong>
+                        <span>1ªQ: ${ctx.bQ1Cnt} · 2ªQ: ${ctx.bQ2Cnt} · Mês: ${ctx.bMesCnt}</span>
+                    </div>
+                    <div class="wa-p-sbox">
+                        <small>Folha Total Bônus</small>
+                        <strong style="color:${rtWaTheme === 'light' ? '#15803d' : '#4ade80'};">${fmtBRL(ctx.bTotSumC / 100)}</strong>
+                        <span>Regra ${ctx.bMode === 'prop80' ? 'Proporcional ≥ 80%' : 'Integral ≥ 100%'}</span>
+                    </div>
+                </div>` : '';
+
+            const emptyHtml = !list.length ? `<div style="text-align:center;padding:34px 16px;font-size:15px;font-weight:700;opacity:0.7;">Nenhum técnico encontrado para o filtro atual.</div>` : '';
+
+            canvasEl.innerHTML = `
+                <div class="wa-p-header">
+                    <div style="min-width:0;">
+                        <div class="wa-p-kicker">HONDA ALVORADA MOTOS · PÓS-VENDA</div>
+                        <div class="wa-p-title">RANKING DE TÉCNICOS</div>
+                        <div class="wa-p-sub">${ctx.mLabel} · ${ctx.catLbl} · ${ctx.perLbl} · ${pavTxt}</div>
+                    </div>
+                    <div class="wa-p-badge-pill">
+                        <small>Total Acumulado</small>
+                        <strong>${fmtBRL(ctx.sumTotC / 100)}</strong>
+                    </div>
+                </div>
+                ${summaryHtml}
+                ${podiumHtml}
+                ${restHtml}
+                ${emptyHtml}
+                <div class="wa-p-footer">
+                    <span><i class="fa-solid fa-motorcycle" style="color:#e11d2e;margin-right:6px;"></i>Honda Alvorada Motos · Regional São Luís</span>
+                    <span>Atualizado em ${nowStr}</span>
+                </div>
+            `;
+        };
+
+        async function captureRtWaPosterCanvas(scaleVal = 3) {
+            const poster = document.getElementById('rtWaPosterCanvas');
+            if (!poster || typeof html2canvas === 'undefined') return null;
+            if (document.fonts && document.fonts.ready) {
+                try { await document.fonts.ready; } catch (e) {}
+            }
+            const bgCol = rtWaTheme === 'light' ? '#f4f6f9' : '#0b0d10';
+            return await html2canvas(poster, {
+                scale: scaleVal,
+                useCORS: true,
+                allowTaint: true,
+                backgroundColor: bgCol,
+                logging: false,
+                windowWidth: 900
+            });
+        }
+
+        window.downloadRtWaPosterPng = async function () {
+            toast('Gerando Foto WhatsApp HD...', 'Preparando imagem em alta nitidez (2280px)...');
+            try {
+                const canvas = await captureRtWaPosterCanvas(3);
+                if (!canvas) { toast('Indisponível', 'Biblioteca de captura não carregou.'); return; }
+                const mSlug = String(activeMonth || '2026-12').replace(/[^0-9A-Za-z_-]/g, '');
+                const fname = `WhatsApp_Ranking_Tecnicos_${mSlug}.png`;
+                const a = document.createElement('a');
+                a.href = canvas.toDataURL('image/png', 1.0);
+                a.download = fname;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                toast('Foto WhatsApp HD baixada!', `${fname} (${canvas.width}×${canvas.height}px) — envie como Documento ou marque HD no WhatsApp.`);
+            } catch (err) {
+                toast('Erro ao gerar foto', String(err && err.message || err));
+            }
+        };
+
+        window.copyRtWaPosterToClipboard = async function () {
+            toast('Copiando Foto WhatsApp HD...', 'Gerando imagem nítida para colar no WhatsApp...');
+            try {
+                const canvas = await captureRtWaPosterCanvas(3);
+                if (!canvas) return;
+                const sharp = (typeof buildWhatsAppSharpCanvas === 'function') ? buildWhatsAppSharpCanvas(canvas, 2280) : canvas;
+                const blob = await new Promise(res => sharp.toBlob(b => res(b), 'image/png', 1.0));
+                if (navigator.clipboard && window.ClipboardItem && blob) {
+                    await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+                    toast('Foto copiada p/ WhatsApp!', `${sharp.width}×${sharp.height}px — cole (Ctrl+V) e ative o botão HD antes de enviar.`);
+                    return;
+                }
+                window.downloadRtWaPosterPng();
+            } catch (err) {
+                window.downloadRtWaPosterPng();
+            }
+        };
+
 
         // ==================== IMPORTAÇÃO & EXPORTAÇÃO EXCEL ====================
         function parseNum(v) {
@@ -33863,6 +34761,9 @@ function isCompOperationalRole(person) {
             if (ids.includes('hallPodiumGrid') || ids.includes('compTableCard') || ids.includes('compMonthsCard')) renderCompAndHall();
             if (ids.includes('finFlowCard') || ids.includes('finAgingCard') || ids.includes('finTableCard')) renderFinanceiro();
             if (ids.some(id => id.startsWith('rep'))) renderRelatorios();
+            if (ids.some(id => id.startsWith('rt') || id.startsWith('ckCardRankTec'))) {
+                if (typeof renderRankTec === 'function') renderRankTec();
+            }
 
             // Aguarda fontes e 2 frames para garantir layout/canvas prontos
             if (document.fonts && document.fonts.ready) {
@@ -33876,7 +34777,8 @@ function isCompOperationalRole(person) {
             const frame = document.createElement('div');
             frame.className = 'snap-export-frame';
             const isGrid2 = snapCurrentSpec.layout === 'grid2';
-            const baseWidth = isGrid2 ? 1360 : 920;
+            const isStackWide = snapCurrentSpec.layout === 'stack_wide';
+            const baseWidth = isGrid2 ? 1360 : (isStackWide ? 1280 : 920);
             frame.style.width = baseWidth + 'px';
 
             const incHead = document.getElementById('snapIncludeHeader')?.checked !== false;
@@ -33886,6 +34788,7 @@ function isCompOperationalRole(person) {
 
             const bodyWrap = document.createElement('div');
             if (isGrid2) bodyWrap.className = 'snap-export-grid-2';
+            else if (isStackWide) bodyWrap.className = 'snap-export-stack-wide';
 
             ids.forEach(id => {
                 const el = document.getElementById(id);
@@ -34004,8 +34907,11 @@ function isCompOperationalRole(person) {
                 kpis_top2:   { ids: ['ckCardProj', 'ckCardRank'], title: 'Desempenho_Real_e_Ranking_PAV', layout: 'grid2' },
                 kpis_bot2:   { ids: ['ckCardRitmo', 'ckCardAg'],  title: 'Ritmo_Diario_e_Agenda_PAV',     layout: 'grid2' },
                 kpis_all4:   { ids: ['ckCardProj', 'ckCardRank', 'ckCardRitmo', 'ckCardAg'], title: 'Painel_KPIs_Completo', layout: 'grid2' },
-                ov_rev:      { ids: ['ovRevCard'],                title: 'Receita_Desempenho_PAVs',       layout: 'single' },
-                hall_podium: { ids: ['hallPodiumGrid'],           title: 'Hall_dos_Campeoes',             layout: 'single' }
+                ov_rev:         { ids: ['ovRevCard'],                                                  title: 'Receita_Desempenho_PAVs',         layout: 'single' },
+                hall_podium:    { ids: ['hallPodiumGrid'],                                             title: 'Hall_dos_Campeoes',               layout: 'single' },
+                rt_podium_bars: { ids: ['rtPodiumGrid', 'ckCardRankTecBars'],                          title: 'Podio_e_Ranking_Tecnicos',        layout: 'stack_wide' },
+                rt_full:        { ids: ['ckCardRankTecBonus', 'rtPodiumGrid', 'ckCardRankTecBars'],    title: 'Ranking_Tecnicos_Bonus_Completo', layout: 'stack_wide' },
+                rt_whatsapp:    { ids: ['rtWaPosterCanvas'],                                           title: 'WhatsApp_Ranking_Tecnicos',       layout: 'single' }
             };
             const p = presets[presetKey] || presets.kpis_top2;
             snapCurrentSpec = { mode: 'preset', preset: presetKey, ...p };
@@ -36154,6 +37060,7 @@ window.copySnapshotToClipboard = async function () {
 
         // ==================== DETECÇÃO AUTOMÁTICA DE CELULAR ====================
         window.openMobileMenuSheet = function () {
+            try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) { window.scrollTo(0, 0); }
             const el = document.getElementById('mobileMenuSheet');
             if (el) el.classList.add('open');
         };
@@ -39979,6 +40886,7 @@ window.copySnapshotToClipboard = async function () {
 
     window.toggleTopToolsMenu = function (ev) {
         if (ev) ev.stopPropagation();
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) { window.scrollTo(0, 0); }
         const pop = document.getElementById('topToolsPopover');
         if (!pop) return;
         if (pop.classList.contains('open')) window.closeTopToolsMenu();
