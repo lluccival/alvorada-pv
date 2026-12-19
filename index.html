@@ -9776,6 +9776,93 @@ html[data-theme="honda-light"] .chip-btn.auto-rateio-pill.active {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* ==================== BLINDAGEM ANTI-CORTE DE TEXTOS, NOMES E NÚMEROS (TELA + FOTO HD) ==================== */
+.rt-bar-card {
+    grid-template-columns: 36px minmax(220px, 290px) minmax(150px, 1fr) minmax(260px, auto);
+    align-items: center;
+}
+.rt-tec-name,
+.rt-pod-name,
+.rt-win-name,
+.cat-name,
+.ck-bar-nm,
+.unit-name,
+.alloc-mec-name {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    word-break: break-word;
+    line-height: 1.25;
+}
+.rt-tec-sub,
+.rt-pod-pav,
+.rt-win-pav,
+.rt-kpi-sub,
+.rt-bsum-sub {
+    display: flex;
+    flex-wrap: wrap !important;
+    align-items: center;
+    gap: 4px 6px;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    line-height: 1.3;
+}
+.rt-pav-tag {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.rt-kpi-num,
+.rt-bsum-val,
+.rt-pod-submetrics strong,
+.rt-win-cell strong,
+.rt-gpill strong,
+.ik-val,
+.ik-lbl,
+.cat-vals,
+.rev-mini-box strong,
+.tri-kpi-val,
+.tri-kpi-sub,
+.est-excl-kpi strong,
+.est-excl-kpi span {
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+}
+.rt-pod-submetrics strong {
+    font-size: 11.5px;
+    line-height: 1.2;
+}
+.rt-bar-nums-top {
+    flex-wrap: wrap;
+    row-gap: 2px;
+}
+.snap-export-frame .rt-bar-card {
+    grid-template-columns: 36px minmax(235px, 290px) minmax(260px, 1fr) minmax(305px, auto) !important;
+    gap: 14px !important;
+}
+.snap-export-frame .rt-bar-nums-top {
+    flex-wrap: wrap !important;
+    gap: 4px 10px !important;
+}
+.snap-export-frame .rt-tec-name,
+.snap-export-frame .rt-tec-sub,
+.snap-export-frame .rt-pod-name,
+.snap-export-frame .rt-pod-submetrics strong,
+.snap-export-frame .cat-name,
+.snap-export-frame .cat-vals {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+}
+@media (max-width: 1180px) {
+    .rt-bar-card {
+        grid-template-columns: 32px minmax(0, 1fr);
+    }
+}
 </style>
 </head>
 <body class="" style="">
@@ -11443,6 +11530,7 @@ MAIOBÃO; 2100; 215000,00; 98000,00; 620; 29500,00; 148000,00; 177500,00"></text
             <div class="snap-presets-row" id="snapPresetsRow">
                 <button type="button" class="chip-btn" data-sp="kpis_top2" onclick="renderSnapshotPreset('kpis_top2')">Duplo: Real vs. Meta + Ranking</button>
                 <button type="button" class="chip-btn" data-sp="kpis_bot2" onclick="renderSnapshotPreset('kpis_bot2')">Duplo: Ritmo + Agenda</button>
+                <button type="button" class="chip-btn" data-sp="kpis_tec2" onclick="renderSnapshotPreset('kpis_tec2')">Duplo: Técnicos (Cockpit)</button>
                 <button type="button" class="chip-btn" data-sp="kpis_all4" onclick="renderSnapshotPreset('kpis_all4')">Painel 4 Gráficos (KPIs)</button>
                 <button type="button" class="chip-btn" data-sp="ov_rev" onclick="renderSnapshotPreset('ov_rev')">Receita &amp; PAVs</button>
                 <button type="button" class="chip-btn" data-sp="hall_podium" onclick="renderSnapshotPreset('hall_podium')">Hall dos Campeões</button>
@@ -11459,8 +11547,8 @@ MAIOBÃO; 2100; 215000,00; 98000,00; 620; 29500,00; 148000,00; 177500,00"></text
                 <div style="display:flex;align-items:center;gap:8px;">
                     <span style="font-size:11px;font-weight:700;color:var(--text-3);">Qualidade:</span>
                     <div class="seg-pills" id="snapScalePills">
-                        <button type="button" data-sc="2" onclick="setSnapScale(2)">HD (2x)</button>
-                        <button type="button" class="on" data-sc="3" onclick="setSnapScale(3)">Ultra Nítido (3x)</button>
+                        <button type="button" class="on" data-sc="2" onclick="setSnapScale(2)">HD (2x)</button>
+                        <button type="button" data-sc="3" onclick="setSnapScale(3)">Ultra Nítido (3x)</button>
                         <button type="button" data-sc="4" onclick="setSnapScale(4)">4K (4x)</button>
                     </div>
                 </div>
@@ -13187,6 +13275,65 @@ MAIOBÃO; 2100; 215000,00; 98000,00; 620; 29500,00; 148000,00; 177500,00"></text
                             <span><i style="background:var(--steel)"></i>55% a 69,9%</span>
                             <span><i style="background:var(--coral)"></i>&lt; 55%</span>
                             <span><i style="background:var(--text-1)"></i>Meta 70%</span>
+                        </div>
+                    </article>
+
+                    <!-- Cockpit 5: Real x Meta · Técnicos -->
+                    <article id="ckCardTecProj" class="ck-glass">
+                        <div class="ck-glass-head">
+                            <div class="ck-glass-id">
+                                <span class="ck-dot-sq"></span>
+                                <span class="ck-glass-title" title="Real vs. Meta · Técnicos">Real × Meta · Técnicos</span>
+                                <span id="ckTecProjTag" class="ck-glass-kpi-tag">· PEÇAS + SERVIÇOS</span>
+                            </div>
+                            <div class="ck-head-right">
+                                <div class="seg-pills" id="ckTecProjPills">
+                                    <button type="button" class="on" data-ctp="total" onclick="setCkTecProjScope('total')">Total</button>
+                                    <button type="button" data-ctp="pecas" onclick="setCkTecProjScope('pecas')">Peças</button>
+                                    <button type="button" data-ctp="mo" onclick="setCkTecProjScope('mo')">Serviços</button>
+                                </div>
+                                <div class="seg-pills" id="ckTecProjLimitPills" title="Exibir Top 10 ou Todos os técnicos">
+                                    <button type="button" class="on" data-ctpl="all" onclick="setCkTecProjLimit('all')">Todos</button>
+                                    <button type="button" data-ctpl="top10" onclick="setCkTecProjLimit('top10')">Top 10</button>
+                                </div>
+                                <button type="button" class="btn-glass" style="height:28px;padding:0 9px;font-size:10.5px;" onclick="document.getElementById('dedServicosInput').click()" title="Subir arquivo de O.S. / Serviços por Técnico (.xlsx/.csv/.pdf)"><i class="fa-solid fa-file-arrow-up" style="color:var(--lime);"></i><span>Subir</span></button><div class="chart-icon-strip"><button type="button" class="chart-present-btn" data-present-card="ckCardTecProj" onclick="toggleChartMeeting('ckCardTecProj', 'Real vs Meta - Tecnicos')" title="Abrir este gráfico em Modo Reunião (Tela Cheia)"><i class="fa-solid fa-expand"></i></button><button type="button" class="chart-print-btn" onclick="printSpecificChart('ckCardTecProj', 'Real_vs_Meta_Tecnicos')" title="Imprimir este gráfico específico"><i class="fa-solid fa-print"></i></button><div class="chart-icon-strip"><button type="button" class="chart-snap-btn" onclick="openChartSnapshot('ckCardTecProj', 'Real_vs_Meta_Tecnicos')" title="Gerar foto HD deste gráfico"><i class="fa-solid fa-camera"></i></button><span class="chart-month-picker-wrap"><button type="button" class="chart-month-btn" onclick="toggleInlineChartMonth(event, this)" title="Escolher mês"><i class="fa-regular fa-calendar"></i></button><select class="chart-month-select" aria-label="Escolher mês"><option value="2026-01">Jan / 2026</option><option value="2026-02">Fev / 2026</option><option value="2026-03">Mar / 2026</option><option value="2026-04">Abr / 2026</option><option value="2026-05">Mai / 2026</option><option value="2026-06">Jun / 2026</option><option value="2026-07">Jul / 2026</option><option value="2026-08">Ago / 2026</option><option value="2026-09">Set / 2026</option><option value="2026-10">Out / 2026</option><option value="2026-11">Nov / 2026</option><option value="2026-12">Dez / 2026</option><option value="ALL_YEAR">Ano 2026 (Acum.)</option></select></span>
+                            </div></div></div>
+                        </div>
+                        <div id="ckTecProjRows" class="ck-bars-list tnum"></div>
+                        <div class="ck-glass-legend">
+                            <span><i style="background:var(--lime)"></i>Acima de 50%</span>
+                            <span><i style="background:var(--steel)"></i>30% até 49%</span>
+                            <span><i style="background:var(--coral)"></i>Abaixo de 30%</span>
+                            <span><i style="background:var(--text-1)"></i>Ritmo esperado</span>
+                        </div>
+                    </article>
+
+                    <!-- Cockpit 6: Ranking · Técnicos -->
+                    <article id="ckCardTecRank" class="ck-glass">
+                        <div class="ck-glass-head">
+                            <div class="ck-glass-id">
+                                <span class="ck-dot-sq" style="background:var(--coral);"></span>
+                                <span class="ck-glass-title" title="Ranking por Técnico">Ranking · Técnicos</span>
+                                <span id="ckTecRankTag" class="ck-glass-kpi-tag">· VALOR VENDIDO</span>
+                            </div>
+                            <div class="ck-head-right">
+                                <div class="seg-pills" id="ckTecRankPills">
+                                    <button type="button" class="on" data-ctr="fat" onclick="setCkTecRankMode('fat')">Valor (R$)</button>
+                                    <button type="button" data-ctr="pct" onclick="setCkTecRankMode('pct')">% Meta</button>
+                                    <button type="button" data-ctr="os" onclick="setCkTecRankMode('os')">O.S.</button>
+                                </div>
+                                <div class="seg-pills" id="ckTecRankLimitPills" title="Exibir Top 10 ou Todos os técnicos">
+                                    <button type="button" class="on" data-ctrl="all" onclick="setCkTecRankLimit('all')">Todos</button>
+                                    <button type="button" data-ctrl="top10" onclick="setCkTecRankLimit('top10')">Top 10</button>
+                                </div>
+                                <div class="chart-icon-strip"><button type="button" class="chart-present-btn" data-present-card="ckCardTecRank" onclick="toggleChartMeeting('ckCardTecRank', 'Ranking - Tecnicos')" title="Abrir este gráfico em Modo Reunião (Tela Cheia)"><i class="fa-solid fa-expand"></i></button><button type="button" class="chart-print-btn" onclick="printSpecificChart('ckCardTecRank', 'Ranking_Tecnicos')" title="Imprimir este gráfico específico"><i class="fa-solid fa-print"></i></button><div class="chart-icon-strip"><button type="button" class="chart-snap-btn" onclick="openChartSnapshot('ckCardTecRank', 'Ranking_Tecnicos')" title="Gerar foto HD deste gráfico"><i class="fa-solid fa-camera"></i></button><span class="chart-month-picker-wrap"><button type="button" class="chart-month-btn" onclick="toggleInlineChartMonth(event, this)" title="Escolher mês"><i class="fa-regular fa-calendar"></i></button><select class="chart-month-select" aria-label="Escolher mês"><option value="2026-01">Jan / 2026</option><option value="2026-02">Fev / 2026</option><option value="2026-03">Mar / 2026</option><option value="2026-04">Abr / 2026</option><option value="2026-05">Mai / 2026</option><option value="2026-06">Jun / 2026</option><option value="2026-07">Jul / 2026</option><option value="2026-08">Ago / 2026</option><option value="2026-09">Set / 2026</option><option value="2026-10">Out / 2026</option><option value="2026-11">Nov / 2026</option><option value="2026-12">Dez / 2026</option><option value="ALL_YEAR">Ano 2026 (Acum.)</option></select></span>
+                            </div></div></div>
+                        </div>
+                        <div id="ckTecRankRows" class="ck-bars-list tnum"></div>
+                        <div class="ck-glass-legend">
+                            <span><i style="background:var(--lime)"></i>Destaque / ≥ 40%</span>
+                            <span><i style="background:var(--steel)"></i>30% a 39,9%</span>
+                            <span><i style="background:var(--coral)"></i>&lt; 30%</span>
                         </div>
                     </article>
                 </div>
@@ -27266,6 +27413,224 @@ function updateReadableSummary(payload, nowIso) {
                     delayIdx: i
                 });
             }).join('');
+
+            // 5 & 6. Real x Meta · Técnicos e Ranking · Técnicos (mesmo formato visual dos PAVs)
+            renderCockpitTecnicos(pacePct);
+        }
+
+        let ckTecProjScope = 'total';
+        let ckTecRankMode  = 'fat';
+        let ckTecProjLimit = 'all';
+        let ckTecRankLimit = 'all';
+        window.setCkTecProjScope = function (sc) {
+            ckTecProjScope = sc;
+            document.querySelectorAll('#ckTecProjPills button').forEach(b => b.classList.toggle('on', b.dataset.ctp === sc));
+            renderCockpitTecnicos();
+        };
+        window.setCkTecRankMode = function (md) {
+            ckTecRankMode = md;
+            document.querySelectorAll('#ckTecRankPills button').forEach(b => b.classList.toggle('on', b.dataset.ctr === md));
+            renderCockpitTecnicos();
+        };
+        window.setCkTecProjLimit = function (lim) {
+            ckTecProjLimit = (lim === 'top10') ? 'top10' : 'all';
+            document.querySelectorAll('#ckTecProjLimitPills button').forEach(b => b.classList.toggle('on', b.dataset.ctpl === ckTecProjLimit));
+            renderCockpitTecnicos();
+        };
+        window.setCkTecRankLimit = function (lim) {
+            ckTecRankLimit = (lim === 'top10') ? 'top10' : 'all';
+            document.querySelectorAll('#ckTecRankLimitPills button').forEach(b => b.classList.toggle('on', b.dataset.ctrl === ckTecRankLimit));
+            renderCockpitTecnicos();
+        };
+
+        function getCockpitTechRows() {
+            const isAllYear = (activeMonth === 'ALL_YEAR');
+            const monthKeys = isAllYear
+                ? Object.keys(DB.osQuinzena || {}).sort()
+                : [activeMonth || '2026-12'];
+            const metaMult = isAllYear ? Math.max(1, monthKeys.length) : 1;
+            const map = new Map();
+
+            const addTech = (pav, nome, td) => {
+                if (!map.has(nome)) {
+                    map.set(nome, {
+                        nome,
+                        pav,
+                        pavs: new Set([pav]),
+                        os: 0,
+                        mercC: 0,
+                        servC: 0,
+                        totC: 0,
+                        metaPecasC: 0,
+                        metaMoC: 0,
+                        metaTotalC: 0,
+                        _metaPavs: new Set()
+                    });
+                }
+                const rec = map.get(nome);
+                rec.pavs.add(pav);
+                rec.os    += Number(td.os || 0);
+                rec.mercC += Math.round(Number(td.merc || 0) * 100);
+                rec.servC += Math.round(Number(td.serv || 0) * 100);
+                rec.totC  += Math.round(Number(td.total != null ? td.total : ((td.merc || 0) + (td.serv || 0))) * 100);
+                if (!rec._metaPavs.has(pav) && typeof getTechMetaVal === 'function') {
+                    rec._metaPavs.add(pav);
+                    rec.metaPecasC += Math.round(getTechMetaVal(pav, nome, 'merc') * 100 * metaMult);
+                    rec.metaMoC    += Math.round(getTechMetaVal(pav, nome, 'serv') * 100 * metaMult);
+                    rec.metaTotalC += Math.round(getTechMetaVal(pav, nome, 'total') * 100 * metaMult);
+                }
+            };
+
+            monthKeys.forEach(mk => {
+                const osMonth = (DB.osQuinzena && DB.osQuinzena[mk]) || null;
+                if (!osMonth) return;
+                const q1Obj = osMonth.q1 || { pavs: {} };
+                const q2Obj = osMonth.q2 || { pavs: {} };
+                const fullObj = osMonth.full || { pavs: {} };
+                const sumPavs = (obj) => Object.values(obj.pavs || {}).reduce((acc, pd) => acc + Number((pd && pd.total) || 0), 0);
+                const fullTot = sumPavs(fullObj);
+                const q12Tot  = sumPavs(q1Obj) + sumPavs(q2Obj);
+                const useFull = fullTot > 0 && fullTot >= q12Tot - 0.05;
+
+                if (useFull) {
+                    Object.entries(fullObj.pavs || {}).forEach(([pav, pd]) => {
+                        Object.entries((pd && pd.techs) || {}).forEach(([nome, td]) => addTech(pav, nome, td));
+                    });
+                } else {
+                    [q1Obj, q2Obj].forEach(slotObj => {
+                        Object.entries(slotObj.pavs || {}).forEach(([pav, pd]) => {
+                            Object.entries((pd && pd.techs) || {}).forEach(([nome, td]) => addTech(pav, nome, td));
+                        });
+                    });
+                }
+            });
+
+            const out = [];
+            map.forEach(rec => {
+                const realPecas = rec.mercC / 100;
+                const realMo    = rec.servC / 100;
+                const realTotal = rec.totC / 100;
+                const metaPecas = rec.metaPecasC / 100;
+                const metaMo    = rec.metaMoC / 100;
+                const metaTotal = rec.metaTotalC / 100;
+                const pavArr = Array.from(rec.pavs);
+                out.push({
+                    nome: rec.nome,
+                    pav: pavArr.length > 1 ? pavArr.join(' + ') : (pavArr[0] || rec.pav),
+                    os: rec.os,
+                    realPecas,
+                    realMo,
+                    realTotal,
+                    metaPecas,
+                    metaMo,
+                    metaTotal,
+                    atingTotal: metaTotal > 0 ? pct(realTotal, metaTotal) : 0
+                });
+            });
+            return out;
+        }
+
+        function renderCockpitTecnicos(pacePctArg) {
+            const projEl = document.getElementById('ckTecProjRows');
+            const rankEl = document.getElementById('ckTecRankRows');
+            if (!projEl || !rankEl) return;
+
+            const pData = getProcessed();
+            const pacePct = (typeof pacePctArg === 'number' && !isNaN(pacePctArg))
+                ? pacePctArg
+                : pct(pData.dd, pData.dd + pData.dr);
+            const techs = getCockpitTechRows();
+
+            const projTag = document.getElementById('ckTecProjTag');
+            if (projTag) {
+                const baseProjTag = ckTecProjScope === 'pecas' ? '· PEÇAS' : (ckTecProjScope === 'mo' ? '· SERVIÇOS (MO)' : '· PEÇAS + SERVIÇOS');
+                projTag.textContent = ckTecProjLimit === 'top10' ? `${baseProjTag} · TOP 10` : baseProjTag;
+            }
+            const rankTag = document.getElementById('ckTecRankTag');
+            if (rankTag) {
+                const baseRankTag = ckTecRankMode === 'fat' ? '· VALOR VENDIDO' : (ckTecRankMode === 'pct' ? '· % ATINGIMENTO' : '· QTD. DE O.S.');
+                rankTag.textContent = ckTecRankLimit === 'top10' ? `${baseRankTag} · TOP 10` : baseRankTag;
+            }
+
+            if (!techs.length) {
+                const emptyHtml = '<div style="padding:18px;text-align:center;color:var(--text-3);font-size:12px;">Sem dados de técnicos carregados para este mês. Suba o relatório de O.S. / Serviços para visualizar.</div>';
+                projEl.innerHTML = emptyHtml;
+                rankEl.innerHTML = emptyHtml;
+                return;
+            }
+
+            // 5. Real x Meta · Técnicos
+            const tecProjList = techs.map(t => {
+                const real = ckTecProjScope === 'pecas' ? t.realPecas : (ckTecProjScope === 'mo' ? t.realMo : t.realTotal);
+                const meta = ckTecProjScope === 'pecas' ? t.metaPecas : (ckTecProjScope === 'mo' ? t.metaMo : t.metaTotal);
+                const pPct = meta > 0 ? pct(real, meta) : 0;
+                return { nome: t.nome, pav: t.pav, real, meta, gap: meta - real, pPct };
+            }).sort((a, b) => (b.pPct - a.pPct) || (b.real - a.real));
+
+            const tecProjView = ckTecProjLimit === 'top10' ? tecProjList.slice(0, 10) : tecProjList;
+            projEl.innerHTML = tecProjView.map((x, i) => {
+                const tone = x.pPct >= 50 ? 'good' : (x.pPct >= 30 ? 'steel' : 'low');
+                const stLbl = x.meta <= 0 ? 'Sem meta' : (x.pPct >= 100 ? 'Meta batida' : (x.pPct >= 50 ? 'Acima de 50%' : (x.pPct >= 30 ? '30% até 49%' : 'Abaixo de 30%')));
+                return renderPillBarItem({
+                    rankText: `${i + 1}º`,
+                    title: x.nome,
+                    statusText: stLbl,
+                    tone: x.meta <= 0 ? 'steel' : tone,
+                    valMain: fmtBRL0(x.real),
+                    valRef: x.meta > 0 ? `de ${fmtBRL0(x.meta)}` : 'sem meta',
+                    pctWidth: x.pPct,
+                    tickPct: pacePct,
+                    footLeft: x.meta <= 0
+                        ? `Sem meta definida · ${x.pav}`
+                        : (x.gap > 0 ? `Falta ${fmtBRL0(x.gap)} · ${fmtPct(x.pPct)}` : `Superou +${fmtBRL0(Math.abs(x.gap))} · ${fmtPct(x.pPct)}`),
+                    footRight: `${x.pav} →`,
+                    onclick: `switchView('ranktec')`,
+                    delayIdx: i
+                });
+            }).join('');
+
+            // 6. Ranking · Técnicos
+            const tecRkList = [...techs].sort((a, b) => {
+                if (ckTecRankMode === 'pct') return (b.atingTotal - a.atingTotal) || (b.realTotal - a.realTotal);
+                if (ckTecRankMode === 'os')  return (b.os - a.os) || (b.realTotal - a.realTotal);
+                return b.realTotal - a.realTotal;
+            });
+            const maxFat = Math.max(1, ...tecRkList.map(x => x.realTotal));
+            const maxOs  = Math.max(1, ...tecRkList.map(x => x.os));
+
+            const tecRkView = ckTecRankLimit === 'top10' ? tecRkList.slice(0, 10) : tecRkList;
+            rankEl.innerHTML = tecRkView.map((t, i) => {
+                const tone = t.atingTotal >= 40 ? 'good' : (t.atingTotal >= 30 ? 'steel' : 'low');
+                if (ckTecRankMode === 'os') {
+                    return renderPillBarItem({
+                        rankText: `${i + 1}º`,
+                        title: t.nome,
+                        statusText: `${t.os} O.S.`,
+                        tone,
+                        valMain: `${t.os} O.S.`,
+                        valRef: `ticket ${fmtBRL0(t.os > 0 ? t.realTotal / t.os : 0)}`,
+                        pctWidth: pct(t.os, maxOs),
+                        footLeft: `Total ${fmtBRL0(t.realTotal)} · Peças ${fmtBRL0(t.realPecas)} · MO ${fmtBRL0(t.realMo)}`,
+                        footRight: `${t.pav} →`,
+                        onclick: `switchView('ranktec')`,
+                        delayIdx: i
+                    });
+                }
+                const isPct = ckTecRankMode === 'pct';
+                return renderPillBarItem({
+                    rankText: `${i + 1}º`,
+                    title: t.nome,
+                    statusText: t.metaTotal > 0 ? fmtPct(t.atingTotal) : `${t.os} O.S.`,
+                    tone,
+                    valMain: isPct ? fmtPct(t.atingTotal) : fmtBRL0(t.realTotal),
+                    valRef: t.metaTotal > 0 ? (isPct ? fmtBRL0(t.realTotal) : `meta ${fmtBRL0(t.metaTotal)}`) : `${t.os} O.S.`,
+                    pctWidth: isPct ? t.atingTotal : pct(t.realTotal, maxFat),
+                    footLeft: `Peças ${fmtBRL0(t.realPecas)} · MO ${fmtBRL0(t.realMo)} · ${t.os} O.S.`,
+                    footRight: `${t.pav} →`,
+                    onclick: `switchView('ranktec')`,
+                    delayIdx: i
+                });
+            }).join('');
         }
 
         // ---- COMPARATIVO DE PAVs & HALL DOS CAMPEÕES ----
@@ -34634,7 +34999,7 @@ function isCompOperationalRole(person) {
 
         // ==================== 11. FOTO HD DOS GRÁFICOS (GRUPO DA DIRETORIA) ====================
         let snapCurrentSpec = { mode: 'preset', preset: 'kpis_top2', ids: ['ckCardProj', 'ckCardRank'], title: 'Desempenho_e_Ranking_PAVs', layout: 'grid2' };
-        let snapScale = 3;
+        let snapScale = 2;
         let snapLastCanvas = null;
         if (typeof Chart !== 'undefined' && Chart.defaults) { Chart.defaults.devicePixelRatio = Math.max(window.devicePixelRatio || 1, 3); }
         let snapLastDataUrl = null;
@@ -34721,8 +35086,11 @@ function isCompOperationalRole(person) {
                 const cc = cloneCanvases[idx];
                 if (!cc) return;
                 try {
+                    if (!oc.width || !oc.height) return;
+                    const dataUrl = oc.toDataURL('image/png', 1.0);
+                    if (!dataUrl || dataUrl.length < 32) return;
                     const img = document.createElement('img');
-                    img.src = oc.toDataURL('image/png', 1.0);
+                    img.src = dataUrl;
                     const isDonut = Boolean(oc.closest('.donut-canvas-box'));
                     if (isDonut) {
                         const w = oc.clientWidth || 185;
@@ -34741,7 +35109,221 @@ function isCompOperationalRole(person) {
             return clone;
         }
 
+        async function prepareSectionsForCapture(ids) {
+            const hiddenRestores = [];
+            const viewSet = new Set();
+            (ids || []).forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const sec = el.closest('.view-section');
+                if (sec && sec.id) {
+                    const vName = sec.id.replace(/^view-/, '');
+                    viewSet.add(vName);
+                    if (!sec.classList.contains('active')) {
+                        const prevStyle = sec.getAttribute('style') || '';
+                        sec.style.cssText = prevStyle + ';display:flex !important;position:fixed !important;left:-14000px !important;top:0 !important;width:1360px !important;visibility:hidden !important;content-visibility:visible !important;pointer-events:none !important;';
+                        hiddenRestores.push({ sec, prevStyle });
+                    }
+                }
+            });
+
+            const renderMap = {
+                overview:    () => typeof renderOverview === 'function' && renderOverview(),
+                pipeline:    () => typeof renderPipeline === 'function' && renderPipeline(),
+                units:       () => typeof renderUnits === 'function' && renderUnits(),
+                agenda:      () => typeof renderAgenda === 'function' && renderAgenda(),
+                financeiro:  () => typeof renderFinanceiro === 'function' && renderFinanceiro(),
+                relatorios:  () => typeof renderRelatorios === 'function' && renderRelatorios(),
+                escala:      () => typeof renderEscala === 'function' && renderEscala(),
+                kpis:        () => typeof renderKpisCockpit === 'function' && renderKpisCockpit(),
+                comp:        () => typeof renderCompAndHall === 'function' && renderCompAndHall(),
+                mercadorias: () => typeof renderMercadorias === 'function' && renderMercadorias(),
+                estoque:     () => typeof renderEstoque === 'function' && renderEstoque(),
+                alocacao:    () => typeof renderAlocacao === 'function' && renderAlocacao(),
+                trimestre:   () => typeof renderTrimestre === 'function' && renderTrimestre(),
+                ranktec:     () => typeof renderRankTec === 'function' && renderRankTec()
+            };
+            viewSet.forEach(v => {
+                try { if (renderMap[v]) renderMap[v](); } catch (_) {}
+            });
+
+            if (document.fonts && document.fonts.ready) {
+                try { await document.fonts.ready; } catch (_) {}
+            }
+            await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+            return () => {
+                hiddenRestores.forEach(({ sec, prevStyle }) => {
+                    if (prevStyle) sec.setAttribute('style', prevStyle);
+                    else sec.removeAttribute('style');
+                });
+            };
+        }
+
+        function calcSafeCaptureScale(fullW, fullH, targetScale) {
+            const MAX_DIM = 14000;
+            const MAX_AREA = 64000000;
+            let sc = targetScale || 2;
+            if (fullW * sc > MAX_DIM) sc = Math.min(sc, MAX_DIM / Math.max(1, fullW));
+            if (fullH * sc > MAX_DIM) sc = Math.min(sc, MAX_DIM / Math.max(1, fullH));
+            if ((fullW * sc) * (fullH * sc) > MAX_AREA) {
+                sc = Math.min(sc, Math.sqrt(MAX_AREA / Math.max(1, fullW * fullH)));
+            }
+            return Math.max(0.75, Math.floor(sc * 100) / 100);
+        }
+
+        let snapLastObjectUrl = null;
+        let snapCaptureSeq = 0;
+
+        async function canvasToPngBlobSafe(c) {
+            let blob = null;
+            try {
+                blob = await new Promise(resolve => {
+                    try { c.toBlob(b => resolve(b || null), 'image/png'); }
+                    catch (_) { resolve(null); }
+                });
+            } catch (_) { blob = null; }
+            if (blob && blob.size >= 100) return blob;
+            const dataUrl = c.toDataURL('image/png');
+            if (!dataUrl || dataUrl.length < 100) throw new Error('PNG vazio');
+            const bin = atob(dataUrl.split(',')[1]);
+            const arr = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            return new Blob([arr], { type: 'image/png' });
+        }
+
+        function sanitizeZeroSizeForHtml2Canvas(rootEl, winObj) {
+            if (!rootEl) return;
+            const w = winObj || window;
+            // Remove qualquer <canvas> com largura ou altura 0
+            rootEl.querySelectorAll('canvas').forEach(cv => {
+                if (!cv.width || !cv.height) {
+                    if (cv.parentNode) cv.parentNode.removeChild(cv);
+                }
+            });
+            // Evita o bug do html2canvas: createPattern em elemento 0xH ou Wx0 com linear-gradient/radial-gradient
+            const all = rootEl.querySelectorAll('*');
+            for (let i = 0; i < all.length; i++) {
+                const el = all[i];
+                const rect = el.getBoundingClientRect();
+                if (rect.width < 1 || rect.height < 1) {
+                    const cs = w.getComputedStyle(el);
+                    if (cs && cs.backgroundImage && cs.backgroundImage !== 'none') {
+                        el.style.setProperty('background-image', 'none', 'important');
+                    }
+                    if (cs && cs.borderImageSource && cs.borderImageSource !== 'none') {
+                        el.style.setProperty('border-image', 'none', 'important');
+                    }
+                }
+            }
+        }
+
+        async function captureFrameInIsolatedIframe(frame, fullW, fullH, sc, bgColor) {
+            const iframe = document.createElement('iframe');
+            iframe.setAttribute('aria-hidden', 'true');
+            iframe.style.cssText = `position:fixed;left:-12000px;top:0;width:${fullW + 40}px;height:${fullH + 40}px;border:0;opacity:0;pointer-events:none;z-index:-1;`;
+            document.body.appendChild(iframe);
+            try {
+                const idoc = iframe.contentDocument || iframe.contentWindow.document;
+                const theme = document.documentElement.getAttribute('data-theme') || '';
+                const styleEl = document.getElementById('alvorada-unified-styles');
+                const cssText = styleEl ? styleEl.textContent : '';
+                const faLink = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+                    .map(l => `<link rel="stylesheet" href="${l.href}" crossorigin="anonymous">`)
+                    .join('');
+
+                idoc.open();
+                idoc.write(`<!DOCTYPE html><html lang="pt-BR"${theme ? ` data-theme="${theme}"` : ''}><head><meta charset="UTF-8">${faLink}<style>${cssText}
+html,body{margin:0!important;padding:0!important;background:${bgColor}!important;overflow:visible!important;width:${fullW}px!important;height:auto!important;}</style></head><body></body></html>`);
+                idoc.close();
+
+                const imported = idoc.importNode(frame, true);
+                imported.style.width = fullW + 'px';
+                imported.style.margin = '0';
+                idoc.body.appendChild(imported);
+
+                const imgs = Array.from(imported.querySelectorAll('img'));
+                await Promise.all(imgs.map(im => {
+                    if (im.complete && im.naturalWidth > 0) return Promise.resolve();
+                    return new Promise(res => {
+                        im.onload = res;
+                        im.onerror = res;
+                        setTimeout(res, 600);
+                    });
+                }));
+                await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+                const realW = Math.max(fullW, Math.ceil(imported.scrollWidth || imported.offsetWidth || fullW));
+                const realH = Math.max(120, Math.ceil(imported.scrollHeight || imported.offsetHeight || fullH));
+                iframe.style.width = (realW + 40) + 'px';
+                iframe.style.height = (realH + 40) + 'px';
+
+                sanitizeZeroSizeForHtml2Canvas(imported, iframe.contentWindow);
+                const c = await html2canvas(imported, {
+                    scale: sc,
+                    backgroundColor: bgColor,
+                    useCORS: true,
+                    allowTaint: false,
+                    logging: false,
+                    removeContainer: true,
+                    imageTimeout: 1500,
+                    x: 0,
+                    y: 0,
+                    scrollX: 0,
+                    scrollY: 0,
+                    width: realW,
+                    height: realH,
+                    windowWidth: realW + 40,
+                    windowHeight: realH + 40
+                });
+                if (!c || !c.width || !c.height) throw new Error('Canvas vazio');
+                const blob = await canvasToPngBlobSafe(c);
+                return { canvas: c, blob, scale: sc };
+            } finally {
+                if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+            }
+        }
+
+        async function captureFrameSafe(frame, fullW, fullH, targetScale, bgColor) {
+            const safeW = Math.max(320, Math.ceil(fullW || frame.offsetWidth || 920));
+            const safeH = Math.max(120, Math.ceil(fullH || frame.offsetHeight || 400));
+            const effectiveScale = calcSafeCaptureScale(safeW, safeH, targetScale);
+
+            try {
+                return await captureFrameInIsolatedIframe(frame, safeW, safeH, effectiveScale, bgColor);
+            } catch (e1) {
+                console.warn('Captura isolada 1x falhou, tentando escala reduzida:', e1);
+                const fallbackScale = Math.max(1, Math.floor(Math.min(effectiveScale * 0.7, 1.5) * 100) / 100);
+                try {
+                    return await captureFrameInIsolatedIframe(frame, safeW, safeH, fallbackScale, bgColor);
+                } catch (e2) {
+                    console.warn('Captura isolada 2x falhou, tentando modo direto:', e2);
+                    sanitizeZeroSizeForHtml2Canvas(frame, window);
+                    const c = await html2canvas(frame, {
+                        scale: 1.25,
+                        backgroundColor: bgColor,
+                        useCORS: true,
+                        allowTaint: false,
+                        logging: false,
+                        imageTimeout: 1500,
+                        x: 0,
+                        y: 0,
+                        scrollX: 0,
+                        scrollY: 0,
+                        width: safeW,
+                        height: safeH,
+                        windowWidth: safeW + 40,
+                        windowHeight: safeH + 40
+                    });
+                    if (!c || !c.width || !c.height) throw e2;
+                    const blob = await canvasToPngBlobSafe(c);
+                    return { canvas: c, blob, scale: 1.25 };
+                }
+            }
+        }
+
         async function generateSnapshotImage() {
+            const mySeq = ++snapCaptureSeq;
             const stage = document.getElementById('snapPreviewStage');
             const badge = document.getElementById('snapDimBadge');
             if (badge) badge.textContent = 'Renderizando HD...';
@@ -34754,22 +35336,9 @@ function isCompOperationalRole(person) {
                 return;
             }
 
-            // Garante que os dados dos painéis solicitados estejam renderizados mesmo se o usuário trocou de preset
+            // Garante que os dados e canvases de QUALQUER seção (mesmo oculta) estejam renderizados antes de clonar
             const ids = snapCurrentSpec.ids || [];
-            if (ids.some(id => id.startsWith('ckCard'))) renderKpisCockpit();
-            if (ids.includes('ovRevCard') || ids.includes('ovFunnelCard') || ids.includes('ovRingCard') || ids.includes('ovRankCard')) renderOverview();
-            if (ids.includes('hallPodiumGrid') || ids.includes('compTableCard') || ids.includes('compMonthsCard')) renderCompAndHall();
-            if (ids.includes('finFlowCard') || ids.includes('finAgingCard') || ids.includes('finTableCard')) renderFinanceiro();
-            if (ids.some(id => id.startsWith('rep'))) renderRelatorios();
-            if (ids.some(id => id.startsWith('rt') || id.startsWith('ckCardRankTec'))) {
-                if (typeof renderRankTec === 'function') renderRankTec();
-            }
-
-            // Aguarda fontes e 2 frames para garantir layout/canvas prontos
-            if (document.fonts && document.fonts.ready) {
-                try { await document.fonts.ready; } catch (e) {}
-            }
-            await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+            const restoreHiddenSections = await prepareSectionsForCapture(ids);
 
             const host = document.getElementById('snapRenderHost');
             host.innerHTML = '';
@@ -34778,7 +35347,8 @@ function isCompOperationalRole(person) {
             frame.className = 'snap-export-frame';
             const isGrid2 = snapCurrentSpec.layout === 'grid2';
             const isStackWide = snapCurrentSpec.layout === 'stack_wide';
-            const baseWidth = isGrid2 ? 1360 : (isStackWide ? 1280 : 920);
+            const isWideSingle = ids.some(id => ['ckCardRankTecBars', 'ckCardRankTecTable', 'ckCardRankTecBonus', 'rtPodiumGrid', 'ckCardQuinzena'].includes(id));
+            const baseWidth = isGrid2 ? 1360 : ((isStackWide || isWideSingle) ? 1320 : 920);
             frame.style.width = baseWidth + 'px';
 
             const incHead = document.getElementById('snapIncludeHeader')?.checked !== false;
@@ -34797,6 +35367,7 @@ function isCompOperationalRole(person) {
                 cloned.removeAttribute('id');
                 bodyWrap.appendChild(cloned);
             });
+            restoreHiddenSections();
             frame.appendChild(bodyWrap);
 
             if (incHead) {
@@ -34820,7 +35391,7 @@ function isCompOperationalRole(person) {
             await new Promise(r => requestAnimationFrame(r));
             const innerAvail = baseWidth - 96;
             let neededWidth = baseWidth;
-            frame.querySelectorAll('table, .voc-canvas, .voc-row-grid, .alloc-kanban-grid, .qz-grid-2, .comp-pills-grid, .kanban-shell, .escala-kanban, .merc-pav-compare-grid, .podium-grid').forEach(node => {
+            frame.querySelectorAll('table, .voc-canvas, .voc-row-grid, .alloc-kanban-grid, .qz-grid-2, .comp-pills-grid, .kanban-shell, .escala-kanban, .merc-pav-compare-grid, .podium-grid, .rt-bars-wrap, .rt-bar-card, .rt-podium-grid, .rt-winners-list').forEach(node => {
                 const rectW = Math.ceil(node.getBoundingClientRect().width || 0);
                 const sw = Math.ceil(Math.max(node.scrollWidth || 0, rectW));
                 if (sw > innerAvail && sw + 104 > neededWidth) neededWidth = sw + 104;
@@ -34836,37 +35407,19 @@ function isCompOperationalRole(person) {
             const fullW = Math.ceil(Math.max(frame.scrollWidth, frame.offsetWidth, finalWidth));
             const fullH = Math.ceil(Math.max(frame.scrollHeight, frame.offsetHeight));
 
-            // Protege contra limite de textura do navegador em painéis muito altos mantendo sempre HD (>= 2x)
-            const MAX_DIM = 16000;
-            let effectiveScale = snapScale;
-            if (fullW * effectiveScale > MAX_DIM || fullH * effectiveScale > MAX_DIM) {
-                effectiveScale = Math.max(2, Math.min(snapScale, Math.floor(Math.min(MAX_DIM / fullW, MAX_DIM / fullH) * 10) / 10));
-            }
-
             try {
-                const canvas = await html2canvas(frame, {
-                    scale: effectiveScale,
-                    backgroundColor: getThemePalette().snapBg,
-                    useCORS: true,
-                    allowTaint: true,
-                    logging: false,
-                    x: 0,
-                    y: 0,
-                    scrollX: 0,
-                    scrollY: 0,
-                    width: fullW,
-                    height: fullH,
-                    windowWidth: fullW + 80,
-                    windowHeight: fullH + 80
-                });
+                const cap = await captureFrameSafe(frame, fullW, fullH, snapScale, getThemePalette().snapBg);
+                const canvas = cap.canvas;
+                const effectiveScale = cap.scale;
 
+                if (snapLastObjectUrl) {
+                    try { URL.revokeObjectURL(snapLastObjectUrl); } catch (_) {}
+                }
+                snapLastObjectUrl = URL.createObjectURL(cap.blob);
                 snapLastCanvas = canvas;
-                snapLastDataUrl = canvas.toDataURL('image/png', 1.0);
+                snapLastBlob = cap.blob;
+                snapLastDataUrl = snapLastObjectUrl;
                 snapLastFileName = `Honda_Alvorada_${snapCurrentSpec.title}_${activeMonth}.png`;
-
-                await new Promise(resolve => {
-                    canvas.toBlob(b => { snapLastBlob = b; resolve(); }, 'image/png', 1.0);
-                });
 
                 if (badge) badge.textContent = `${canvas.width} × ${canvas.height} px · PNG (${effectiveScale}x)`;
                 if (stage) {
@@ -34877,9 +35430,9 @@ function isCompOperationalRole(person) {
             } catch (err) {
                 console.error(err);
                 if (badge) badge.textContent = 'Erro';
-                if (stage) stage.innerHTML = `<div class="snap-loader"><i class="fa-solid fa-triangle-exclamation" style="color:var(--coral);"></i><span>Não foi possível gerar a imagem deste gráfico.</span></div>`;
+                if (stage) stage.innerHTML = `<div class="snap-loader"><i class="fa-solid fa-triangle-exclamation" style="color:var(--coral);"></i><span>Não foi possível gerar a imagem deste gráfico.</span><small style="opacity:0.7;font-size:11px;">${esc((err && err.message) ? err.message : 'Erro interno de renderização')}</small></div>`;
             } finally {
-                host.innerHTML = '';
+                if (mySeq === snapCaptureSeq) host.innerHTML = '';
             }
         }
 
@@ -34906,6 +35459,7 @@ function isCompOperationalRole(person) {
             const presets = {
                 kpis_top2:   { ids: ['ckCardProj', 'ckCardRank'], title: 'Desempenho_Real_e_Ranking_PAV', layout: 'grid2' },
                 kpis_bot2:   { ids: ['ckCardRitmo', 'ckCardAg'],  title: 'Ritmo_Diario_e_Agenda_PAV',     layout: 'grid2' },
+                kpis_tec2:   { ids: ['ckCardTecProj', 'ckCardTecRank'], title: 'Real_vs_Meta_e_Ranking_Tecnicos', layout: 'grid2' },
                 kpis_all4:   { ids: ['ckCardProj', 'ckCardRank', 'ckCardRitmo', 'ckCardAg'], title: 'Painel_KPIs_Completo', layout: 'grid2' },
                 ov_rev:         { ids: ['ovRevCard'],                                                  title: 'Receita_Desempenho_PAVs',         layout: 'single' },
                 hall_podium:    { ids: ['hallPodiumGrid'],                                             title: 'Hall_dos_Campeoes',               layout: 'single' },
@@ -35087,16 +35641,7 @@ function isCompOperationalRole(person) {
 
             toast('Preparando impressão...', 'Gerando visualização limpa em alta definição deste gráfico.');
 
-            if (elementId.startsWith('ckCard')) renderKpisCockpit();
-            if (['ovRevCard', 'ovFunnelCard', 'ovRingCard', 'ovRankCard'].includes(elementId)) renderOverview();
-            if (['hallPodiumGrid', 'compTableCard', 'compMonthsCard'].includes(elementId)) renderCompAndHall();
-            if (['finFlowCard', 'finAgingCard', 'finTableCard'].includes(elementId)) renderFinanceiro();
-            if (elementId.startsWith('rep')) renderRelatorios();
-
-            if (document.fonts && document.fonts.ready) {
-                try { await document.fonts.ready; } catch (e) {}
-            }
-            await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+            const restoreHiddenPrint = await prepareSectionsForCapture([elementId]);
 
             const host = document.getElementById('snapRenderHost');
             host.innerHTML = '';
@@ -35104,7 +35649,8 @@ function isCompOperationalRole(person) {
             const isOrgCanvas = (elementId === 'orgChartCanvas');
             const frame = document.createElement('div');
             frame.className = 'snap-export-frame';
-            const baseWidth = isOrgCanvas ? 1200 : 1040;
+            const isWidePrint = ['ckCardRankTecBars', 'ckCardRankTecTable', 'ckCardRankTecBonus', 'rtPodiumGrid', 'ckCardQuinzena'].includes(elementId);
+            const baseWidth = isOrgCanvas ? 1200 : (isWidePrint ? 1320 : 1040);
             frame.style.width = baseWidth + 'px';
             if (isOrgCanvas) {
                 frame.style.background = '#ffffff';
@@ -35117,6 +35663,7 @@ function isCompOperationalRole(person) {
             const cloned = cloneNodeWithCanvases(el);
             cloned.removeAttribute('id');
             bodyWrap.appendChild(cloned);
+            restoreHiddenPrint();
             frame.appendChild(bodyWrap);
 
             if (!isOrgCanvas) {
@@ -35138,7 +35685,7 @@ function isCompOperationalRole(person) {
             const padX = isOrgCanvas ? 44 : 104;
             const innerAvail = baseWidth - padX;
             let neededWidth = baseWidth;
-            frame.querySelectorAll('table, .voc-canvas, .voc-row-grid, .alloc-kanban-grid, .qz-grid-2, .comp-pills-grid, .kanban-shell, .escala-kanban, .merc-pav-compare-grid, .podium-grid').forEach(node => {
+            frame.querySelectorAll('table, .voc-canvas, .voc-row-grid, .alloc-kanban-grid, .qz-grid-2, .comp-pills-grid, .kanban-shell, .escala-kanban, .merc-pav-compare-grid, .podium-grid, .rt-bars-wrap, .rt-bar-card, .rt-podium-grid, .rt-winners-list').forEach(node => {
                 const rectW = Math.ceil(node.getBoundingClientRect().width || 0);
                 const sw = Math.ceil(Math.max(node.scrollWidth || 0, rectW));
                 if (sw > innerAvail && sw + padX > neededWidth) neededWidth = sw + padX;
@@ -35156,21 +35703,8 @@ function isCompOperationalRole(person) {
             const fullH = Math.ceil(Math.max(frame.scrollHeight, frame.offsetHeight));
 
             try {
-                const canvas = await html2canvas(frame, {
-                    scale: 2.5,
-                    backgroundColor: isOrgCanvas ? '#ffffff' : getThemePalette().snapBg,
-                    useCORS: true,
-                    allowTaint: true,
-                    logging: false,
-                    x: 0,
-                    y: 0,
-                    scrollX: 0,
-                    scrollY: 0,
-                    width: fullW,
-                    height: fullH,
-                    windowWidth: fullW + 80,
-                    windowHeight: fullH + 80
-                });
+                const cap = await captureFrameSafe(frame, fullW, fullH, 2.5, isOrgCanvas ? '#ffffff' : getThemePalette().snapBg);
+                const canvas = cap.canvas;
                 const dataUrl = canvas.toDataURL('image/png', 1.0);
                 host.innerHTML = '';
                 triggerSingleChartPrintWithDataUrl(dataUrl, titleSlug);
